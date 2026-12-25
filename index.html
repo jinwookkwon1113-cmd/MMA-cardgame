@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#090d14">
+<title>CAGE TACTICS — MMA Card League</title>
+<style>
+:root{--bg:#090d14;--panel:#111925;--line:#263548;--muted:#8292a7;--text:#edf3fa;--gold:#e9b85d;--red:#f07171;--green:#7bd5ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b2b3d 0%,#0b111a 48%,#080c12 100%);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}button:disabled{cursor:not-allowed;opacity:.35}.wrap{max-width:1240px;margin:0 auto;padding:24px 26px 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:4px 0 18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border:1px solid #8e713b;background:linear-gradient(145deg,#3d321e,#171c23);display:grid;place-items:center;color:var(--gold);font-weight:900;letter-spacing:-2px;font-size:18px;clip-path:polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%)}.brand h1{font-size:15px;letter-spacing:2px;margin:0;font-weight:900}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.4px;margin-top:4px}.top-actions{display:flex;gap:9px;align-items:center}.pill{font-size:11px;letter-spacing:1px;color:var(--muted);border:1px solid var(--line);padding:7px 11px;border-radius:3px}
+.eyebrow{font-size:11px;color:var(--gold);letter-spacing:2.6px;font-weight:800;text-transform:uppercase}.hero{padding:36px 0 28px;max-width:900px}.hero h2{font-size:clamp(34px,5vw,62px);line-height:1.02;letter-spacing:-2.8px;margin:13px 0 16px;font-weight:950}.hero h2 em{font-style:normal;color:var(--gold)}.hero p{max-width:680px;color:#aab7c7;line-height:1.8;font-size:14px;margin:0}.section-title{display:flex;justify-content:space-between;align-items:end;margin:30px 0 14px}.section-title h3{margin:0;font-size:14px;letter-spacing:1.6px}.section-title span{font-size:11px;color:var(--muted)}
+.fighter-picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.fighter-pick{position:relative;overflow:hidden;background:linear-gradient(145deg,#182536,#101722);border:1px solid var(--line);padding:20px;text-align:left;color:var(--text);min-height:238px;transition:.18s}.fighter-pick:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 30px #0005}.fighter-pick:before{content:"";position:absolute;width:150px;height:150px;border:1px solid #ffffff0c;border-radius:50%;right:-48px;top:-35px;box-shadow:0 0 0 18px #ffffff05,0 0 0 37px #ffffff03}.fighter-number{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800}.fighter-pick h4{font-size:22px;margin:14px 0 5px}.fighter-pick .style{color:var(--muted);font-size:11px;letter-spacing:1px}.fighter-pick p{color:#aab7c7;font-size:12px;line-height:1.65;min-height:40px}.stats-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:17px 0 13px}.stats-mini div{background:#0b121b;border:1px solid #263548;padding:8px 5px;text-align:center}.stats-mini b{display:block;font-size:16px;color:var(--gold)}.stats-mini small{font-size:9px;color:var(--muted)}.choose{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.4px}
+.rules-strip{margin-top:18px;padding:15px 18px;border:1px solid var(--line);background:#0c131d;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.rule b{display:block;font-size:11px;color:#dce6f1;margin-bottom:5px}.rule span{font-size:11px;color:var(--muted);line-height:1.5}
+#gameView[hidden],#startView[hidden]{display:none!important}.game-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:6px 0 17px}.game-head h2{font-size:24px;letter-spacing:-.8px;margin:5px 0 0}.game-head .sub{color:var(--muted);font-size:11px;margin-top:5px}.ghost-btn{background:transparent;border:1px solid var(--line);padding:9px 12px;color:#aab7c7;font-size:11px;letter-spacing:.8px}.ghost-btn:hover{border-color:var(--gold);color:var(--gold)}
+.fighters-row{display:grid;grid-template-columns:1fr 150px 1fr;gap:12px;align-items:stretch}.fighter-panel{background:linear-gradient(145deg,#172434,#101721);border:1px solid var(--line);padding:17px 18px;min-width:0}.fighter-panel.opponent{border-color:#52343b;background:linear-gradient(145deg,#2b2029,#151720)}.fighter-panel .panel-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-size:9px;letter-spacing:1.8px;color:var(--gold);font-weight:900}.opponent .tag{color:var(--red)}.fighter-panel h3{font-size:20px;margin:8px 0 4px}.fighter-panel .archetype{font-size:10px;color:var(--muted)}.bars{margin-top:15px}.barline{display:flex;justify-content:space-between;color:#9daabd;font-size:10px;margin-bottom:6px}.bar{height:7px;background:#080e15;border:1px solid #293647;overflow:hidden}.bar>i{height:100%;display:block;background:linear-gradient(90deg,#a77a36,#f0c66f);transition:width .25s}.opponent .bar>i{background:linear-gradient(90deg,#a94f5b,#f28a80)}.statline{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.statchip{font-size:9px;color:#9eacbd;border:1px solid #2b394b;padding:5px 7px}.statchip b{color:#e2eaf3;margin-left:4px}
+.vs-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#111a26,#0b1119);border:1px solid var(--line);text-align:center;padding:12px}.vs{font-size:28px;letter-spacing:2px;font-weight:950;color:#718197}.round-label{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:2px;margin-top:9px}.scoreline{font-size:22px;font-weight:900;margin-top:5px}.scoreline span{color:var(--muted);font-size:12px;margin:0 5px}.arena-info{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:14px 0}.round-track{display:flex;gap:5px}.round-dot{flex:1;height:5px;background:#263548}.round-dot.done{background:var(--gold)}.round-dot.current{background:#f5d58d;box-shadow:0 0 10px #e9b85d70}.arena-note{text-align:center;font-size:10px;color:var(--muted);white-space:nowrap}.score-small{font-size:10px;color:var(--muted);text-align:right}.score-small b{color:var(--text)}
+.main-grid{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}.side-column,.play-column{display:flex;flex-direction:column;gap:14px}.panel{background:linear-gradient(145deg,#141f2d,#0e151f);border:1px solid var(--line);padding:16px}.panel-title{font-size:11px;letter-spacing:1.5px;color:#dce6f1;font-weight:900;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.panel-title small{color:var(--muted);font-size:9px;letter-spacing:1px;font-weight:600}.intent{border:1px solid #493a32;background:linear-gradient(120deg,#2a241d,#171a20);padding:14px}.intent .intent-label{font-size:9px;color:var(--gold);letter-spacing:1.8px;font-weight:900}.intent h3{margin:7px 0 5px;font-size:18px}.intent p{color:#aeb8c7;font-size:11px;line-height:1.55;margin:0}.intent .power{display:inline-block;margin-top:10px;color:#f1d6a0;font-size:10px;border:1px solid #5c4930;padding:5px 8px}
+.log{height:170px;overflow:auto;display:flex;flex-direction:column;gap:8px}.log-entry{font-size:10px;line-height:1.55;color:#9faec0;border-left:2px solid #40516a;padding:2px 0 2px 9px}.log-entry strong{color:#e7edf4}.log-entry.good{border-color:var(--green)}.log-entry.bad{border-color:var(--red)}.log-entry.system{border-color:var(--gold);color:#d7c49e}.resources{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.resource{background:#0b121a;border:1px solid #263548;padding:10px}.resource small{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}.resource strong{font-size:14px}.resource em{font-style:normal;color:var(--gold);font-size:10px;margin-left:4px}
+.hand-panel{padding:18px}.hand-intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.hand-intro h3{margin:0;font-size:16px}.hand-intro p{font-size:10px;color:var(--muted);margin:5px 0 0}.ap-box{background:#0a111a;border:1px solid #59472b;padding:8px 11px;text-align:center;min-width:86px}.ap-box small{display:block;color:var(--muted);font-size:9px}.ap-box b{font-size:20px;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.card{min-height:183px;background:linear-gradient(155deg,#1a2939,#101925);border:1px solid #34465b;color:var(--text);text-align:left;padding:12px 10px;position:relative;transition:.15s;display:flex;flex-direction:column}.card:hover{transform:translateY(-3px);border-color:#b28c4f}.card.selected{border:1px solid var(--gold);box-shadow:inset 0 0 0 1px #e9b85d55,0 0 15px #e9b85d16;background:linear-gradient(155deg,#302a20,#17202b)}.card.disabled{opacity:.38}.card .card-cost{position:absolute;top:9px;right:9px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#49391f;color:#ffdb93;font-size:11px;font-weight:900}.card .card-type{font-size:8px;color:var(--gold);letter-spacing:1.3px;font-weight:900;margin:2px 0 12px;text-transform:uppercase}.card h4{font-size:13px;line-height:1.3;margin:0 20px 7px 0}.card p{font-size:10px;color:#9eacbd;line-height:1.55;margin:0 0 10px}.card .card-power{margin-top:auto;border-top:1px solid #2e3d50;padding-top:8px;display:flex;justify-content:space-between;color:#92a2b6;font-size:9px}.card .card-power b{color:#e5edf6;font-size:11px}.card .selected-mark{position:absolute;left:9px;top:9px;color:var(--gold);font-size:10px}
+.selection-bar{margin-top:14px;padding:12px 13px;background:#0b121b;border:1px solid #28394d;display:flex;justify-content:space-between;align-items:center;gap:12px}.selection-text{font-size:10px;color:#aebccc;line-height:1.5}.selection-text strong{color:var(--gold)}.action-buttons{display:flex;gap:8px}.primary-btn{background:linear-gradient(120deg,#e6b65b,#bd8b38);border:1px solid #f1cd85;color:#16120b;padding:12px 17px;font-size:11px;font-weight:950;letter-spacing:1px;box-shadow:0 5px 20px #0004}.primary-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary-btn{background:#172332;border:1px solid #34465b;color:#c2cfdd;padding:11px 13px;font-size:10px}.secondary-btn:hover{border-color:#7891ad}.footer-note{color:#5f6e80;font-size:9px;line-height:1.6;text-align:center;margin-top:18px}
+.modal-backdrop{position:fixed;inset:0;background:#05080dcc;z-index:10;display:grid;place-items:center;padding:18px;backdrop-filter:blur(7px)}.modal{width:min(760px,100%);background:linear-gradient(145deg,#1a2737,#0e151e);border:1px solid #6f5a38;box-shadow:0 24px 90px #000b;padding:25px}.modal h2{font-size:27px;margin:8px 0}.modal>p{color:#a8b6c7;font-size:12px;line-height:1.7}.reward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0}.reward-card{background:#0d1621;border:1px solid #34465b;padding:15px;text-align:left;color:var(--text)}.reward-card:hover{border-color:var(--gold);background:#22251f}.reward-card small{font-size:9px;color:var(--gold);letter-spacing:1px}.reward-card h3{font-size:15px;margin:9px 0 6px}.reward-card p{color:#9eacbd;font-size:10px;line-height:1.5;min-height:46px}.reward-card b{font-size:10px;color:#e2c88f}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.result-mark{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:900}.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.result-stats div{padding:13px;background:#0c141f;border:1px solid #2a3b4e;text-align:center}.result-stats b{font-size:22px;display:block;color:var(--gold)}.result-stats span{font-size:9px;color:var(--muted)}
+@media(max-width:900px){.main-grid{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(3,1fr)}.card{min-height:155px}}
+@media(max-width:640px){.wrap{padding:14px 13px 32px}.topbar{margin-bottom:16px}.pill{display:none}.hero{padding:22px 0}.hero h2{letter-spacing:-1.6px}.fighter-picks{grid-template-columns:1fr}.fighter-pick{min-height:0}.rules-strip{grid-template-columns:1fr;gap:10px}.fighters-row{grid-template-columns:1fr 60px 1fr;gap:6px}.fighter-panel{padding:12px 10px}.fighter-panel h3{font-size:15px}.fighter-panel .archetype{font-size:9px}.statchip{font-size:8px;padding:4px 5px}.vs{font-size:20px}.scoreline{font-size:17px}.arena-info{grid-template-columns:1fr auto}.arena-note{display:none}.side-column{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.card{min-height:155px}.selection-bar{align-items:stretch;flex-direction:column}.action-buttons button{flex:1}.reward-grid{grid-template-columns:1fr}.reward-card p{min-height:0}.game-head h2{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar"><div class="brand"><div class="brandmark">CT</div><div><h1>CAGE TACTICS</h1><small>THE MMA CARD LEAGUE</small></div></div><div class="top-actions"><span class="pill">SEASON 01 · ROOKIE CIRCUIT</span><span class="pill" id="recordPill">CAREER WINS · 0</span></div></header>
+<section id="startView">
+<div class="hero"><div class="eyebrow">BUILD YOUR DECK · READ THE MATCH · TAKE THE TITLE</div><h2>경기를 읽고,<br><em>카드로 승부하라.</em></h2><p>MMA의 여러 경기 운영 방식을 카드 전략으로 재해석한 싱글 플레이 게임. 선수의 특성을 살려 덱을 구성하고, 상대가 예고한 운영에 맞춰 카드를 조합하라. 세 번의 매치를 통과하면 루키 서킷의 챔피언이 된다.</p></div>
+<div class="section-title"><h3>01 / 선수 선택</h3><span>서로 다른 능력치와 전용 카드</span></div>
+<div class="fighter-picks">
+<button class="fighter-pick" onclick="startRun('striker')"><span class="fighter-number">FIGHTER 001</span><h4>강태오</h4><div class="style">PRECISION STRIKER · 타격 특화</div><p>정확한 타이밍과 빠른 전개에 강점이 있는 스탠드업 중심 선수.</p><div class="stats-mini"><div><b>5</b><small>타격</small></div><div><b>2</b><small>그래플링</small></div><div><b>4</b><small>운영</small></div><div><b>3</b><small>카디오</small></div></div><div class="choose">선수 선택 <span>→</span></div></button>
+<button class="fighter-pick" onclick="startRun('wrestler')"><span class="fighter-number">FIGHTER 002</span><h4>박도윤</h4><div class="style">CONTROL WRESTLER · 컨트롤 특화</div><p>그래플링과 포지션 관리로 경기 흐름을 가져오는 컨트롤형 선수.</p><div class="stats-mini"><div><b>2</b><small>타격</small></div><div><b>5</b><small>그래플링</small></div><div><b>4</b><small>운영</small></div><div><b>3</b><small>카디오</small></div></div><div class="choose">선수 선택 <span>→</span></div></button>
+<button class="fighter-pick" onclick="startRun('balanced')"><span class="fighter-number">FIGHTER 003</span><h4>서유진</h4><div class="style">COMPLETE MIXED · 밸런스형</div><p>상황에 따라 전략을 바꾸며 다양한 카드 조합을 활용하는 올라운더.</p><div class="stats-mini"><div><b>4</b><small>타격</small></div><div><b>4</b><small>그래플링</small></div><div><b>4</b><small>운영</small></div><div><b>4</b><small>카디오</small></div></div><div class="choose">선수 선택 <span>→</span></div></button>
+</div>
+<div class="rules-strip"><div class="rule"><b>01. 3라운드 판정</b><span>각 라운드의 교환 점수를 쌓아 판정 승리를 노린다.</span></div><div class="rule"><b>02. 카드 조합</b><span>전술 포인트 3 안에서 카드를 조합해 한 번의 작전을 만든다.</span></div><div class="rule"><b>03. 덱 성장</b><span>매치에서 이기면 보상 카드 하나를 골라 덱을 강화한다.</span></div></div>
+</section>
+<section id="gameView" hidden>
+<div class="game-head"><div><div class="eyebrow" id="matchEyebrow">ROOKIE CIRCUIT · MATCH 01</div><h2 id="matchTitle">첫 번째 도전자</h2><div class="sub" id="matchSub">3라운드 · 라운드당 3번의 작전 교환</div></div><button class="ghost-btn" onclick="confirmRestart()">RUN 재시작 ↻</button></div>
+<div class="fighters-row"><div class="fighter-panel" id="playerPanel"></div><div class="vs-panel"><div class="vs">VS</div><div class="round-label" id="roundLabel">ROUND 1</div><div class="scoreline" id="roundScore">0 <span>:</span> 0</div></div><div class="fighter-panel opponent" id="opponentPanel"></div></div>
+<div class="arena-info"><div class="round-track" id="roundTrack"><i class="round-dot current"></i><i class="round-dot"></i><i class="round-dot"></i></div><div class="arena-note" id="exchangeNote">작전 교환 1 / 3</div><div class="score-small">매치 라운드 <b id="matchRoundScore">0 : 0</b></div></div>
+<div class="main-grid"><div class="side-column">
+<div class="panel"><div class="panel-title">상대의 다음 운영 <small>OPPONENT READ</small></div><div class="intent" id="intentPanel"></div><div class="resources"><div class="resource"><small>내 스태미나</small><strong id="playerStamina">100%</strong><em>●</em><div class="bar" style="margin-top:8px"><i id="playerStaminaBar" style="width:100%"></i></div></div><div class="resource"><small>상대 스태미나</small><strong id="opponentStamina">100%</strong><em>●</em><div class="bar" style="margin-top:8px"><i id="opponentStaminaBar" style="width:100%"></i></div></div></div></div>
+<div class="panel"><div class="panel-title">경기 기록 <small>LIVE COMMENTARY</small></div><div class="log" id="logPanel"></div></div></div>
+<div class="play-column"><div class="panel hand-panel"><div class="hand-intro"><div><h3>작전 덱</h3><p>카드를 선택해 이번 교환에서 사용할 작전을 구성하라.</p></div><div class="ap-box"><small>전술 포인트</small><b id="apValue">3 / 3</b></div></div><div class="cards" id="handPanel"></div><div class="selection-bar"><div class="selection-text" id="selectionText">카드를 선택하라. 선택한 카드의 비용 합계는 전술 포인트를 넘을 수 없다.</div><div class="action-buttons"><button class="secondary-btn" onclick="clearSelection()">선택 해제</button><button class="primary-btn" id="executeBtn" onclick="executePlan()" disabled>작전 실행 →</button></div></div></div>
+<div class="panel"><div class="panel-title">이번 매치의 판정 현황 <small>ROUND SCORECARD</small></div><div id="scorecard" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div></div></div></div>
+<div class="footer-note">CAGE TACTICS는 실제 경기의 운영 요소를 추상화한 전략 카드 게임임. 실제 격투 동작을 안내하거나 재현하지 않음.</div>
+</section></div>
+<div id="modalRoot"></div>
+<script>
+"use strict";
+const fighters={
+striker:{id:"striker",name:"강태오",style:"정밀 타격형",stats:{strike:5,grapple:2,iq:4,cardio:3},signature:"precision"},
+wrestler:{id:"wrestler",name:"박도윤",style:"컨트롤 레슬러형",stats:{strike:2,grapple:5,iq:4,cardio:3},signature:"mat"},
+balanced:{id:"balanced",name:"서유진",style:"올라운더",stats:{strike:4,grapple:4,iq:4,cardio:4},signature:"adaptSig"}
+};
+const cards={
+jab:{name:"리듬 견제",type:"strike",typeName:"STAND-UP",cost:1,value:3,stat:"strike",desc:"안정적인 기본 운영. 적은 비용으로 점수를 노린다.",power:"기본 운영"},
+combination:{name:"연속 전개",type:"strike",typeName:"STAND-UP",cost:2,value:5,stat:"strike",desc:"타격 특성을 살려 높은 점수를 노리는 선택.",power:"고득점"},
+footwork:{name:"거리 운영",type:"tactic",typeName:"RING IQ",cost:1,value:2,stat:"iq",desc:"흐름을 정돈한다. 상대의 압박에 유리하다.",power:"압박 대응",counter:["pressure"]},
+clinch:{name:"클린치 컨트롤",type:"grapple",typeName:"GRAPPLING",cost:2,value:4,stat:"grapple",desc:"그래플링 능력을 활용해 경기 흐름을 가져온다.",power:"컨트롤"},
+takedown:{name:"그래플링 전환",type:"grapple",typeName:"GRAPPLING",cost:2,value:5,stat:"grapple",desc:"그래플링 중심의 높은 득점 선택.",power:"고득점"},
+position:{name:"포지션 관리",type:"control",typeName:"GROUND CONTROL",cost:1,value:3,stat:"grapple",desc:"현재 흐름을 안정적으로 유지한다.",power:"안정 운영"},
+guard:{name:"수비적 운영",type:"defense",typeName:"DEFENSE",cost:1,value:2,stat:"iq",desc:"상대의 공격 흐름을 줄이는 방어 카드.",power:"상대 점수 -2",reduce:2},
+counter:{name:"타이밍 읽기",type:"counter",typeName:"COUNTER",cost:2,value:4,stat:"iq",desc:"상대가 압박을 예고했을 때 보너스를 얻는다.",power:"압박 예측 보너스",counter:["pressure","strike"]},
+pace:{name:"호흡 조절",type:"recovery",typeName:"PACE CONTROL",cost:1,value:2,stat:"cardio",desc:"점수는 낮지만 스태미나를 회복한다.",power:"스태미나 +10",recover:10},
+feint:{name:"전략적 페인트",type:"tactic",typeName:"RING IQ",cost:1,value:3,stat:"iq",desc:"상대의 예상과 다른 흐름으로 전개한다.",power:"유연한 전개"},
+pressure:{name:"페이스 압박",type:"strike",typeName:"TEMPO",cost:2,value:4,stat:"strike",desc:"경기 주도권을 적극적으로 가져오는 선택.",power:"주도권"},
+adapt:{name:"상황 적응",type:"tactic",typeName:"RING IQ",cost:2,value:4,stat:"iq",desc:"상대의 운영을 읽고 균형 있게 대응한다.",power:"범용 대응"},
+precision:{name:"정밀한 리듬",type:"strike",typeName:"SIGNATURE",cost:1,value:5,stat:"strike",desc:"강태오 전용. 타격 능력을 극대화하는 시그니처 카드.",power:"전용 카드"},
+mat:{name:"매트 컨트롤",type:"grapple",typeName:"SIGNATURE",cost:1,value:5,stat:"grapple",desc:"박도윤 전용. 그래플링 컨트롤에 특화된 카드.",power:"전용 카드"},
+adaptSig:{name:"리드 앤 리액트",type:"counter",typeName:"SIGNATURE",cost:1,value:4,stat:"iq",desc:"서유진 전용. 상대의 흐름에 따라 추가 점수를 얻는다.",power:"범용 대응",counter:["pressure","grapple","strike"]}
+};
+const opponents=[
+{name:"이준혁",alias:"THE SPARK",style:"빠른 템포형",kind:"striker",stats:{strike:4,grapple:2,iq:3,cardio:3},desc:"초반부터 빠르게 흐름을 가져오려 한다."},
+{name:"최민석",alias:"THE ANCHOR",style:"컨트롤형",kind:"grappler",stats:{strike:3,grapple:5,iq:4,cardio:3},desc:"안정적인 운영으로 점수를 쌓는 타입이다."},
+{name:"한서준",alias:"THE ALL-ROUNDER",style:"종합 운영형",kind:"balanced",stats:{strike:4,grapple:4,iq:5,cardio:4},desc:"상황에 맞춰 전략을 바꾸는 마지막 도전자."}
+];
+const intentPool={
+striker:[{type:"pressure",label:"템포 압박",power:4,stat:"strike",desc:"빠른 흐름으로 주도권을 잡으려 한다."},{type:"strike",label:"타격 중심 운영",power:5,stat:"strike",desc:"스탠드업 교환에서 점수를 노린다."},{type:"tactic",label:"거리 유지",power:3,stat:"iq",desc:"안전한 거리에서 흐름을 조절한다."}],
+grappler:[{type:"grapple",label:"그래플링 전개",power:5,stat:"grapple",desc:"그래플링 교환을 중심으로 점수를 노린다."},{type:"control",label:"포지션 컨트롤",power:4,stat:"grapple",desc:"경기 흐름을 안정적으로 관리하려 한다."},{type:"tactic",label:"페이스 조절",power:3,stat:"iq",desc:"무리하지 않고 경기 리듬을 유지한다."}],
+balanced:[{type:"strike",label:"타격 중심 운영",power:4,stat:"strike",desc:"상황을 살펴 타격 교환을 선택했다."},{type:"grapple",label:"그래플링 전개",power:4,stat:"grapple",desc:"그래플링으로 다른 흐름을 만들려 한다."},{type:"pressure",label:"템포 압박",power:5,stat:"iq",desc:"라운드 주도권을 강하게 노린다."},{type:"tactic",label:"유연한 운영",power:4,stat:"iq",desc:"상대 선택에 맞춰 대응하려 한다."}]
+};
+const rewardPool=["combination","clinch","takedown","position","counter","pace","feint","pressure","adapt","guard","footwork","jab"];
+let state=null,currentIntent=null,selected=[],logLines=[];
+function el(id){return document.getElementById(id)}
+function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
+function shuffle(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function addLog(text,kind){logLines.unshift({text:text,kind:kind||""});logLines=logLines.slice(0,18)}
+function startRun(id){
+ const f=fighters[id];state={fighter:id,deck:shuffle(["jab","jab","combination","footwork","clinch","position","guard","counter","pace",f.signature]),hand:[],discard:[],fightIndex:0,playerStamina:100,opponentStamina:100,round:1,exchange:1,ap:3,roundPlayer:0,roundOpponent:0,roundValueP:0,roundValueO:0,playerRounds:0,opponentRounds:0,totalP:0,totalO:0,rounds:[],wins:0};
+ selected=[];logLines=[];el("startView").hidden=true;el("gameView").hidden=false;setupFight();
+}
+function setupFight(){
+ const opp=opponents[state.fightIndex];state.round=1;state.exchange=1;state.roundPlayer=0;state.roundOpponent=0;state.roundValueP=0;state.roundValueO=0;state.playerRounds=0;state.opponentRounds=0;state.totalP=0;state.totalO=0;state.rounds=[];state.playerStamina=clamp(state.playerStamina+10,70,100);state.opponentStamina=100;state.hand=[];state.discard=[];state.deck=shuffle(state.deck.concat([]));selected=[];logLines=[];addLog("매치가 시작됐다. 상대는 "+opp.name+" — "+opp.style+".","system");drawToHand();setupExchange();
+}
+function drawToHand(){while(state.hand.length<5){if(state.deck.length===0){if(!state.discard.length)break;state.deck=shuffle(state.discard);state.discard=[];}state.hand.push(state.deck.pop());}}
+function setupExchange(){state.ap=3;selected=[];const opp=opponents[state.fightIndex],pool=intentPool[opp.kind];currentIntent=pool[Math.floor(Math.random()*pool.length)];renderGame()}
+function fighterPanelHTML(f,isOpponent){
+ const label=isOpponent?"OPPONENT":"YOUR CORNER",stamina=isOpponent?state.opponentStamina:state.playerStamina,s=f.stats;
+ return '<div class="panel-top"><span class="tag">'+label+'</span><span class="tag">'+(isOpponent?"RIVAL":"ROOKIE")+'</span></div><h3>'+f.name+'</h3><div class="archetype">'+(isOpponent?f.alias+" · "+f.style:f.style)+'</div><div class="bars"><div class="barline"><span>스태미나</span><b>'+Math.round(stamina)+'%</b></div><div class="bar"><i style="width:'+stamina+'%"></i></div></div><div class="statline"><span class="statchip">타격 <b>'+s.strike+'</b></span><span class="statchip">그래플링 <b>'+s.grapple+'</b></span><span class="statchip">운영 <b>'+s.iq+'</b></span><span class="statchip">카디오 <b>'+s.cardio+'</b></span></div>';
+}
+function renderGame(){
+ const f=fighters[state.fighter],opp=opponents[state.fightIndex];
+ el("matchEyebrow").textContent="ROOKIE CIRCUIT · MATCH 0"+(state.fightIndex+1);
+ el("matchTitle").textContent=["첫 번째 도전자","두 번째 도전자","챔피언 결정전"][state.fightIndex];
+ el("matchSub").textContent=opp.name+" · "+opp.style+" · 3라운드 / 라운드당 3번의 작전 교환";
+ el("playerPanel").innerHTML=fighterPanelHTML(f,false);el("opponentPanel").innerHTML=fighterPanelHTML(opp,true);
+ el("roundLabel").textContent="ROUND "+state.round;el("roundScore").innerHTML=state.roundPlayer+" <span>:</span> "+state.roundOpponent;
+ el("roundTrack").innerHTML=[1,2,3].map(n=>'<i class="round-dot '+(n<state.round?"done":n===state.round?"current":"")+'"></i>').join("");
+ el("exchangeNote").textContent="작전 교환 "+state.exchange+" / 3";el("matchRoundScore").textContent=state.playerRounds+" : "+state.opponentRounds;
+ el("intentPanel").innerHTML='<div class="intent-label">OPPONENT INTENT · READ IT</div><h3>'+currentIntent.label+'</h3><p>'+currentIntent.desc+'</p><span class="power">예상 운영 수치 '+currentIntent.power+'</span>';
+ el("playerStamina").textContent=Math.round(state.playerStamina)+"%";el("opponentStamina").textContent=Math.round(state.opponentStamina)+"%";
+ el("playerStaminaBar").style.width=state.playerStamina+"%";el("opponentStaminaBar").style.width=state.opponentStamina+"%";
+ el("apValue").textContent=state.ap+" / 3";renderHand();renderLog();renderScorecard();
+}
+function renderHand(){
+ el("handPanel").innerHTML=state.hand.map((id,i)=>{const c=cards[id],s=selected.includes(i),disabled=c.cost>state.ap&&!s;return '<button class="card '+(s?"selected ":"")+(disabled?"disabled":"")+'" onclick="toggleCard('+i+')" '+(disabled?"disabled":"")+'><span class="card-cost">'+c.cost+'</span>'+(s?'<span class="selected-mark">✓</span>':'')+'<div class="card-type">'+c.typeName+'</div><h4>'+c.name+'</h4><p>'+c.desc+'</p><div class="card-power"><span>'+c.power+'</span><b>+'+c.value+'</b></div></button>'}).join("");
+ const used=selected.reduce((sum,i)=>sum+cards[state.hand[i]].cost,0),total=selected.reduce((sum,i)=>sum+cards[state.hand[i]].value,0);
+ el("selectionText").innerHTML=selected.length?'<strong>'+selected.length+'장 선택 · '+used+' AP 사용</strong>　예상 기본 합산 '+total+'점':'카드를 선택하라. 선택한 카드의 비용 합계는 전술 포인트를 넘을 수 없다.';
+ el("executeBtn").disabled=selected.length===0;
+}
+function toggleCard(i){if(!state||!state.hand[i])return;if(selected.includes(i))selected=selected.filter(x=>x!==i);else{const cost=selected.reduce((sum,k)=>sum+cards[state.hand[k]].cost,0);if(cost+cards[state.hand[i]].cost>state.ap)return;selected.push(i)}renderHand()}
+function clearSelection(){selected=[];renderHand()}
+function renderLog(){el("logPanel").innerHTML=logLines.map(x=>'<div class="log-entry '+x.kind+'">'+x.text+'</div>').join("")}
+function renderScorecard(){
+ el("scorecard").innerHTML=[0,1,2].map(i=>{const r=state.rounds[i],label=r?(r.winner==="P"?"내 라운드 승리":r.winner==="O"?"상대 라운드 승리":"접전"):(i+1===state.round?"진행 중":"대기");return '<div style="background:#0c141f;border:1px solid #2a3b4e;padding:11px"><div style="font-size:9px;color:#8797aa;letter-spacing:1px">ROUND 0'+(i+1)+'</div><div style="font-size:18px;font-weight:900;margin:7px 0;color:'+(r?(r.winner==="P"?"var(--green)":r.winner==="O"?"var(--red)":"var(--gold)"):"var(--text)")+'">'+(r?r.p+" : "+r.o:i+1===state.round?state.roundPlayer+" : "+state.roundOpponent:"—")+'</div><div style="font-size:9px;color:#8c9caf">'+label+'</div></div>'}).join("");
+}
+function executePlan(){
+ if(!selected.length)return;const f=fighters[state.fighter],opp=opponents[state.fightIndex],chosen=selected.map(i=>cards[state.hand[i]]);let pScore=0,used=0,recover=0,reduce=0,hasCounter=false;
+ chosen.forEach(c=>{used+=c.cost;pScore+=c.value+f.stats[c.stat]*0.38;if(c.recover)recover+=c.recover;if(c.reduce)reduce+=c.reduce;if(c.counter&&c.counter.includes(currentIntent.type))hasCounter=true});
+ if(chosen.length>1)pScore+=(chosen.length-1)*0.9;if(chosen.some(c=>c.type==="strike")&&chosen.some(c=>c.type==="grapple"))pScore+=1.2;
+ if(hasCounter){pScore+=2;addLog("상대의 예고를 읽은 카드 조합! 대응 보너스 +2.","good")}
+ let oScore=currentIntent.power+opp.stats[currentIntent.stat]*0.42+(Math.random()*1.6)-reduce;
+ if(state.playerStamina<45)pScore-=1.5;if(state.opponentStamina<45)oScore-=1;pScore+=Math.random()*1.5;
+ state.playerStamina=clamp(state.playerStamina-Math.max(1,used*2.1-f.stats.cardio*0.45)+recover,0,100);state.opponentStamina=clamp(state.opponentStamina-3.5,0,100);
+ state.totalP+=pScore;state.totalO+=oScore;state.roundValueP+=pScore;state.roundValueO+=oScore;
+ let result;if(pScore>oScore){state.roundPlayer++;result="good"}else if(pScore<oScore){state.roundOpponent++;result="bad"}else{state.roundPlayer+=0.5;state.roundOpponent+=0.5;result="system"}
+ addLog("내 작전: <strong>"+chosen.map(c=>c.name).join(" + ")+"</strong> ("+pScore.toFixed(1)+"점) · 상대 "+oScore.toFixed(1)+"점",result);
+ selected.slice().sort((a,b)=>b-a).forEach(i=>{state.discard.push(state.hand[i]);state.hand.splice(i,1)});selected=[];
+ if(state.exchange<3){state.exchange++;drawToHand();setupExchange()}else{finishRound()}
+}
+function finishRound(){
+ let winner="D";if(state.roundPlayer>state.roundOpponent)winner="P";else if(state.roundOpponent>state.roundPlayer)winner="O";else if(state.roundValueP>state.roundValueO)winner="P";else if(state.roundValueO>state.roundValueP)winner="O";
+ if(winner==="P")state.playerRounds++;if(winner==="O")state.opponentRounds++;state.rounds.push({p:state.roundPlayer,o:state.roundOpponent,winner:winner});
+ addLog("ROUND "+state.round+" 종료 — "+(winner==="P"?"내가 라운드를 가져왔다.":winner==="O"?"상대가 라운드를 가져갔다.":"팽팽한 라운드."),"system");
+ if(state.round<3){state.round++;state.exchange=1;state.roundPlayer=0;state.roundOpponent=0;state.roundValueP=0;state.roundValueO=0;drawToHand();setupExchange()}else{finishFight()}
+}
+function finishFight(){
+ const won=state.playerRounds>state.opponentRounds||(state.playerRounds===state.opponentRounds&&state.totalP>=state.totalO);
+ if(won){state.wins++;addLog("매치 승리! 판정 "+state.playerRounds+" : "+state.opponentRounds,"good");if(state.fightIndex===2){showFinal(true);return}showReward()}else{showFinal(false)}
+}
+function showReward(){
+ const picks=shuffle(rewardPool).slice(0,3),opp=opponents[state.fightIndex];
+ el("modalRoot").innerHTML='<div class="modal-backdrop"><div class="modal"><div class="result-mark">MATCH '+(state.fightIndex+1)+' · VICTORY</div><h2>다음 경기를 위한 보상</h2><p>'+opp.name+'을(를) 상대로 판정 승리를 거뒀다. 다음 매치에 가져갈 카드 한 장을 덱에 추가하라.</p><div class="reward-grid">'+picks.map(id=>{const c=cards[id];return '<button class="reward-card" onclick="takeReward(\\''+id+'\\')"><small>'+c.typeName+' · COST '+c.cost+'</small><h3>'+c.name+'</h3><p>'+c.desc+'</p><b>'+c.power+'　/　+'+c.value+'</b></button>'}).join("")+'</div><div class="modal-actions"><span style="color:#7f8fa3;font-size:10px;margin-right:auto">덱 카드 '+state.deck.length+'장 + 버린 카드 '+state.discard.length+'장</span></div></div></div>';
+}
+function takeReward(id){state.deck.push(id);el("modalRoot").innerHTML="";state.fightIndex++;setupFight()}
+function showFinal(won){
+ const key="cageTacticsCareerWins";let record=0;try{record=Number(localStorage.getItem(key)||0);if(won){record++;localStorage.setItem(key,String(record))}}catch(e){}
+ el("recordPill").textContent="CAREER WINS · "+record;
+ el("modalRoot").innerHTML='<div class="modal-backdrop"><div class="modal"><div class="result-mark">'+(won?"ROOKIE CIRCUIT · CHAMPION":"ROOKIE CIRCUIT · RUN ENDED")+'</div><h2>'+(won?"챔피언 등극.":"이번 도전은 여기까지.")+'</h2><p>'+(won?"세 명의 도전자를 모두 넘어 루키 서킷의 챔피언이 됐다. 덱 구성과 경기 운영이 만들어낸 승리다.":"상대가 더 많은 라운드를 가져갔다. 선수의 강점에 맞춰 카드를 조합하고, 상대의 예고를 읽는 것이 중요하다.")+'</p><div class="result-stats"><div><b>'+state.wins+'</b><span>매치 승리</span></div><div><b>'+state.playerRounds+'</b><span>마지막 매치 라운드 승리</span></div><div><b>'+record+'</b><span>커리어 우승</span></div></div><div class="modal-actions"><button class="secondary-btn" onclick="closeToMenu()">선수 선택으로</button><button class="primary-btn" onclick="startRun(\\''+state.fighter+'\\')">다시 도전 ↻</button></div></div></div>';
+}
+function closeToMenu(){el("modalRoot").innerHTML="";el("gameView").hidden=true;el("startView").hidden=false;updateRecord()}
+function updateRecord(){let n=0;try{n=Number(localStorage.getItem("cageTacticsCareerWins")||0)}catch(e){}el("recordPill").textContent="CAREER WINS · "+n}
+function confirmRestart(){el("modalRoot").innerHTML='<div class="modal-backdrop"><div class="modal" style="max-width:430px"><div class="result-mark">RESTART RUN</div><h2>도전을 다시 시작할까?</h2><p>현재 매치 진행 상황과 덱 보상은 초기화된다.</p><div class="modal-actions"><button class="secondary-btn" onclick="el(\\'modalRoot\\').innerHTML=\\'\\'">계속 플레이</button><button class="primary-btn" onclick="startRun(\\''+state.fighter+'\\');el(\\'modalRoot\\').innerHTML=\\'\\'">다시 시작</button></div></div></div>'}
+updateRecord();
+</script></body></html>
