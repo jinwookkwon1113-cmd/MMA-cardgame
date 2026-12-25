@@ -161,7 +161,7 @@ function onMessage(msg){
  }
  if(msg.type==="ready_status"&&!isHost){ready[0]=!!(msg.ready&&msg.ready[0]);renderReady();return}
  if(msg.type==="rematch_request"&&isHost&&game&&game.winner!==null){rematchRequested=true;showMatchEnd(game.winner);return}
- if(msg.type==="match_start"&&!isHost){$("endOverlay").classList.add("hidden");game=msg.state;localHand=msg.hand.slice();localIndex=1;selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;showView("matchView");renderMatch();return}
+ if(msg.type==="match_start"&&!isHost){$("endOverlay").classList.add("hidden");rematchSent=false;rematchRequested=false;game=msg.state;localHand=msg.hand.slice();localIndex=1;selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;showView("matchView");renderMatch();return}
  if(msg.type==="round_start"&&!isHost){game=msg.state;localHand=msg.hand.slice();selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;renderMatch();return}
  if(msg.type==="reveal"&&!isHost){applyReveal(msg);return}
  if(msg.type==="turn_start"&&!isHost){game=msg.state;selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;renderMatch();return}
