@@ -6,31 +6,35 @@
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <style>
 :root{--bg:#090d14;--panel:#111a26;--line:#29394d;--muted:#8595a9;--text:#eef3f9;--gold:#e8ba66;--red:#ef7979;--blue:#7ebcf2;--green:#79d0a7;--purple:#b49cff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b2b3d 0%,#0b111a 48%,#080c12 100%);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}.wrap{max-width:1200px;margin:0 auto;padding:22px 24px 48px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1b2b3d 0%,#0b111a 48%,#080c12 100%);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}.wrap{max-width:1240px;margin:0 auto;padding:22px 24px 48px}
 .topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:4px 0 17px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #8e713b;background:linear-gradient(145deg,#3d321e,#171c23);display:grid;place-items:center;color:var(--gold);font-weight:950;font-size:17px;clip-path:polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%)}.brand h1{font-size:15px;letter-spacing:2px;margin:0;font-weight:950}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.2px;margin-top:4px}.tagline{font-size:10px;letter-spacing:1.6px;color:var(--muted);border:1px solid var(--line);padding:8px 11px}
 .eyebrow{font-size:10px;color:var(--gold);letter-spacing:2.4px;font-weight:900}.hero{padding:28px 0 20px}.hero h2{font-size:clamp(34px,5.2vw,64px);line-height:1.02;letter-spacing:-2.6px;margin:13px 0 15px;font-weight:950}.hero h2 em{font-style:normal;color:var(--gold)}.hero p{max-width:760px;color:#aab7c7;line-height:1.8;font-size:13px;margin:0}.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 0 13px}.section-head h3{font-size:13px;letter-spacing:1.5px;margin:0}.section-head span{font-size:10px;color:var(--muted)}
 .fighters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fighter{position:relative;text-align:left;color:var(--text);background:linear-gradient(145deg,#172536,#101722);border:1px solid var(--line);padding:17px;min-height:177px;transition:.16s}.fighter:hover{transform:translateY(-2px);border-color:#9b8050}.fighter.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px #e8ba6655,0 8px 25px #0004;background:linear-gradient(145deg,#302a20,#17202b)}.fighter .num{font-size:9px;color:var(--gold);letter-spacing:2px;font-weight:900}.fighter h4{font-size:20px;margin:10px 0 4px}.fighter .style{font-size:10px;color:var(--muted);letter-spacing:.8px}.fighter p{font-size:11px;color:#aab7c7;line-height:1.55;margin:10px 0 11px}.bonus{display:inline-block;font-size:9px;color:#ebd5a4;border:1px solid #665338;padding:5px 7px}.select-mark{position:absolute;right:15px;top:15px;color:var(--gold);font-size:15px}
-.connection-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.connect-panel{background:linear-gradient(145deg,#141f2d,#0e151f);border:1px solid var(--line);padding:18px}.connect-panel h3{font-size:15px;margin:0 0 7px}.connect-panel p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 14px}.field-label{display:block;font-size:10px;color:#aab7c7;margin:0 0 6px}.text-input{width:100%;background:#09111a;color:var(--text);border:1px solid #34465b;padding:11px 12px;outline:none;border-radius:2px}.text-input:focus{border-color:var(--gold)}.primary{background:linear-gradient(120deg,#e7ba67,#bd8c3f);border:1px solid #f0ce8d;color:#18130b;padding:12px 15px;font-size:11px;font-weight:950;letter-spacing:1px}.primary:hover{filter:brightness(1.08)}.secondary{background:#172333;border:1px solid #35475e;color:#d3deeb;padding:11px 14px;font-size:10px}.secondary:hover{border-color:#8298b2}.wide{width:100%}.note-strip{margin-top:13px;border:1px solid var(--line);background:#0c131d;padding:12px 14px;color:#8d9db1;font-size:10px;line-height:1.6}.note-strip b{color:#d6e0ec}
-.hidden{display:none!important}.lobby-card{max-width:760px;margin:36px auto;background:linear-gradient(145deg,#172434,#0f1721);border:1px solid var(--line);padding:24px}.lobby-card h2{font-size:25px;margin:7px 0}.lobby-desc{color:#a9b7c7;font-size:12px;line-height:1.7}.room-code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#090f17;border:1px dashed #8b7045;padding:13px 15px;margin:16px 0}.room-code strong{font-size:22px;letter-spacing:4px;color:var(--gold);overflow-wrap:anywhere}.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.player-slot{border:1px solid var(--line);background:#0c141e;padding:13px}.player-slot small{font-size:9px;color:var(--muted);letter-spacing:1.5px}.player-slot h3{font-size:16px;margin:7px 0 3px}.player-slot p{font-size:10px;color:#aab7c7;margin:0}.status-line{font-size:11px;color:var(--gold);margin:13px 0;min-height:18px}.lobby-actions{display:flex;gap:8px}.lobby-actions button{flex:1}
+.connection-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.connect-panel{background:linear-gradient(145deg,#141f2d,#0e151f);border:1px solid var(--line);padding:18px}.connect-panel h3{font-size:15px;margin:0 0 7px}.connect-panel p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 14px}.field-label{display:block;font-size:10px;color:#aab7c7;margin:0 0 6px}.text-input{width:100%;background:#09111a;color:var(--text);border:1px solid #34465b;padding:11px 12px;outline:none;border-radius:2px}.text-input:focus{border-color:var(--gold)}.primary{background:linear-gradient(120deg,#e7ba67,#bd8c3f);border:1px solid #f0ce8d;color:#18130b;padding:12px 15px;font-size:11px;font-weight:950;letter-spacing:1px}.primary:hover{filter:brightness(1.08)}.secondary{background:#172333;border:1px solid #35475e;color:#d3deeb;padding:11px 14px;font-size:10px}.secondary:hover{border-color:#8298b2}.wide{width:100%}.note-strip{margin-top:13px;border:1px solid var(--line);background:#0c131d;padding:12px 14px;color:#8d9db1;font-size:10px;line-height:1.6}.note-strip b{color:#d6e0ec}.hidden{display:none!important}
+.lobby-card{max-width:760px;margin:36px auto;background:linear-gradient(145deg,#172434,#0f1721);border:1px solid var(--line);padding:24px}.lobby-card h2{font-size:25px;margin:7px 0}.lobby-desc{color:#a9b7c7;font-size:12px;line-height:1.7}.room-code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#090f17;border:1px dashed #8b7045;padding:13px 15px;margin:16px 0}.room-code strong{font-size:22px;letter-spacing:4px;color:var(--gold);overflow-wrap:anywhere}.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.player-slot{border:1px solid var(--line);background:#0c141e;padding:13px}.player-slot small{font-size:9px;color:var(--muted);letter-spacing:1.5px}.player-slot h3{font-size:16px;margin:7px 0 3px}.player-slot p{font-size:10px;color:#aab7c7;margin:0}.status-line{font-size:11px;color:var(--gold);margin:13px 0;min-height:18px}.lobby-actions{display:flex;gap:8px}.lobby-actions button{flex:1}
 .game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0 15px}.game-head h2{font-size:22px;margin:7px 0 3px}.game-head p{font-size:10px;color:var(--muted);margin:0}.connection-status{border:1px solid #365b4c;color:var(--green);font-size:10px;letter-spacing:1px;padding:7px 10px}
 .scoreboard{display:grid;grid-template-columns:1fr 140px 1fr;gap:10px}.fighter-panel{background:linear-gradient(145deg,#172434,#101721);border:1px solid var(--line);padding:14px 16px;min-width:0}.fighter-panel.opponent{background:linear-gradient(145deg,#2b2029,#151720);border-color:#52343b}.fighter-top{display:flex;justify-content:space-between;align-items:center}.fighter-top small{font-size:9px;letter-spacing:1.5px;color:var(--gold);font-weight:900}.opponent .fighter-top small{color:var(--red)}.fighter-panel h3{font-size:19px;margin:7px 0 3px}.fighter-panel .fighter-sub{font-size:10px;color:var(--muted)}.meter{margin-top:12px}.meter-line{font-size:9px;color:#a9b7c7;display:flex;justify-content:space-between;margin-bottom:5px}.bar{height:6px;background:#080e15;border:1px solid #293647}.bar i{height:100%;display:block;background:linear-gradient(90deg,#a77a36,#f0c66f);transition:width .25s}.opponent .bar i{background:linear-gradient(90deg,#a94f5b,#f28a80)}.vs-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0e1620;border:1px solid var(--line);padding:10px}.vs{font-size:26px;color:#6c7d92;font-weight:950;letter-spacing:2px}.round-label{font-size:9px;color:var(--gold);letter-spacing:1.5px;font-weight:900;margin-top:8px}.score{font-size:19px;font-weight:900;margin-top:4px}.score span{font-size:10px;color:var(--muted);padding:0 4px}
 .match-info{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:13px 0}.turn-track{display:flex;gap:5px;flex:1}.turn-pip{height:5px;flex:1;background:#263548}.turn-pip.done{background:var(--gold)}.turn-pip.now{background:#f6d999;box-shadow:0 0 9px #e9b85d70}.match-info span{font-size:10px;color:var(--muted);white-space:nowrap}
-.battle-grid{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:13px;align-items:start}.hand-panel,.info-panel{background:linear-gradient(145deg,#141f2d,#0e151f);border:1px solid var(--line);padding:16px}.panel-heading{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-bottom:13px}.panel-heading h3{font-size:14px;margin:0}.panel-heading p{font-size:10px;color:var(--muted);margin:5px 0 0}.hand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.game-card{min-height:148px;display:flex;flex-direction:column;text-align:left;color:var(--text);padding:11px 10px;background:linear-gradient(150deg,#1a2939,#101925);border:1px solid #34465b;position:relative;transition:.13s}.game-card:hover:not(:disabled){transform:translateY(-3px);border-color:#b28c4f}.game-card.selected{border:1px solid var(--gold);box-shadow:inset 0 0 0 1px #e9b85d55;background:linear-gradient(150deg,#342b1e,#17202b)}.game-card:disabled{opacity:.28;cursor:not-allowed}.game-card .type{font-size:8px;letter-spacing:1.5px;font-weight:950;margin:0 0 11px}.game-card.pressure .type{color:var(--red)}.game-card.control .type{color:var(--blue)}.game-card.counter .type{color:var(--purple)}.game-card.recovery .type{color:var(--green)}.game-card h4{font-size:12px;line-height:1.35;margin:0 0 6px}.game-card p{font-size:9px;color:#9eacbd;line-height:1.5;margin:0 0 9px}.game-card .card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid #2e3d50;padding-top:7px}.game-card .power{font-size:10px;color:#ecdfc4}.game-card .cost{font-size:9px;color:#a6b3c3}.game-card .card-check{position:absolute;top:7px;right:8px;color:var(--gold);font-size:11px}
-.selection-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;padding:12px;background:#0a111a;border:1px solid #29394d}.selection-status{font-size:10px;color:#aebccc;line-height:1.55}.selection-status strong{color:var(--gold)}.action-row{display:flex;gap:7px}.action-row button{white-space:nowrap}.result-box{background:#111d2a;border:1px solid #79613b;padding:13px 14px;margin-top:12px}.result-box h4{font-size:12px;color:var(--gold);letter-spacing:1px;margin:0 0 5px}.result-box p{font-size:11px;color:#c5cfdb;line-height:1.6;margin:0}.ready-box{border:1px solid var(--line);background:#0a111a;padding:12px;margin-top:12px}.ready-box h4{font-size:10px;color:var(--gold);letter-spacing:1.4px;margin:0 0 9px}.ready-row{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#aab7c7;padding:5px 0}.ready-row b{color:#68798c}.ready-row b.ready{color:var(--green)}.howto{font-size:10px;color:#93a3b6;line-height:1.7;margin:12px 0 0}.howto strong{color:#dce6f1}
+.battle-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:13px;align-items:start}.hand-panel,.info-panel{background:linear-gradient(145deg,#141f2d,#0e151f);border:1px solid var(--line);padding:16px}.panel-heading{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-bottom:13px}.panel-heading h3{font-size:14px;margin:0}.panel-heading p{font-size:10px;color:var(--muted);margin:5px 0 0}.hand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.game-card{min-height:151px;display:flex;flex-direction:column;text-align:left;color:var(--text);padding:11px 10px;background:linear-gradient(150deg,#1a2939,#101925);border:1px solid #34465b;position:relative;transition:.13s}.game-card:hover:not(:disabled){transform:translateY(-3px);border-color:#b28c4f}.game-card.selected{border:1px solid var(--gold);box-shadow:inset 0 0 0 1px #e9b85d55;background:linear-gradient(150deg,#342b1e,#17202b)}.game-card:disabled{opacity:.28;cursor:not-allowed}.game-card .type{font-size:8px;letter-spacing:1.5px;font-weight:950;margin:0 0 11px}.game-card.pressure .type{color:var(--red)}.game-card.control .type{color:var(--blue)}.game-card.counter .type{color:var(--purple)}.game-card.recovery .type{color:var(--green)}.game-card h4{font-size:12px;line-height:1.35;margin:0 0 6px}.game-card p{font-size:9px;color:#9eacbd;line-height:1.5;margin:0 0 9px}.game-card .card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid #2e3d50;padding-top:7px}.game-card .power{font-size:10px;color:#ecdfc4}.game-card .cost{font-size:9px;color:#a6b3c3}.game-card .card-check{position:absolute;top:7px;right:8px;color:var(--gold);font-size:11px}
+.selection-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;padding:12px;background:#0a111a;border:1px solid #29394d}.selection-status{font-size:10px;color:#aebccc;line-height:1.55}.selection-status strong{color:var(--gold)}.action-row{display:flex;gap:7px}.action-row button{white-space:nowrap}.result-box{background:#111d2a;border:1px solid #79613b;padding:13px 14px;margin-top:12px}.result-box h4{font-size:12px;color:var(--gold);letter-spacing:1px;margin:0 0 5px}.result-box p{font-size:11px;color:#c5cfdb;line-height:1.6;margin:0}
+.resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.resource{background:#0b121a;border:1px solid #29394d;padding:10px}.resource small{display:block;font-size:9px;color:var(--muted);margin-bottom:5px}.resource strong{font-size:17px;color:var(--gold)}.resource .tiny{font-size:9px;color:#a6b3c3;display:block;margin-top:3px}
+.control-box{background:#0a111a;border:1px solid #29394d;padding:12px;margin-top:10px}.control-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#b7c4d3;margin-bottom:9px}.control-track{height:9px;position:relative;border:1px solid #40516a;background:linear-gradient(90deg,#563640 0%,#1b2939 50%,#385a4e 100%)}.control-center{position:absolute;top:-4px;left:50%;width:1px;height:15px;background:#bec9d4}.control-marker{position:absolute;top:-4px;width:7px;height:15px;border:1px solid #f3d69f;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 9px #e8ba6680}
+.momentum-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.momentum-dots{display:flex;gap:4px}.momentum-dots i{display:block;width:10px;height:10px;border:1px solid #5b4b30;background:#211c14}.momentum-dots i.on{background:var(--gold);box-shadow:0 0 8px #e8ba6666}.momentum-btn{background:#211c14;border:1px solid #745b31;color:#e9ca8e;padding:8px 9px;font-size:9px;font-weight:900}.momentum-btn.active{background:#534021;color:#fff0c8;border-color:#dfb55e}.momentum-btn:disabled{opacity:.35}
+.ready-box{border:1px solid var(--line);background:#0a111a;padding:12px;margin-top:10px}.ready-box h4{font-size:10px;color:var(--gold);letter-spacing:1.4px;margin:0 0 9px}.ready-row{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#aab7c7;padding:5px 0}.ready-row b{color:#68798c}.ready-row b.ready{color:var(--green)}.howto{font-size:10px;color:#93a3b6;line-height:1.7;margin:12px 0 0}.howto strong{color:#dce6f1}.intel{font-size:10px;color:#9eacbd;line-height:1.6;padding:10px;background:#111a29;border:1px solid #2d3b52;margin-top:10px}.intel b{color:#e2cb98}
 .match-end{position:fixed;inset:0;background:#05080ddd;z-index:20;display:grid;place-items:center;padding:16px;backdrop-filter:blur(7px)}.end-card{width:min(520px,100%);background:linear-gradient(145deg,#1a2838,#0f1721);border:1px solid #80653c;padding:26px;box-shadow:0 24px 90px #000b}.end-card h2{font-size:29px;margin:9px 0}.end-card p{font-size:12px;color:#acb9c8;line-height:1.7}.end-score{font-size:22px;color:var(--gold);font-weight:900;margin:17px 0}.end-actions{display:flex;gap:8px}.end-actions button{flex:1}.footer{color:#637286;font-size:9px;line-height:1.65;text-align:center;margin-top:21px}
-@media(max-width:930px){.battle-grid{grid-template-columns:1fr}.info-panel{display:grid;grid-template-columns:1fr 1fr;gap:13px}.ready-box{margin-top:0}.hand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:650px){.wrap{padding:13px 12px 30px}.tagline{display:none}.hero{padding:20px 0}.hero h2{letter-spacing:-1.5px}.fighters{grid-template-columns:1fr}.fighter{min-height:0}.connection-grid{grid-template-columns:1fr}.lobby-card{margin:15px auto;padding:17px}.players{grid-template-columns:1fr 1fr}.scoreboard{grid-template-columns:1fr 54px 1fr;gap:5px}.fighter-panel{padding:10px 8px}.fighter-panel h3{font-size:14px}.fighter-panel .fighter-sub{font-size:8px}.fighter-top small{font-size:7px}.vs{font-size:18px}.score{font-size:15px}.round-label{font-size:7px}.hand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card{min-height:133px}.info-panel{display:block}.ready-box{margin-top:12px}.selection-footer{align-items:stretch;flex-direction:column}.action-row button{flex:1}.game-head h2{font-size:18px}.match-info{gap:8px}.match-info span{font-size:8px}}
+@media(max-width:930px){.battle-grid{grid-template-columns:1fr}.info-panel{display:grid;grid-template-columns:1fr 1fr;gap:13px}.control-column{grid-column:1/-1}.hand-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){.wrap{padding:13px 12px 30px}.tagline{display:none}.hero{padding:20px 0}.hero h2{letter-spacing:-1.5px}.fighters{grid-template-columns:1fr}.fighter{min-height:0}.connection-grid{grid-template-columns:1fr}.lobby-card{margin:15px auto;padding:17px}.players{grid-template-columns:1fr 1fr}.scoreboard{grid-template-columns:1fr 54px 1fr;gap:5px}.fighter-panel{padding:10px 8px}.fighter-panel h3{font-size:14px}.fighter-panel .fighter-sub{font-size:8px}.fighter-top small{font-size:7px}.vs{font-size:18px}.score{font-size:15px}.round-label{font-size:7px}.hand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card{min-height:135px}.info-panel{display:block}.selection-footer{align-items:stretch;flex-direction:column}.action-row button{flex:1}.game-head h2{font-size:18px}.match-info{gap:8px}.match-info span{font-size:8px}.resource-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="topbar"><div class="brand"><div class="logo">CT</div><div><h1>CAGE TACTICS</h1><small>HEAD TO HEAD · MMA CARD DUEL</small></div></div><div class="tagline">READ THE RIVAL. PLAY ONE CARD.</div></header>
 <section id="startView">
- <div class="hero"><div class="eyebrow">ONLINE 1 VS 1 · SIMULTANEOUS CARD DUEL</div><h2>한 장을 숨기고,<br><em>한 수를 읽어라.</em></h2><p>덱을 키우는 로그라이크가 아님. 두 플레이어가 매 턴 카드 한 장을 비공개로 선택하고 동시에 공개하는 1대1 심리전임. 압박·운영·카운터의 상성을 읽고 3라운드 승부를 가져가라.</p></div>
- <div class="section-head"><h3>01 / 선수 선택</h3><span>선수별 특성은 특정 카드 유형에 보너스를 줌</span></div>
+ <div class="hero"><div class="eyebrow">ONLINE 1 VS 1 · SIMULTANEOUS CARD DUEL</div><h2>한 장을 숨기고,<br><em>한 수를 읽어라.</em></h2><p>두 플레이어가 매 턴 카드 한 장을 비공개로 선택하고 동시에 공개하는 1대1 심리전. 상성뿐 아니라 링 컨트롤, 기세, 스태미나, 상대의 반복 패턴까지 읽어야 함.</p></div>
+ <div class="section-head"><h3>01 / 선수 선택</h3><span>선수별 특기는 특정 카드 유형에 보너스를 줌</span></div>
  <div class="fighters" id="fighterChoices">
   <button class="fighter active" data-fighter="striker"><span class="num">FIGHTER 001</span><span class="select-mark">✓</span><h4>강태오</h4><div class="style">PRESSURE SPECIALIST</div><p>강한 템포를 만드는 공격적인 스타일.</p><span class="bonus">압박 카드 위력 +1</span></button>
-  <button class="fighter" data-fighter="grappler"><span class="num">FIGHTER 002</span><span class="select-mark"></span><h4>박도윤</h4><div class="style">CONTROL SPECIALIST</div><p>경기 흐름과 페이스를 관리하는 스타일.</p><span class="bonus">운영 카드 위력 +1</span></button>
+  <button class="fighter" data-fighter="grappler"><span class="num">FIGHTER 002</span><span class="select-mark"></span><h4>박도윤</h4><div class="style">CONTROL SPECIALIST</div><p>경기 흐름과 위치를 관리하는 스타일.</p><span class="bonus">운영 카드 위력 +1</span></button>
   <button class="fighter" data-fighter="counter"><span class="num">FIGHTER 003</span><span class="select-mark"></span><h4>서유진</h4><div class="style">COUNTER SPECIALIST</div><p>상대의 선택을 예측해 대응하는 스타일.</p><span class="bonus">카운터 카드 위력 +1</span></button>
  </div>
  <div class="section-head"><h3>02 / 온라인 대전</h3><span>친구와 방 코드로 연결</span></div>
@@ -38,7 +42,7 @@
   <div class="connect-panel"><h3>새 대전방 만들기</h3><p>방을 만든 뒤 표시되는 코드를 친구에게 전달하라. 상대가 참가하면 호스트가 대전을 시작할 수 있음.</p><label class="field-label" for="hostName">내 닉네임</label><input class="text-input" id="hostName" maxlength="14" value="플레이어 1" placeholder="닉네임"><button class="primary wide" data-action="create-room" style="margin-top:11px">방 만들기 →</button></div>
   <div class="connect-panel"><h3>친구 방 참가하기</h3><p>친구가 만든 방의 코드를 입력하면 연결을 시도함. 대소문자를 구분하지 않음.</p><label class="field-label" for="guestName">내 닉네임</label><input class="text-input" id="guestName" maxlength="14" value="플레이어 2" placeholder="닉네임" style="margin-bottom:9px"><label class="field-label" for="roomInput">방 코드</label><input class="text-input" id="roomInput" maxlength="18" placeholder="예: CT7X4K9P2Q"><button class="secondary wide" data-action="join-room" style="margin-top:11px">코드로 참가 →</button></div>
  </div>
- <div class="note-strip"><b>게임 규칙 미리보기</b>　압박은 운영을 이기고, 운영은 카운터를 이기며, 카운터는 압박을 이김. 매 턴 카드 한 장씩 사용하고 5번의 대결로 라운드 승자를 가림. 총 3라운드.</div>
+ <div class="note-strip"><b>기본 상성</b>　압박은 운영을 이기고, 운영은 카운터를 이기며, 카운터는 압박을 이김. 상성은 +2점. 링 컨트롤은 다음 대결에 위치 보너스를 주고, 기세 2칸을 소비하면 카드 위력이 +2.</div>
  <div id="startStatus" class="status-line" role="status"></div>
 </section>
 <section id="lobbyView" class="hidden">
@@ -57,19 +61,21 @@
  </div>
  <div class="match-info"><div class="turn-track" id="turnTrack"></div><span id="turnLabel">교환 1 / 5</span><span id="roundsLabel">매치 점수 0 : 0</span></div>
  <div class="battle-grid">
-  <div class="hand-panel"><div class="panel-heading"><div><h3>내 카드</h3><p>이번 교환에 낼 카드 한 장을 고른 뒤 제출.</p></div><span id="handRemaining" style="font-size:10px;color:var(--muted)">7 cards</span></div>
+  <div class="hand-panel"><div class="panel-heading"><div><h3>내 카드</h3><p>한 장 선택 → 기세 사용 여부 결정 → 비공개 제출.</p></div><span id="handRemaining" style="font-size:10px;color:var(--muted)">7 cards</span></div>
    <div class="hand-grid" id="handGrid"></div>
    <div class="selection-footer"><div class="selection-status" id="selectionStatus">카드를 선택하라. 상대에게는 두 플레이어가 모두 제출할 때까지 카드가 공개되지 않음.</div><div class="action-row"><button class="secondary" data-action="clear-selection" id="clearBtn">취소</button><button class="primary" data-action="lock-card" id="lockBtn" disabled>카드 제출</button></div></div>
    <div class="result-box hidden" id="resultBox"><h4 id="resultTitle">교환 결과</h4><p id="resultText"></p></div>
   </div>
   <aside class="info-panel">
-   <div><div class="panel-heading"><div><h3>상성 안내</h3><p>세 가지 유형의 가위바위보</p></div></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
-    <div style="padding:10px 5px;background:#271b20;border:1px solid #69404a;text-align:center"><b style="display:block;color:var(--red);font-size:11px">압박</b><small style="font-size:8px;color:#b5a6a8">운영에 강함</small></div>
-    <div style="padding:10px 5px;background:#172333;border:1px solid #3f5d79;text-align:center"><b style="display:block;color:var(--blue);font-size:11px">운영</b><small style="font-size:8px;color:#a1afbf">카운터에 강함</small></div>
-    <div style="padding:10px 5px;background:#211d31;border:1px solid #56477c;text-align:center"><b style="display:block;color:var(--purple);font-size:11px">카운터</b><small style="font-size:8px;color:#b0a8c4">압박에 강함</small></div>
-   </div></div>
-   <div class="ready-box"><h4>제출 현황</h4><div class="ready-row"><span>나</span><b id="youReady">선택 전</b></div><div class="ready-row"><span>상대</span><b id="oppReady">선택 전</b></div></div>
-   <p class="howto"><strong>전략 팁</strong><br>상성으로 이기면 보너스를 얻지만, 카드 자체의 위력과 선수 특성도 중요함. 호흡 조절 카드는 점수는 낮지만 스태미나를 회복함.</p>
+   <div class="resource-grid">
+    <div class="resource"><small>내 기세</small><strong id="youMomentum">0 / 3</strong><span class="tiny">승리 시 +1, 최대 3</span></div>
+    <div class="resource"><small>상대 기세</small><strong id="oppMomentum">0 / 3</strong><span class="tiny">강화 사용 가능 여부</span></div>
+   </div>
+   <div class="control-column">
+    <div class="control-box"><div class="control-head"><span>링 컨트롤</span><b id="controlLabel">중앙 · 균형</b></div><div class="control-track"><i class="control-center"></i><i class="control-marker" id="controlMarker" style="left:50%"></i></div><div class="momentum-row"><div><div class="momentum-dots" id="momentumDots"><i></i><i></i><i></i></div><span style="display:block;font-size:8px;color:var(--muted);margin-top:5px">내 기세 2칸 소비</span></div><button class="momentum-btn" id="burstBtn" data-action="toggle-burst" disabled>기세 폭발 +2</button></div></div>
+    <div class="ready-box"><h4>제출 현황</h4><div class="ready-row"><span>나</span><b id="youReady">선택 전</b></div><div class="ready-row"><span>상대</span><b id="oppReady">선택 중</b></div><div class="ready-row"><span>상대 최근 유형</span><b id="oppPattern">아직 없음</b></div></div>
+    <div class="howto"><strong>전략 요령</strong><br>상성으로 이기면 +2점과 기세를 얻음. 링 컨트롤이 유리하면 +1점. 같은 유형을 연속으로 내면 패턴 분석 카드에 읽힐 수 있음. 기세 2칸을 쓰면 카드 위력 +2.</div>
+   </div>
   </aside>
  </div>
 </section>
@@ -83,19 +89,24 @@ const FIGHTERS={
  counter:{name:"서유진",style:"COUNTER SPECIALIST",bonusType:"counter"}
 };
 const CARDS={
- p1:{name:"페이스 압박",type:"pressure",label:"압박",power:3,cost:12,desc:"템포를 올려 먼저 주도권을 노림."},
- p2:{name:"연속 전개",type:"pressure",label:"압박",power:5,cost:18,desc:"강한 압박. 점수는 높지만 소모가 큼."},
- c1:{name:"거리 운영",type:"control",label:"운영",power:3,cost:8,desc:"차분하게 흐름과 거리를 관리."},
- c2:{name:"흐름 장악",type:"control",label:"운영",power:4,cost:12,desc:"경기 리듬을 안정적으로 가져옴."},
- k1:{name:"타이밍 읽기",type:"counter",label:"카운터",power:3,cost:7,desc:"상대의 선택을 기다렸다가 대응."},
- k2:{name:"리듬 역이용",type:"counter",label:"카운터",power:4,cost:10,desc:"상대의 템포를 읽고 흐름을 바꿈."},
- r1:{name:"호흡 조절",type:"recovery",label:"회복",power:2,cost:-20,desc:"이번 점수는 낮지만 스태미나 20 회복."}
+ p1:{name:"페이스 압박",type:"pressure",label:"압박",power:3,cost:10,control:-1,desc:"템포를 올려 먼저 주도권을 노림."},
+ p2:{name:"강한 전개",type:"pressure",label:"압박",power:5,cost:18,control:-2,desc:"높은 위력. 스태미나 소모와 위치 손실이 큼."},
+ p3:{name:"리듬 몰이",type:"pressure",label:"압박",power:4,cost:13,control:0,gain:1,desc:"기세를 얻는 균형형 압박 카드."},
+ p4:{name:"변칙 템포",type:"pressure",label:"압박",power:3,cost:8,control:1,desc:"낮은 소모로 흐름을 흔드는 선택."},
+ c1:{name:"거리 운영",type:"control",label:"운영",power:3,cost:6,control:2,desc:"위치를 잡고 다음 교환을 준비."},
+ c2:{name:"센터 장악",type:"control",label:"운영",power:4,cost:12,control:3,desc:"링 중앙 주도권을 크게 가져옴."},
+ c3:{name:"페이스 관리",type:"control",label:"운영",power:2,cost:-8,control:1,drain:1,desc:"스태미나 8 회복, 상대 기세 1 감소."},
+ c4:{name:"전술적 전환",type:"control",label:"운영",power:3,cost:7,control:1,gain:1,desc:"위치를 지키며 기세도 축적."},
+ k1:{name:"타이밍 읽기",type:"counter",label:"카운터",power:3,cost:7,control:0,desc:"상대의 선택에 대응하는 기본 카운터."},
+ k2:{name:"패턴 분석",type:"counter",label:"카운터",power:2,cost:4,control:0,repeat:2,desc:"상대가 직전과 같은 유형이면 추가 +2점."},
+ k3:{name:"역습 설계",type:"counter",label:"카운터",power:4,cost:12,control:-1,desc:"강한 대응이지만 체력 소모가 큼."},
+ k4:{name:"흐름 차단",type:"counter",label:"카운터",power:2,cost:5,control:1,drain:1,desc:"상대의 기세를 빼앗고 위치를 정돈."},
+ r1:{name:"호흡 조절",type:"recovery",label:"회복",power:1,cost:-18,control:0,desc:"스태미나 18 회복. 상성 보너스는 없음."}
 };
 const CARD_IDS=Object.keys(CARDS),BEATS={pressure:"control",control:"counter",counter:"pressure"};
 let selectedFighter="striker",profile=null,peer=null,conn=null,isHost=false,localIndex=-1,roomCode="",guestProfile=null,opponentProfile=null;
-let game=null,localHand=[],remoteHand=[],selectedCard=null,committed=[null,null],ready=[false,false],resolving=false,lastResult=null,advanceTimer=null;
+let game=null,localHand=[],remoteHand=[],selectedCard=null,burstSelected=false,committed=[null,null],burstCommitted=[false,false],ready=[false,false],resolving=false,lastResult=null,advanceTimer=null;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function setStatus(text){$("startStatus").textContent=text}
 function profileFromForm(inputId){const name=$(inputId).value.trim().slice(0,14)||"플레이어";return {name,fighterId:selectedFighter}}
 function fighterText(p){const f=FIGHTERS[p?.fighterId];return f?f.name+" · "+f.style:"선수 미선택"}
@@ -103,7 +114,7 @@ function randomRoomId(){const a=new Uint32Array(3);crypto.getRandomValues(a);ret
 function shuffle(a){const out=a.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
 function showView(id){["startView","lobbyView","matchView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function send(msg){if(conn&&conn.open){try{conn.send(msg);return true}catch(e){setConnectionText("전송 오류");return false}}return false}
-function setConnectionText(t){if(!$("matchConnection"))return;$("matchConnection").textContent="● "+t}
+function setConnectionText(t){if($("matchConnection"))$("matchConnection").textContent="● "+t}
 function selectFighter(id){if(!FIGHTERS[id])return;selectedFighter=id;document.querySelectorAll("[data-fighter]").forEach(b=>{const on=b.dataset.fighter===id;b.classList.toggle("active",on);b.querySelector(".select-mark").textContent=on?"✓":""})}
 function renderLobby(){
  showView("lobbyView");$("lobbyTitle").textContent=isHost?"대전방이 만들어졌음":"친구의 대전방에 참가했음";
@@ -131,9 +142,9 @@ function joinRoom(){
  peer.on("disconnected",()=>setStatus("연결 서버가 끊어졌음. 다시 시도하라."));
 }
 function attachConnection(c){
- conn=c;c.on("open",()=>{if(isHost){renderLobby();$("lobbyStatus").textContent="상대 연결됨. 참가 정보를 기다리는 중..."}else{send({type:"hello",profile})}});
+ conn=c;c.on("open",()=>{if(isHost){renderLobby();$("lobbyStatus").textContent="상대 연결됨. 참가 정보를 기다리는 중..."}else send({type:"hello",profile})});
  c.on("data",onMessage);
- c.on("close",()=>{setConnectionText("DISCONNECTED");if(game){$("matchSubtitle").textContent="상대 연결이 끊어졌음. 방을 다시 만들어야 함."}else if(isHost){guestProfile=null;renderLobby()}});
+ c.on("close",()=>{setConnectionText("DISCONNECTED");if(game)$("matchSubtitle").textContent="상대 연결이 끊어졌음. 방을 다시 만들어야 함.";else if(isHost){guestProfile=null;renderLobby()}});
  c.on("error",e=>{setConnectionText("CONNECTION ERROR");console.warn(e)});
 }
 function onMessage(msg){
@@ -145,34 +156,44 @@ function onMessage(msg){
  if(msg.type==="lobby"&&!isHost){opponentProfile=msg.host;guestProfile=msg.guest;renderLobby();return}
  if(msg.type==="play"&&isHost){
   if(!game||resolving||ready[1]||!remoteHand.includes(msg.cardId)||!CARDS[msg.cardId])return;
-  committed[1]=msg.cardId;ready[1]=true;send({type:"ready_status",ready:[ready[0],ready[1]]});renderMatch();tryResolve();return;
+  committed[1]=msg.cardId;burstCommitted[1]=!!msg.burst;ready[1]=true;send({type:"ready_status",ready:[ready[0],ready[1]]});renderMatch();tryResolve();return;
  }
  if(msg.type==="ready_status"&&!isHost){ready[0]=!!(msg.ready&&msg.ready[0]);renderReady();return}
- if(msg.type==="match_start"&&!isHost){game=msg.state;localHand=msg.hand.slice();localIndex=1;selectedCard=null;committed=[null,null];ready=[false,false];resolving=false;lastResult=null;showView("matchView");renderMatch();return}
- if(msg.type==="round_start"&&!isHost){game=msg.state;localHand=msg.hand.slice();selectedCard=null;committed=[null,null];ready=[false,false];resolving=false;lastResult=null;renderMatch();return}
+ if(msg.type==="match_start"&&!isHost){game=msg.state;localHand=msg.hand.slice();localIndex=1;selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;showView("matchView");renderMatch();return}
+ if(msg.type==="round_start"&&!isHost){game=msg.state;localHand=msg.hand.slice();selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;renderMatch();return}
  if(msg.type==="reveal"&&!isHost){applyReveal(msg);return}
- if(msg.type==="turn_start"&&!isHost){game=msg.state;selectedCard=null;committed=[null,null];ready=[false,false];resolving=false;lastResult=null;renderMatch();return}
+ if(msg.type==="turn_start"&&!isHost){game=msg.state;selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;renderMatch();return}
  if(msg.type==="match_end"&&!isHost){game=msg.state;showMatchEnd(msg.winner);return}
 }
 function publicState(){return JSON.parse(JSON.stringify(game))}
 function startMatch(){
  if(!isHost||!guestProfile||!conn?.open)return;
- game={players:[profile,guestProfile],round:1,turn:1,roundWins:[0,0],clashWins:[0,0],roundPoints:[0,0],totalPoints:[0,0],stamina:[100,100],history:[],winner:null};beginRoundHost(true);
+ game={players:[profile,guestProfile],round:1,turn:1,roundWins:[0,0],clashWins:[0,0],roundPoints:[0,0],totalPoints:[0,0],stamina:[100,100],momentum:[0,0],ringControl:0,lastTypes:[null,null],history:[],winner:null};
+ beginRoundHost(true);
 }
+function drawHand(){return shuffle(CARD_IDS).slice(0,7)}
 function beginRoundHost(first){
- game.turn=1;game.clashWins=[0,0];game.roundPoints=[0,0];committed=[null,null];ready=[false,false];resolving=false;lastResult=null;selectedCard=null;
- const hands=[shuffle(CARD_IDS),shuffle(CARD_IDS)];localHand=hands[0];remoteHand=hands[1];
+ if(!first){game.stamina=game.stamina.map(x=>Math.min(100,x+12));game.ringControl=0;game.lastTypes=[null,null]}
+ game.turn=1;game.clashWins=[0,0];game.roundPoints=[0,0];committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;selectedCard=null;burstSelected=false;
+ const hands=[drawHand(),drawHand()];localHand=hands[0];remoteHand=hands[1];
  send({type:first?"match_start":"round_start",state:publicState(),hand:hands[1]});showView("matchView");renderMatch();
 }
 function handleCardChoice(id){if(resolving||selectedCard||ready[localIndex]||!localHand.includes(id))return;selectedCard=id;renderMatch()}
-function clearCardChoice(){if(resolving||ready[localIndex])return;selectedCard=null;renderMatch()}
+function clearCardChoice(){if(resolving||ready[localIndex])return;selectedCard=null;burstSelected=false;renderMatch()}
+function toggleBurst(){if(!selectedCard||ready[localIndex]||resolving||game.momentum[localIndex]<2)return;burstSelected=!burstSelected;renderMatch()}
 function lockCard(){
  if(!selectedCard||resolving||ready[localIndex])return;
- ready[localIndex]=true;committed[localIndex]=selectedCard;
+ if(burstSelected&&game.momentum[localIndex]<2)return;
+ ready[localIndex]=true;committed[localIndex]=selectedCard;burstCommitted[localIndex]=burstSelected;
  if(isHost){send({type:"ready_status",ready:[ready[0],ready[1]]});renderMatch();tryResolve()}
- else{send({type:"play",cardId:selectedCard});renderMatch()}
+ else{send({type:"play",cardId:selectedCard,burst:burstSelected});renderMatch()}
 }
-function effectiveValue(card,playerIndex,stamina){const fighter=FIGHTERS[game.players[playerIndex].fighterId];return card.power+(fighter.bonusType===card.type?1:0)+(stamina<=25?-1:0)}
+function effectiveValue(card,playerIndex,burst,stamina){
+ const fighter=FIGHTERS[game.players[playerIndex].fighterId];
+ const tired=stamina<25?-1:0;
+ const ringSide=playerIndex===0?1:-1,ringBonus=game.ringControl*ringSide>=2?1:0;
+ return card.power+(fighter.bonusType===card.type?1:0)+tired+ringBonus+(burst?2:0);
+}
 function getAdvantage(a,b){if(a.type==="recovery"||b.type==="recovery")return [0,0];if(BEATS[a.type]===b.type)return [2,0];if(BEATS[b.type]===a.type)return [0,2];return [0,0]}
 function staminaAfter(stamina,card){return Math.max(0,Math.min(100,stamina-card.cost))}
 function finishRoundHost(){
@@ -181,19 +202,27 @@ function finishRoundHost(){
 }
 function tryResolve(){
  if(!isHost||resolving||!committed[0]||!committed[1])return;resolving=true;
- const ids=committed.slice(),a=CARDS[ids[0]],b=CARDS[ids[1]],adv=getAdvantage(a,b),scores=[effectiveValue(a,0,game.stamina[0])+adv[0],effectiveValue(b,1,game.stamina[1])+adv[1]],oldStamina=game.stamina.slice();
+ const ids=committed.slice(),a=CARDS[ids[0]],b=CARDS[ids[1]],adv=getAdvantage(a,b),beforeControl=game.ringControl,beforeMomentum=game.momentum.slice(),beforeStamina=game.stamina.slice();
+ const repeated=[game.lastTypes[1]===a.type,game.lastTypes[0]===b.type];
+ let repeatBonus=[a.repeat&&repeated[0]?a.repeat:0,b.repeat&&repeated[1]?b.repeat:0];
+ const scores=[effectiveValue(a,0,burstCommitted[0],game.stamina[0])+adv[0]+repeatBonus[0],effectiveValue(b,1,burstCommitted[1],game.stamina[1])+adv[1]+repeatBonus[1]];
  game.stamina[0]=staminaAfter(game.stamina[0],a);game.stamina[1]=staminaAfter(game.stamina[1],b);
- const winner=scores[0]>scores[1]?0:scores[1]>scores[0]?1:-1;if(winner>=0)game.clashWins[winner]++;
+ if(a.gain)game.momentum[0]=Math.min(3,game.momentum[0]+a.gain);if(b.gain)game.momentum[1]=Math.min(3,game.momentum[1]+b.gain);
+ if(a.drain)game.momentum[1]=Math.max(0,game.momentum[1]-a.drain);if(b.drain)game.momentum[0]=Math.max(0,game.momentum[0]-b.drain);
+ if(burstCommitted[0])game.momentum[0]=Math.max(0,game.momentum[0]-2);if(burstCommitted[1])game.momentum[1]=Math.max(0,game.momentum[1]-2);
+ const winner=scores[0]>scores[1]?0:scores[1]>scores[0]?1:-1;
+ if(winner>=0){game.clashWins[winner]++;game.momentum[winner]=Math.min(3,game.momentum[winner]+1)}
  game.roundPoints[0]+=scores[0];game.roundPoints[1]+=scores[1];game.totalPoints[0]+=scores[0];game.totalPoints[1]+=scores[1];
- const result={cards:ids,scores,winner,advantage:adv,round:game.round,turn:game.turn,staminaBefore:oldStamina,staminaAfter:game.stamina.slice()};
+ const controlDelta=a.control-b.control;game.ringControl=Math.max(-4,Math.min(4,game.ringControl+controlDelta));
+ game.lastTypes=[a.type,b.type];
+ const result={cards:ids,scores,winner,advantage:adv,repeatBonus,burst:burstCommitted.slice(),beforeControl,afterControl:game.ringControl,beforeMomentum,afterMomentum:game.momentum.slice(),beforeStamina,afterStamina:game.stamina.slice(),repeated};
  if(game.turn===5)finishRoundHost();
- localHand=localHand.filter(x=>x!==ids[0]);remoteHand=remoteHand.filter(x=>x!==ids[1]);lastResult=result;renderMatch();
- send({type:"reveal",result,state:publicState()});advanceTimer=setTimeout(advanceHost,1900);
+ localHand=localHand.filter(x=>x!==ids[0]);remoteHand=remoteHand.filter(x=>x!==ids[1]);lastResult=result;renderMatch();send({type:"reveal",result,state:publicState()});advanceTimer=setTimeout(advanceHost,2100);
 }
-function applyReveal(msg){game=msg.state;localHand=localHand.filter(x=>x!==msg.result.cards[1]);lastResult=msg.result;resolving=true;selectedCard=null;renderMatch()}
+function applyReveal(msg){game=msg.state;localHand=localHand.filter(x=>x!==msg.result.cards[1]);lastResult=msg.result;resolving=true;selectedCard=null;burstSelected=false;renderMatch()}
 function advanceHost(){
  if(!isHost||!game)return;
- if(game.turn<5){game.turn++;committed=[null,null];ready=[false,false];resolving=false;lastResult=null;selectedCard=null;send({type:"turn_start",state:publicState()});renderMatch()}
+ if(game.turn<5){game.turn++;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;selectedCard=null;burstSelected=false;send({type:"turn_start",state:publicState()});renderMatch()}
  else if(game.round<3){game.round++;beginRoundHost(false)}
  else{let winner=-1;if(game.roundWins[0]>game.roundWins[1])winner=0;else if(game.roundWins[1]>game.roundWins[0])winner=1;else if(game.totalPoints[0]>game.totalPoints[1])winner=0;else if(game.totalPoints[1]>game.totalPoints[0])winner=1;game.winner=winner;send({type:"match_end",winner,state:publicState()});showMatchEnd(winner)}
 }
@@ -208,22 +237,35 @@ function renderMatch(){
  $("turnTrack").innerHTML=Array.from({length:5},(_,i)=>'<i class="turn-pip '+(i<game.turn-1?"done":i===game.turn-1?"now":"")+'"></i>').join("");
  $("handRemaining").textContent=localHand.length+" cards remaining";
  $("handGrid").innerHTML=localHand.map(id=>{const c=CARDS[id],on=selectedCard===id,disabled=!!selectedCard||ready[localIndex]||resolving;return '<button class="game-card '+c.type+(on?" selected":"")+'" data-card="'+id+'" '+(disabled&&!on?"disabled":"")+'><span class="type">'+c.label+'</span><h4>'+c.name+(on?'<span class="card-check">✓</span>':"")+'</h4><p>'+c.desc+'</p><div class="card-bottom"><span class="power">위력 '+c.power+'</span><span class="cost">'+(c.cost<0?"회복 +"+(-c.cost):"체력 -"+c.cost)+'</span></div></button>'}).join("");
- $("selectionStatus").innerHTML=ready[localIndex]?"<strong>카드 제출 완료.</strong> 상대의 선택이 끝날 때까지 기다리라.":selectedCard?"<strong>"+CARDS[selectedCard].name+"</strong> 선택됨. 아직 상대에게 공개되지 않음.":"카드를 한 장 선택하라. 제출 전에는 선택을 바꿀 수 있음.";
+ $("selectionStatus").innerHTML=ready[localIndex]?"<strong>카드 제출 완료.</strong> 상대의 선택이 끝날 때까지 기다리라.":selectedCard?"<strong>"+CARDS[selectedCard].name+"</strong> 선택됨. "+(burstSelected?"기세 폭발 사용 예정.":"기세 폭발 여부를 결정하고 제출할 수 있음."):"카드를 한 장 선택하라. 제출 전에는 선택을 바꿀 수 있음.";
  $("lockBtn").disabled=!selectedCard||!!ready[localIndex]||resolving;$("clearBtn").disabled=!selectedCard||!!ready[localIndex]||resolving;
  $("youReady").textContent=ready[localIndex]?"제출 완료":"선택 전";$("youReady").className=ready[localIndex]?"ready":"";$("oppReady").textContent=ready[1-localIndex]?"제출 완료":"선택 중";$("oppReady").className=ready[1-localIndex]?"ready":"";
+ $("youMomentum").textContent=game.momentum[localIndex]+" / 3";$("oppMomentum").textContent=game.momentum[1-localIndex]+" / 3";
+ $("momentumDots").innerHTML=[0,1,2].map(i=>'<i class="'+(i<game.momentum[localIndex]?"on":"")+'"></i>').join("");
+ $("burstBtn").disabled=!selectedCard||game.momentum[localIndex]<2||ready[localIndex]||resolving;$("burstBtn").classList.toggle("active",burstSelected);$("burstBtn").textContent=burstSelected?"기세 사용 취소":"기세 폭발 +2";
+ const rc=game.ringControl;$("controlMarker").style.left=((rc+4)/8*100)+"%";$("controlLabel").textContent=rc>=2?"내가 링 주도":rc<=-2?"상대가 링 주도":"중앙 · 균형";
+ const last=game.lastTypes[1-localIndex];$("oppPattern").textContent=last?({pressure:"압박",control:"운영",counter:"카운터",recovery:"회복"}[last]):"아직 없음";
  $("resultBox").classList.toggle("hidden",!lastResult);
- if(lastResult){const r=lastResult,myScore=r.scores[localIndex],theirScore=r.scores[1-localIndex],win=r.winner===localIndex,draw=r.winner===-1,myCard=CARDS[r.cards[localIndex]],theirCard=CARDS[r.cards[1-localIndex]],edge=r.advantage[localIndex]>0?"상성 우위 보너스 +2":r.advantage[1-localIndex]>0?"상대 상성 우위":"상성 보너스 없음";$("resultTitle").textContent=draw?"이번 교환 무승부":win?"이번 교환 승리":"이번 교환 패배";$("resultText").textContent="나: "+myCard.name+" ("+myScore+"점) · 상대: "+theirCard.name+" ("+theirScore+"점). "+edge+"."}
+ if(lastResult){
+  const r=lastResult,myScore=r.scores[localIndex],theirScore=r.scores[1-localIndex],win=r.winner===localIndex,draw=r.winner===-1,myCard=CARDS[r.cards[localIndex]],theirCard=CARDS[r.cards[1-localIndex]];
+  const edge=r.advantage[localIndex]>0?"상성 +2":r.advantage[1-localIndex]>0?"상대 상성 우위":"상성 우위 없음";
+  const repeat=r.repeatBonus[localIndex]>0?"패턴 분석 +"+r.repeatBonus[localIndex]:"";
+  const burst=r.burst[localIndex]?"기세 폭발 +2":"";
+  const ring=(r.beforeControl*(localIndex===0?1:-1)>=2)?"기존 링 주도권 +1":"";
+  $("resultTitle").textContent=draw?"이번 교환 무승부":win?"이번 교환 승리":"이번 교환 패배";
+  $("resultText").textContent="나: "+myCard.name+" ("+myScore+"점) · 상대: "+theirCard.name+" ("+theirScore+"점). "+[edge,repeat,burst,ring].filter(Boolean).join(" · ")+" / 링 컨트롤 "+r.beforeControl+" → "+r.afterControl+".";
+ }
 }
 function renderReady(){if(!game)return;$("oppReady").textContent=ready[1-localIndex]?"제출 완료":"선택 중";$("oppReady").className=ready[1-localIndex]?"ready":""}
 function showMatchEnd(winner){
  const result=winner===-1?"무승부":winner===localIndex?"승리!":"패배",title=winner===-1?"팽팽한 승부":"MATCH COMPLETE";
  $("endOverlay").classList.remove("hidden");
- $("endOverlay").innerHTML='<div class="end-card"><div class="eyebrow">'+title+'</div><h2>'+result+'</h2><p>3라운드 대전이 끝났음. 라운드 점수와 전체 경기 운영 점수를 기준으로 결과를 결정함.</p><div class="end-score">'+game.roundWins[localIndex]+' : '+game.roundWins[1-localIndex]+'</div><p>누적 점수 '+game.totalPoints[localIndex].toFixed(1)+' : '+game.totalPoints[1-localIndex].toFixed(1)+'</p><div class="end-actions">'+(isHost?'<button class="secondary" data-action="leave-room">방 나가기</button><button class="primary" data-action="rematch">다시 대전</button>':'<button class="secondary" data-action="leave-room">방 나가기</button><button class="primary" disabled>호스트 재대전 대기</button>')+'</div></div>';
+ $("endOverlay").innerHTML='<div class="end-card"><div class="eyebrow">'+title+'</div><h2>'+result+'</h2><p>3라운드 대전이 끝났음. 라운드 승수와 전체 경기 점수로 결과를 결정함.</p><div class="end-score">'+game.roundWins[localIndex]+' : '+game.roundWins[1-localIndex]+'</div><p>누적 점수 '+game.totalPoints[localIndex].toFixed(1)+' : '+game.totalPoints[1-localIndex].toFixed(1)+'</p><div class="end-actions">'+(isHost?'<button class="secondary" data-action="leave-room">방 나가기</button><button class="primary" data-action="rematch">다시 대전</button>':'<button class="secondary" data-action="leave-room">방 나가기</button><button class="primary" disabled>호스트 재대전 대기</button>')+'</div></div>';
 }
 function rematch(){if(!isHost)return;$("endOverlay").classList.add("hidden");startMatch()}
 function leaveRoom(){
  if(advanceTimer)clearTimeout(advanceTimer);try{if(conn)conn.close();if(peer)peer.destroy()}catch(e){}
- peer=null;conn=null;game=null;profile=null;guestProfile=null;opponentProfile=null;localHand=[];remoteHand=[];selectedCard=null;isHost=false;localIndex=-1;roomCode="";ready=[false,false];committed=[null,null];resolving=false;
+ peer=null;conn=null;game=null;profile=null;guestProfile=null;opponentProfile=null;localHand=[];remoteHand=[];selectedCard=null;burstSelected=false;isHost=false;localIndex=-1;roomCode="";ready=[false,false];committed=[null,null];burstCommitted=[false,false];resolving=false;
  $("endOverlay").classList.add("hidden");$("endOverlay").innerHTML="";showView("startView");setStatus("방에서 나왔음.");
 }
 function copyRoom(){if(!roomCode)return;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(roomCode).then(()=>$("lobbyStatus").textContent="방 코드 복사 완료.").catch(()=>$("lobbyStatus").textContent="코드 복사 실패. 직접 선택해 복사하라.")}
@@ -231,7 +273,7 @@ document.addEventListener("click",e=>{
  const fighter=e.target.closest("[data-fighter]");if(fighter){selectFighter(fighter.dataset.fighter);return}
  const card=e.target.closest("[data-card]");if(card){handleCardChoice(card.dataset.card);return}
  const action=e.target.closest("[data-action]");if(!action)return;
- switch(action.dataset.action){case "create-room":createRoom();break;case "join-room":joinRoom();break;case "copy-room":copyRoom();break;case "leave-room":leaveRoom();break;case "start-match":startMatch();break;case "clear-selection":clearCardChoice();break;case "lock-card":lockCard();break;case "rematch":rematch();break}
+ switch(action.dataset.action){case "create-room":createRoom();break;case "join-room":joinRoom();break;case "copy-room":copyRoom();break;case "leave-room":leaveRoom();break;case "start-match":startMatch();break;case "clear-selection":clearCardChoice();break;case "lock-card":lockCard();break;case "toggle-burst":toggleBurst();break;case "rematch":rematch();break}
 });
 window.addEventListener("beforeunload",()=>{try{if(peer)peer.destroy()}catch(e){}});
 </script>
