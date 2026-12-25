@@ -260,22 +260,32 @@ function renderMatch(){
 function renderReady(){if(!game)return;$("oppReady").textContent=ready[1-localIndex]?"제출 완료":"선택 중";$("oppReady").className=ready[1-localIndex]?"ready":""}
 function showMatchEnd(winner){
  const result=winner===-1?"무승부":winner===localIndex?"승리!":"패배",title=winner===-1?"팽팽한 승부":"MATCH COMPLETE";
+ const summary=game.history.map(r=>{const label=r.winner===-1?"무승부":r.winner===localIndex?"내 라운드 승리":"상대 라운드 승리";return '<div><small>ROUND '+r.round+'</small><b>'+r.clashes[localIndex]+' : '+r.clashes[1-localIndex]+'</b><small>'+label+'</small></div>'}).join("");
+ const rematchText=isHost?(rematchRequested?"상대가 재대전을 요청했음. 수락하면 새 경기가 시작됨.":"상대의 재대전 요청을 기다리고 있음."):(rematchSent?"요청을 보냈음. 호스트가 수락하면 새 경기가 시작됨.":"재대전을 원하면 호스트에게 요청하라.");
+ const actionButton=isHost?('<button class="primary" data-action="rematch" '+(rematchRequested?"":"disabled")+'>'+(rematchRequested?"재대전 수락":"상대 요청 대기")+'</button>'):('<button class="primary" data-action="request-rematch" '+(rematchSent?"disabled":"")+'>'+(rematchSent?"요청 전송됨":"재대전 요청")+'</button>');
  $("endOverlay").classList.remove("hidden");
- $("endOverlay").innerHTML='<div class="end-card"><div class="eyebrow">'+title+'</div><h2>'+result+'</h2><p>3라운드 대전이 끝났음. 라운드 승수와 전체 경기 점수로 결과를 결정함.</p><div class="end-score">'+game.roundWins[localIndex]+' : '+game.roundWins[1-localIndex]+'</div><p>누적 점수 '+game.totalPoints[localIndex].toFixed(1)+' : '+game.totalPoints[1-localIndex].toFixed(1)+'</p><div class="end-actions">'+(isHost?'<button class="secondary" data-action="leave-room">방 나가기</button><button class="primary" data-action="rematch">다시 대전</button>':'<button class="secondary" data-action="leave-room">방 나가기</button><button class="primary" disabled>호스트 재대전 대기</button>')+'</div></div>';
+ $("endOverlay").innerHTML='<div class="end-card"><div class="eyebrow">'+title+'</div><h2>'+result+'</h2><p>3라운드 대전 완료. 라운드 승수와 전체 경기 점수를 확인하라.</p><div class="end-score">'+game.roundWins[localIndex]+' : '+game.roundWins[1-localIndex]+'</div><p>누적 점수 '+game.totalPoints[localIndex].toFixed(1)+' : '+game.totalPoints[1-localIndex].toFixed(1)+'</p><div class="round-summary">'+summary+'</div><div class="rematch-status" id="rematchStatus">'+rematchText+'</div><div class="end-actions"><button class="secondary" data-action="leave-room">방 나가기</button>'+actionButton+'</div></div>';
 }
-function rematch(){if(!isHost)return;$("endOverlay").classList.add("hidden");startMatch()}
+function rematch(){if(!isHost||!rematchRequested)return;$("endOverlay").classList.add("hidden");startMatch()}
+function requestRematch(){if(isHost||rematchSent||!conn?.open)return;rematchSent=true;send({type:"rematch_request"});showMatchEnd(game.winner)}
 function leaveRoom(){
  if(advanceTimer)clearTimeout(advanceTimer);try{if(conn)conn.close();if(peer)peer.destroy()}catch(e){}
  peer=null;conn=null;game=null;profile=null;guestProfile=null;opponentProfile=null;localHand=[];remoteHand=[];selectedCard=null;burstSelected=false;isHost=false;localIndex=-1;roomCode="";ready=[false,false];committed=[null,null];burstCommitted=[false,false];resolving=false;
  $("endOverlay").classList.add("hidden");$("endOverlay").innerHTML="";showView("startView");setStatus("방에서 나왔음.");
 }
-function copyRoom(){if(!roomCode)return;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(roomCode).then(()=>$("lobbyStatus").textContent="방 코드 복사 완료.").catch(()=>$("lobbyStatus").textContent="코드 복사 실패. 직접 선택해 복사하라.")}
+function copyText(text,success,failure){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(success).catch(()=>fallbackCopy(text,success,failure));return}fallbackCopy(text,success,failure)}
+function fallbackCopy(text,success,failure){let ta;try{ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();(ok?success:failure)()}catch(e){if(ta)ta.remove();failure()}}
+function copyRoom(){if(!roomCode)return;copyText(roomCode,()=>$("lobbyStatus").textContent="방 코드 복사 완료.",()=>$("lobbyStatus").textContent="복사할 수 없음. 코드를 길게 눌러 직접 복사하라.")}
+function copyInvite(){if(!roomCode)return;const url=new URL(window.location.href);url.searchParams.set("room",roomCode);copyText(url.toString(),()=>$("lobbyStatus").textContent="초대 링크 복사 완료. 친구에게 보내라.",()=>$("lobbyStatus").textContent="링크 복사 실패. 방 코드 복사를 이용하라.")}
 document.addEventListener("click",e=>{
  const fighter=e.target.closest("[data-fighter]");if(fighter){selectFighter(fighter.dataset.fighter);return}
  const card=e.target.closest("[data-card]");if(card){handleCardChoice(card.dataset.card);return}
  const action=e.target.closest("[data-action]");if(!action)return;
- switch(action.dataset.action){case "create-room":createRoom();break;case "join-room":joinRoom();break;case "copy-room":copyRoom();break;case "leave-room":leaveRoom();break;case "start-match":startMatch();break;case "clear-selection":clearCardChoice();break;case "lock-card":lockCard();break;case "toggle-burst":toggleBurst();break;case "rematch":rematch();break}
+ switch(action.dataset.action){case "create-room":createRoom();break;case "join-room":joinRoom();break;case "copy-room":copyRoom();break;case "leave-room":leaveRoom();break;case "start-match":startMatch();break;case "clear-selection":clearCardChoice();break;case "lock-card":lockCard();break;case "toggle-burst":toggleBurst();break;case "rematch":rematch();break;case "request-rematch":requestRematch();break;case "copy-invite":copyInvite();break}
 });
+document.addEventListener("keydown",e=>{if($("matchView").classList.contains("hidden")||!$("endOverlay").classList.contains("hidden"))return;const target=e.target;if(target&&["INPUT","TEXTAREA","SELECT"].includes(target.tagName))return;if(/^[1-7]$/.test(e.key)){const id=localHand[Number(e.key)-1];if(id)handleCardChoice(id)}else if(e.key==="Enter"){e.preventDefault();lockCard()}else if(e.key==="Escape"){clearCardChoice()}else if(e.key.toLowerCase()==="b"){toggleBurst()}});
+$("roomInput").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom()});$("guestName").addEventListener("keydown",e=>{if(e.key==="Enter")joinRoom()});$("hostName").addEventListener("keydown",e=>{if(e.key==="Enter")createRoom()});
+initPreferences();
 window.addEventListener("beforeunload",()=>{try{if(peer)peer.destroy()}catch(e){}});
 </script>
 </body></html>
