@@ -155,7 +155,7 @@ function onMessage(msg){
  }
  if(msg.type==="lobby"&&!isHost){opponentProfile=msg.host;guestProfile=msg.guest;renderLobby();return}
  if(msg.type==="play"&&isHost){
-  if(!game||resolving||ready[1]||!remoteHand.includes(msg.cardId)||!CARDS[msg.cardId])return;
+  if(!game||resolving||ready[1]||!remoteHand.includes(msg.cardId)||!CARDS[msg.cardId]||(msg.burst&&game.momentum[1]<2))return;
   committed[1]=msg.cardId;burstCommitted[1]=!!msg.burst;ready[1]=true;send({type:"ready_status",ready:[ready[0],ready[1]]});renderMatch();tryResolve();return;
  }
  if(msg.type==="ready_status"&&!isHost){ready[0]=!!(msg.ready&&msg.ready[0]);renderReady();return}
@@ -203,7 +203,7 @@ function finishRoundHost(){
 function tryResolve(){
  if(!isHost||resolving||!committed[0]||!committed[1])return;resolving=true;
  const ids=committed.slice(),a=CARDS[ids[0]],b=CARDS[ids[1]],adv=getAdvantage(a,b),beforeControl=game.ringControl,beforeMomentum=game.momentum.slice(),beforeStamina=game.stamina.slice();
- const repeated=[game.lastTypes[1]===a.type,game.lastTypes[0]===b.type];
+ const repeated=[game.lastTypes[1]===b.type,game.lastTypes[0]===a.type];
  let repeatBonus=[a.repeat&&repeated[0]?a.repeat:0,b.repeat&&repeated[1]?b.repeat:0];
  const scores=[effectiveValue(a,0,burstCommitted[0],game.stamina[0])+adv[0]+repeatBonus[0],effectiveValue(b,1,burstCommitted[1],game.stamina[1])+adv[1]+repeatBonus[1]];
  game.stamina[0]=staminaAfter(game.stamina[0],a);game.stamina[1]=staminaAfter(game.stamina[1],b);
