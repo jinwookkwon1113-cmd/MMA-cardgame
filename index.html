@@ -159,7 +159,7 @@ function onMessage(msg){
   committed[1]=msg.cardId;burstCommitted[1]=!!msg.burst;ready[1]=true;send({type:"ready_status",ready:[ready[0],ready[1]]});renderMatch();tryResolve();return;
  }
  if(msg.type==="ready_status"&&!isHost){ready[0]=!!(msg.ready&&msg.ready[0]);renderReady();return}
- if(msg.type==="match_start"&&!isHost){game=msg.state;localHand=msg.hand.slice();localIndex=1;selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;showView("matchView");renderMatch();return}
+ if(msg.type==="match_start"&&!isHost){$("endOverlay").classList.add("hidden");game=msg.state;localHand=msg.hand.slice();localIndex=1;selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;showView("matchView");renderMatch();return}
  if(msg.type==="round_start"&&!isHost){game=msg.state;localHand=msg.hand.slice();selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;renderMatch();return}
  if(msg.type==="reveal"&&!isHost){applyReveal(msg);return}
  if(msg.type==="turn_start"&&!isHost){game=msg.state;selectedCard=null;burstSelected=false;committed=[null,null];burstCommitted=[false,false];ready=[false,false];resolving=false;lastResult=null;renderMatch();return}
@@ -168,6 +168,7 @@ function onMessage(msg){
 function publicState(){return JSON.parse(JSON.stringify(game))}
 function startMatch(){
  if(!isHost||!guestProfile||!conn?.open)return;
+ $("endOverlay").classList.add("hidden");
  game={players:[profile,guestProfile],round:1,turn:1,roundWins:[0,0],clashWins:[0,0],roundPoints:[0,0],totalPoints:[0,0],stamina:[100,100],momentum:[0,0],ringControl:0,lastTypes:[null,null],history:[],winner:null};
  beginRoundHost(true);
 }
@@ -207,9 +208,9 @@ function tryResolve(){
  let repeatBonus=[a.repeat&&repeated[0]?a.repeat:0,b.repeat&&repeated[1]?b.repeat:0];
  const scores=[effectiveValue(a,0,burstCommitted[0],game.stamina[0])+adv[0]+repeatBonus[0],effectiveValue(b,1,burstCommitted[1],game.stamina[1])+adv[1]+repeatBonus[1]];
  game.stamina[0]=staminaAfter(game.stamina[0],a);game.stamina[1]=staminaAfter(game.stamina[1],b);
+ if(burstCommitted[0])game.momentum[0]=Math.max(0,game.momentum[0]-2);if(burstCommitted[1])game.momentum[1]=Math.max(0,game.momentum[1]-2);
  if(a.gain)game.momentum[0]=Math.min(3,game.momentum[0]+a.gain);if(b.gain)game.momentum[1]=Math.min(3,game.momentum[1]+b.gain);
  if(a.drain)game.momentum[1]=Math.max(0,game.momentum[1]-a.drain);if(b.drain)game.momentum[0]=Math.max(0,game.momentum[0]-b.drain);
- if(burstCommitted[0])game.momentum[0]=Math.max(0,game.momentum[0]-2);if(burstCommitted[1])game.momentum[1]=Math.max(0,game.momentum[1]-2);
  const winner=scores[0]>scores[1]?0:scores[1]>scores[0]?1:-1;
  if(winner>=0){game.clashWins[winner]++;game.momentum[winner]=Math.min(3,game.momentum[winner]+1)}
  game.roundPoints[0]+=scores[0];game.roundPoints[1]+=scores[1];game.totalPoints[0]+=scores[0];game.totalPoints[1]+=scores[1];
@@ -243,7 +244,7 @@ function renderMatch(){
  $("youMomentum").textContent=game.momentum[localIndex]+" / 3";$("oppMomentum").textContent=game.momentum[1-localIndex]+" / 3";
  $("momentumDots").innerHTML=[0,1,2].map(i=>'<i class="'+(i<game.momentum[localIndex]?"on":"")+'"></i>').join("");
  $("burstBtn").disabled=!selectedCard||game.momentum[localIndex]<2||ready[localIndex]||resolving;$("burstBtn").classList.toggle("active",burstSelected);$("burstBtn").textContent=burstSelected?"기세 사용 취소":"기세 폭발 +2";
- const rc=game.ringControl;$("controlMarker").style.left=((rc+4)/8*100)+"%";$("controlLabel").textContent=rc>=2?"내가 링 주도":rc<=-2?"상대가 링 주도":"중앙 · 균형";
+ const rc=game.ringControl*(localIndex===0?1:-1);$("controlMarker").style.left=((rc+4)/8*100)+"%";$("controlLabel").textContent=rc>=2?"내가 링 주도":rc<=-2?"상대가 링 주도":"중앙 · 균형";
  const last=game.lastTypes[1-localIndex];$("oppPattern").textContent=last?({pressure:"압박",control:"운영",counter:"카운터",recovery:"회복"}[last]):"아직 없음";
  $("resultBox").classList.toggle("hidden",!lastResult);
  if(lastResult){
