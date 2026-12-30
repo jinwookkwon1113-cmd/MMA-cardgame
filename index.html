@@ -304,17 +304,33 @@ function recordInternationalResult(win){
  var x=state.league.international;if(x.stage==='semi'){if(!win){x.championId=x.semiOpponent;state.league.internationalChampion=x.semiOpponent;state.league.phase='seasonEnd';return}x.stage='final';x.finalOpponent=x.otherSemiWinner;var t=x.teams.filter(function(q){return q.id===x.finalOpponent})[0];x.finalOpponentName=t.name;x.finalOpponentPower=t.power}
  else{x.championId=win?'club-user':x.finalOpponent;state.league.internationalChampion=x.championId;state.league.phase='seasonEnd'}
 }
+function simulateDivisionPlayoffChampion(tier){
+ var top4=leagueStandings(tier).slice(0,4);
+ if(top4.length<4)return top4[0]?top4[0].id:null;
+ var a=simulateKnockout(top4[0],top4[3]).winner,b=simulateKnockout(top4[1],top4[2]).winner;
+ return simulateKnockout(leagueTeam(a),leagueTeam(b)).winner;
+}
+function preparePromotionPreview(){
+ var l=state.league,bottom=leagueStandings(1)[7];
+ if(!l.promotedId)l.promotedId=simulateDivisionPlayoffChampion(2);
+ if(bottom)l.relegatedId=bottom.id;
+ l.movementPreviewDone=true;
+}
 function finishLeagueSeason(){
- var l=state.league,top=l.divisions[1],low=l.divisions[2],bottom=leagueStandings(1)[7],up=l.promotedId?leagueTeam(l.promotedId):leagueStandings(2)[0];
+ var l=state.league,top=l.divisions[1],low=l.divisions[2];
+ if(!l.movementPreviewDone)preparePromotionPreview();
+ var bottom=l.relegatedId?leagueTeam(l.relegatedId):leagueStandings(1)[7],up=l.promotedId?leagueTeam(l.promotedId):leagueStandings(2)[0];
  if(bottom&&up){var ti=top.teams.findIndex(function(t){return t.id===bottom.id}),li=low.teams.findIndex(function(t){return t.id===up.id});if(ti>=0&&li>=0){top.teams[ti]=up;low.teams[li]=bottom}}
  l.relegatedId=bottom?bottom.id:null;l.promotedId=up?up.id:null;l.tier=top.teams.some(function(t){return t.id==='club-user'})?1:2;l.transitionsApplied=true;addLog('승격·강등 확정','다음 시즌 소속: '+(l.tier===1?'1부 리그':'챌린저 리그')+'.');
 }
+
 function startNextLeagueSeason(){
  var l=state.league;if(l.phase!=='seasonEnd')return;if(!l.transitionsApplied)finishLeagueSeason();state.season++;state.week=1;
  [1,2].forEach(function(tier){var d=l.divisions[tier];d.teams.forEach(function(t){t.played=0;t.wins=0;t.losses=0;t.points=0;t.roundsFor=0;t.roundsAgainst=0;t.form=[];if(t.id==='club-user')t.power=getUserLeaguePower();else t.power=clamp(t.power+rand(-2,2),48,84)});d.fixtures=makeRoundRobin(d.teams)});
  l.round=0;l.phase='regular';l.season=state.season;l.playoffs=null;l.international=null;l.promotedId=null;l.relegatedId=null;l.championId=null;l.internationalChampion=null;l.transitionsApplied=false;state.matchPlayedThisWeek=false;state.currentMatch=generateMatch();addLog('새 시즌 시작','시즌 '+state.season+' 리그 일정이 발표되었습니다.');save();render();toast('시즌 '+state.season+' 시작!');
 }
 function renderLeague(){
+ if(state.league.phase==='seasonEnd'&&!state.league.movementPreviewDone)preparePromotionPreview();
  var l=state.league,tier=l.tier,rows=leagueStandings(tier),name=tier===1?'VANTAGE PREMIER LEAGUE':'VANTAGE CHALLENGER LEAGUE';
  var table='<div class="league-table-wrap"><table class="league-table"><thead><tr><th>#</th><th>구단</th><th>경기</th><th>승</th><th>패</th><th>득실</th><th>승점</th></tr></thead><tbody>'+rows.map(function(t,i){return '<tr class="'+(t.id==='club-user'?'user-row':'')+'"><td>'+(i+1)+'</td><td><strong>'+esc(t.name)+'</strong>'+(t.id==='club-user'?' <span class="league-you">YOU</span>':'')+'</td><td>'+t.played+'</td><td>'+t.wins+'</td><td>'+t.losses+'</td><td>'+(t.roundsFor-t.roundsAgainst>0?'+':'')+(t.roundsFor-t.roundsAgainst)+'</td><td><strong>'+t.points+'</strong></td></tr>'}).join('')+'</tbody></table></div>';
  var phase=l.phase==='regular'?'정규 리그':l.phase==='playoffs'?'플레이오프':l.phase==='international'?'국제 대회':'시즌 종료';
