@@ -33,6 +33,16 @@
 .money-out{color:#f2a1a1}.money-in{color:var(--lime)}
 @media(max-width:900px){.lineup-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.training-grid,.staff-grid{grid-template-columns:1fr}.lineup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-grid{grid-template-columns:1fr 1fr}.player-controls{grid-template-columns:1fr}.player-controls .wide-control{grid-column:auto}}
+
+.match-banner{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;background:linear-gradient(120deg,#172632,#111923);border:1px solid #354858;padding:22px;margin-bottom:15px}
+.match-side{min-width:0}.match-side small{display:block;font-size:9px;color:var(--muted);letter-spacing:1.8px}.match-side strong{display:block;font-size:22px;margin-top:8px;overflow-wrap:anywhere}.match-side .rating{font-size:10px;color:var(--lime);margin-top:5px}.match-vs{font-size:13px;color:var(--muted);font-weight:950;letter-spacing:2px}
+.match-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match-option{background:#0c141c;border:1px solid #2d3b49;padding:14px}.match-option label{display:block;font-size:10px;color:var(--muted);margin-bottom:8px}.map-description{font-size:10px;color:#a2afbd;line-height:1.6;margin-top:9px;min-height:32px}
+.match-result{border:1px solid #526448;background:linear-gradient(130deg,#1b2b20,#121c24);padding:20px;margin-bottom:15px}.match-result.loss{border-color:#71444a;background:linear-gradient(130deg,#302025,#121c24)}.result-score{font-size:42px;line-height:1;font-weight:1000;letter-spacing:1px;margin:12px 0}.result-score span{color:var(--muted);font-size:20px;margin:0 10px}.result-meta{font-size:10px;color:var(--muted);line-height:1.7}
+.round-log{display:grid;gap:7px}.round-event{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:10px;background:#0d151d;border:1px solid #263442;font-size:10px;line-height:1.55}.round-event strong{color:var(--lime)}
+.match-history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #263342}.match-history-item:first-child{border-top:0}.match-history-item strong{font-size:11px}.match-history-item small{display:block;font-size:9px;color:var(--muted);margin-top:4px}.win-label{color:var(--lime);font-size:10px;font-weight:950}.loss-label{color:#f2a1a1;font-size:10px;font-weight:950}
+.condition-line{display:flex;align-items:center;gap:7px;margin:9px 0 0}.condition-line span{font-size:8px;color:var(--muted);white-space:nowrap}.condition-track{height:4px;background:#2b3845;flex:1}.condition-track i{display:block;height:100%;background:var(--cyan)}.condition-low .condition-track i{background:var(--red)}
+.mini-badge{border:1px solid #41505e;padding:4px 6px;font-size:9px;color:#c1ccd7}.match-note{font-size:11px;color:var(--muted);line-height:1.7}.match-disabled{opacity:.45;pointer-events:none}
+@media(max-width:760px){.match-banner{grid-template-columns:1fr auto 1fr;padding:15px;gap:9px}.match-side strong{font-size:16px}.result-score{font-size:34px}.match-options{grid-template-columns:1fr}.round-event{grid-template-columns:48px 1fr}}
 </style>
 </head>
 <body>
@@ -40,15 +50,13 @@
 <script>
 (function(){
 'use strict';
-var KEY='vantage_valorant_manager_v01';
-var VERSION='0.2';
+var KEY='vantage_valorant_manager_v01',VERSION='0.3';
 var app=document.getElementById('app'),state=null,activeTab='overview',marketFilter='전체',toastTimer=null;
 var ROLES=[
- {id:'듀얼리스트',en:'DUELIST',cls:'role-duelist'},
- {id:'이니시에이터',en:'INITIATOR',cls:'role-initiator'},
- {id:'컨트롤러',en:'CONTROLLER',cls:'role-controller'},
+ {id:'타격대',en:'DUELIST',cls:'role-duelist'},
+ {id:'척후대',en:'INITIATOR',cls:'role-initiator'},
  {id:'감시자',en:'SENTINEL',cls:'role-sentinel'},
- {id:'플렉스',en:'FLEX',cls:'role-flex'}
+ {id:'전략가',en:'CONTROLLER',cls:'role-controller'}
 ];
 var POSITIONS=[{id:'자유 포지션',en:'UNASSIGNED',cls:'role-flex'}].concat(ROLES);
 var FOCUSES=[
@@ -56,19 +64,37 @@ var FOCUSES=[
  {id:'mechanics',name:'피지컬',desc:'반응 속도와 기계적 숙련도',key:'mechanics'},
  {id:'sense',name:'게임 센스',desc:'상황 판단과 라운드 이해도',key:'sense'},
  {id:'teamwork',name:'팀워크',desc:'팀원과의 호흡과 협동',key:'teamwork'},
- {id:'mental',name:'멘탈',desc:'압박 상황의 안정성',key:'mental'},
+ {id:'mental',name:'멘탈',desc:'압박 상황에서의 안정성',key:'mental'},
  {id:'flex',name:'유연성',desc:'다양한 전술과 역할 적응',key:'flex'}
 ];
 var STAFF_TYPES=[
- {id:'head',name:'감독',subtitle:'HEAD COACH',desc:'선수별 훈련 성공률을 높이고 주간 훈련 효율을 개선합니다.'},
- {id:'analyst',name:'전력 분석관',subtitle:'ANALYST',desc:'데이터 기반 훈련을 지원해 훈련 비용을 절감합니다. 경기 분석은 0.3에서 확장됩니다.'},
+ {id:'head',name:'감독',subtitle:'HEAD COACH',desc:'선수별 훈련 성공률을 높이고 경기 중 팀 운영 보너스를 제공합니다.'},
+ {id:'analyst',name:'전력 분석관',subtitle:'ANALYST',desc:'상대 팀 전력과 플레이 스타일을 더 정확하게 파악하고 훈련 비용을 절감합니다.'},
  {id:'development',name:'육성 코치',subtitle:'DEVELOPMENT COACH',desc:'선수의 성장 잠재력을 더 잘 끌어내고 훈련 성장 확률을 높입니다.'}
 ];
+var MAPS=[
+ {id:'Ascent',name:'어센트',stat:'aim',desc:'중거리 교전과 정확한 에임이 중요한 맵.'},
+ {id:'Bind',name:'바인드',stat:'sense',desc:'빠른 판단과 전술적 선택이 중요한 맵.'},
+ {id:'Haven',name:'헤이븐',stat:'flex',desc:'넓은 공간 대응과 유연한 운영이 중요한 맵.'},
+ {id:'Split',name:'스플릿',stat:'teamwork',desc:'팀워크와 협력 플레이가 중요한 맵.'},
+ {id:'Lotus',name:'로터스',stat:'mechanics',desc:'빠른 교전 전환과 기계적 숙련도가 중요한 맵.'},
+ {id:'Sunset',name:'선셋',stat:'sense',desc:'정보 활용과 라운드 운영이 중요한 맵.'},
+ {id:'Icebox',name:'아이스박스',stat:'aim',desc:'정확한 조준과 순간적인 교전 대응이 중요한 맵.'}
+];
+var TACTICS=[
+ {id:'balanced',name:'기본 운영',desc:'상황에 따라 유연하게 운영한다. 센스와 팀워크가 고르게 중요하다.'},
+ {id:'aggressive',name:'공격적 진입',desc:'초반 교전과 빠른 공간 확보를 노린다. 에임과 피지컬의 영향이 커진다.'},
+ {id:'utility',name:'유틸리티 중심',desc:'정보 수집과 스킬 연계를 중시한다. 척후대와 전략가의 강점이 살아난다.'},
+ {id:'defensive',name:'수비적 운영',desc:'안정적인 자리 잡기와 교차 사격을 중시한다. 감시자와 팀워크가 중요하다.'}
+];
+var OPPONENT_NAMES=['ORBIT ESPORTS','NEXUS FIVE','RED COMET','NOVA RISE','IRON FOX','BLUE SHIFT','VOLT GAMING','ECLIPSE CLUB','STORM UNIT','FABLE CORE','NORTHWIND','ZERO TRACE'];
+var OPPONENT_STYLES=['공격적인 초반 압박','안정적인 기본 운영','유틸리티 연계 중심','수비적인 후반 운영'];
 var FIRST=['김','박','이','최','정','강','조','윤','장','임','한','오','서','신','권','황','유','문','백','송'];
 var GIVEN=['도윤','시우','지훈','민준','현우','준서','서준','은우','건우','지호','하준','민재','태윤','승현','준혁','유찬','정우','시온','재원','우진','태민','지환','현준','승우','예준','민성','수현','재민'];
 var NICK=['Aster','Morrow','Kite','Nox','Riven','Haru','Pulse','Mica','Orbit','Nero','Lynx','Maven','Sora','Drift','Kairo','Rune','Vex','Sol','Echo','Frost'];
 var PERSONALITIES=['성실형','승부사','계산형','무대 체질','완벽주의','자유로운 영혼'];
 var STAT_LABELS=[['aim','에임'],['mechanics','피지컬'],['sense','게임 센스'],['teamwork','팀워크'],['mental','멘탈'],['flex','유연성']];
+var LEGACY_ROLES={'듀얼리스트':'타격대','이니시에이터':'척후대','컨트롤러':'전략가','감시자':'감시자','플렉스':'자유 포지션','FLEX':'자유 포지션','DUELIST':'타격대','INITIATOR':'척후대','SENTINEL':'감시자','CONTROLLER':'전략가'};
 function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
 function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
@@ -77,22 +103,24 @@ function fmt(n){return Math.round(n).toLocaleString('ko-KR')}
 function won(n){return '₩'+fmt(n)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function byId(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null}
-function roleById(id){return byId(ROLES,id)||{id:'자유 포지션',en:'UNASSIGNED',cls:'role-flex'}}
+function canonicalRole(role){return LEGACY_ROLES[role]|| (POSITIONS.some(function(r){return r.id===role})?role:'자유 포지션')}
+function roleById(id){return byId(ROLES,canonicalRole(id))||{id:'자유 포지션',en:'UNASSIGNED',cls:'role-flex'}}
 function roleClass(id){return roleById(id).cls}
 function averageFor(role,s){
- var w={듀얼리스트:[.29,.25,.16,.08,.13,.09],이니시에이터:[.12,.18,.25,.20,.12,.13],컨트롤러:[.10,.14,.29,.19,.16,.12],감시자:[.10,.14,.19,.25,.19,.13],플렉스:[.16,.18,.18,.16,.14,.18]}[role]||[.16,.17,.17,.17,.16,.17];
+ var w={'타격대':[.29,.27,.15,.07,.13,.09],'척후대':[.13,.17,.24,.21,.12,.13],'감시자':[.10,.14,.19,.25,.19,.13],'전략가':[.09,.13,.28,.21,.15,.14]}[canonicalRole(role)]||[.166,.167,.167,.167,.166,.167];
  return Math.round(s.aim*w[0]+s.mechanics*w[1]+s.sense*w[2]+s.teamwork*w[3]+s.mental*w[4]+s.flex*w[5]);
 }
 function refreshOvr(p){p.ovr=averageFor(p.assignedRole||p.role,p.stats);return p.ovr}
 function makePlayer(role,boost){
+ role=canonicalRole(role);
  var b=rand(47,66)+(boost||0);
  var stats={aim:clamp(b+rand(-10,13),35,88),mechanics:clamp(b+rand(-10,13),35,88),sense:clamp(b+rand(-10,13),35,88),teamwork:clamp(b+rand(-10,13),35,88),mental:clamp(b+rand(-10,13),35,88),flex:clamp(b+rand(-10,13),35,88)};
  var ovr=averageFor(role,stats),name=pick(FIRST)+pick(GIVEN),nick=pick(NICK)+String(rand(1,99));
  var potential=clamp(Math.max(ovr+5,rand(65,95)+(boost||0)),ovr+2,99);
- return {id:'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),name:name,nick:nick,role:role,preferredRole:role,assignedRole:role,isStarter:false,trainingFocus:'aim',stats:stats,ovr:ovr,potential:potential,salary:Math.round((ovr*47000+rand(250000,550000))/10000)*10000,signingFee:Math.round((1200000+ovr*44000)/10000)*10000,personality:pick(PERSONALITIES),age:rand(17,24),contractMonths:12,joinedAt:state?state.week:1};
+ return {id:'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8),name:name,nick:nick,role:role,preferredRole:role,assignedRole:role,isStarter:false,trainingFocus:'aim',stats:stats,ovr:ovr,potential:potential,condition:rand(82,96),mapExperience:{},salary:Math.round((ovr*47000+rand(250000,550000))/10000)*10000,signingFee:Math.round((1200000+ovr*44000)/10000)*10000,personality:pick(PERSONALITIES),age:rand(17,24),contractMonths:12,joinedAt:state?state.week:1};
 }
 function makeMarket(){
- var roles=shuffle(['듀얼리스트','이니시에이터','컨트롤러','감시자','플렉스','듀얼리스트','이니시에이터','컨트롤러','감시자','플렉스']);
+ var roles=shuffle(['타격대','척후대','감시자','전략가','타격대','척후대','감시자','전략가','타격대','전략가']);
  return roles.map(function(r,i){return makePlayer(r,i===9?-1:0)});
 }
 function makeStaffCandidate(type){
@@ -101,39 +129,69 @@ function makeStaffCandidate(type){
 }
 function makeStaffMarket(){return STAFF_TYPES.map(function(t){return makeStaffCandidate(t.id)})}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('저장 공간이 부족해 자동 저장에 실패했습니다. 브라우저 저장 공간을 확인하세요.')}} 
+function generateOpponent(){
+ var target=clamp(56+Math.round((state.reputation||0)*.35)+Math.floor((state.season-1)*1.5)+rand(-5,6),48,83);
+ var name=pick(OPPONENT_NAMES),style=pick(OPPONENT_STYLES),power=target;
+ return {name:name,style:style,power:power,record:{wins:rand(0,8),losses:rand(0,8)}};
+}
+function generateMatch(){
+ return {id:'m_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6),week:state.week,season:state.season,opponent:generateOpponent(),map:pick(MAPS).id,tactic:'balanced',played:false};
+}
 function normalizeState(){
  if(!state||!Array.isArray(state.players))return;
- state.players.forEach(function(p,i){
-  if(!p.assignedRole)p.assignedRole=p.role||'자유 포지션';
-  if(!p.preferredRole)p.preferredRole=p.role||p.assignedRole;
+ state.players.forEach(function(p){
+  p.role=canonicalRole(p.role);p.preferredRole=canonicalRole(p.preferredRole||p.role);p.assignedRole=canonicalRole(p.assignedRole||p.role);
   if(typeof p.isStarter!=='boolean')p.isStarter=false;
   if(!p.trainingFocus)p.trainingFocus='aim';
   if(!p.stats)p.stats={aim:55,mechanics:55,sense:55,teamwork:55,mental:55,flex:55};
   if(!p.potential)p.potential=Math.max(p.ovr||60,75);
   if(!p.salary)p.salary=3000000;
   if(!p.contractMonths)p.contractMonths=12;
+  if(typeof p.condition!=='number')p.condition=rand(82,94);
+  if(!p.mapExperience)p.mapExperience={};
+  refreshOvr(p);
+ });
+ state.freeAgents.forEach(function(p){
+  p.role=canonicalRole(p.role);p.preferredRole=canonicalRole(p.preferredRole||p.role);p.assignedRole=canonicalRole(p.assignedRole||p.role);
+  if(!p.stats)p.stats={aim:55,mechanics:55,sense:55,teamwork:55,mental:55,flex:55};
+  if(typeof p.condition!=='number')p.condition=rand(82,94);
+  if(!p.mapExperience)p.mapExperience={};
+  if(!p.signingFee)p.signingFee=2000000;
+  if(!p.salary)p.salary=3000000;
+  if(!p.potential)p.potential=Math.max(p.ovr||60,75);
   refreshOvr(p);
  });
  if(!Array.isArray(state.staff))state.staff=[];
  if(!Array.isArray(state.staffMarket)||!state.staffMarket.length)state.staffMarket=makeStaffMarket();
  if(!Array.isArray(state.financeLog))state.financeLog=[];
+ if(!Array.isArray(state.matchHistory))state.matchHistory=[];
+ if(!Array.isArray(state.history))state.history=[];
  if(typeof state.week!=='number')state.week=1;
  if(typeof state.season!=='number')state.season=1;
  if(typeof state.fans!=='number')state.fans=0;
  if(typeof state.reputation!=='number')state.reputation=0;
- if(!Array.isArray(state.history))state.history=[];
- // Migrate 0.1 saves: preserve players and choose an initial five once.
+ if(typeof state.matchPlayedThisWeek!=='boolean')state.matchPlayedThisWeek=false;
+ if(!state.currentMatch||!state.currentMatch.opponent)state.currentMatch=generateMatch();
+ if(!state.currentMatch.map)state.currentMatch.map=pick(MAPS).id;
+ if(!state.currentMatch.tactic)state.currentMatch.tactic='balanced';
+ // Convert any old role names embedded in previous match data.
+ if(state.matchHistory)state.matchHistory.forEach(function(m){if(m.map&&!byId(MAPS,m.map))m.map=pick(MAPS).id});
  if(!state.migratedFreeLineup){
   state.players.slice().sort(function(a,b){return b.ovr-a.ovr}).slice(0,5).forEach(function(p){p.isStarter=true});
   state.migratedFreeLineup=true;
  }
- state.migratedV02=true;
+ state.migratedV03=true;
 }
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.clubName&&Array.isArray(d.players)&&Array.isArray(d.freeAgents)){state=d;normalizeState();save()}}catch(e){state=null}}
+function load(){
+ try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.clubName&&Array.isArray(d.players)&&Array.isArray(d.freeAgents)){state=d;normalizeState();save()}}
+ catch(e){state=null}
+}
 function initials(name){return String(name||'?').slice(0,1)}
 function starters(){return state.players.filter(function(p){return p.isStarter}).slice(0,5)}
-function roleOptions(selected){return POSITIONS.map(function(r){return '<option value="'+esc(r.id)+'" '+(selected===r.id?'selected':'')+'>'+esc(r.id)+'</option>'}).join('')}
+function roleOptions(selected){return POSITIONS.map(function(r){return '<option value="'+esc(r.id)+'" '+(canonicalRole(selected)===r.id?'selected':'')+'>'+esc(r.id)+'</option>'}).join('')}
 function focusOptions(selected){return FOCUSES.map(function(f){return '<option value="'+f.id+'" '+(selected===f.id?'selected':'')+'>'+f.name+'</option>'}).join('')}
+function mapOptions(selected){return MAPS.map(function(m){return '<option value="'+m.id+'" '+(selected===m.id?'selected':'')+'>'+m.name+'</option>'}).join('')}
+function tacticOptions(selected){return TACTICS.map(function(t){return '<option value="'+t.id+'" '+(selected===t.id?'selected':'')+'>'+t.name+'</option>'}).join('')}
 function toast(msg){
  var old=document.getElementById('toast');if(old)old.remove();
  var el=document.createElement('div');el.id='toast';el.className='toast';el.textContent=msg;document.body.appendChild(el);
@@ -147,18 +205,17 @@ function addFinance(title,amount,detail){
 function createClub(){
  var input=document.getElementById('clubName'),name=(input.value||'').trim().slice(0,22);
  if(!name){toast('구단 이름을 입력해 주세요.');input.focus();return}
- state={clubName:name,region:'대한민국',foundedAt:new Date().toISOString(),week:1,season:1,money:500000000,fans:0,reputation:0,players:[],freeAgents:makeMarket(),staff:[],staffMarket:makeStaffMarket(),financeLog:[],history:[{title:'구단 창설',desc:name+'이(가) 대한민국에서 창설되었습니다.',date:'시즌 1 · 1주차'}],migratedFreeLineup:true,migratedV02:true};
- activeTab='overview';save();render();toast(name+' 창단 완료. 첫 선수를 영입하세요.');
+ state={clubName:name,region:'대한민국',foundedAt:new Date().toISOString(),week:1,season:1,money:500000000,fans:0,reputation:0,players:[],freeAgents:makeMarket(),staff:[],staffMarket:makeStaffMarket(),financeLog:[],matchHistory:[],matchPlayedThisWeek:false,currentMatch:null,history:[{title:'구단 창설',desc:name+'이(가) 대한민국에서 창설되었습니다.',date:'시즌 1 · 1주차'}],migratedFreeLineup:true,migratedV03:true};
+ state.currentMatch=generateMatch();activeTab='overview';save();render();toast(name+' 창단 완료. 첫 선수를 영입하세요.');
 }
 function signPlayer(id){
  if(state.players.length>=6){toast('선수단은 최대 6명까지 구성할 수 있습니다.');return}
  var idx=state.freeAgents.findIndex(function(p){return p.id===id});if(idx<0)return;
- var p=state.freeAgents[idx];
- if(state.money<p.signingFee){toast('영입 보너스가 부족합니다.');return}
- state.money-=p.signingFee;p.contractMonths=12;p.joinedAt=state.week;p.isStarter=false;p.assignedRole=p.preferredRole||p.role;p.trainingFocus='aim';state.players.push(p);state.freeAgents.splice(idx,1);
+ var p=state.freeAgents[idx];if(state.money<p.signingFee){toast('영입 보너스가 부족합니다.');return}
+ state.money-=p.signingFee;p.contractMonths=12;p.joinedAt=state.week;p.isStarter=false;p.assignedRole=canonicalRole(p.preferredRole||p.role);p.trainingFocus='aim';p.condition=rand(86,96);p.mapExperience=p.mapExperience||{};state.players.push(p);state.freeAgents.splice(idx,1);
  if(state.freeAgents.length<10){var missing=10-state.freeAgents.length;for(var j=0;j<missing;j++)state.freeAgents.push(makePlayer(pick(ROLES).id))}
  addLog('선수 영입',p.name+' ('+p.assignedRole+' 추천) 선수가 '+won(p.signingFee)+'의 영입 보너스로 합류했습니다.');addFinance('선수 영입',-p.signingFee,p.name+' 영입 보너스');
- save();render();toast(p.name+' 선수 영입 완료. 포지션은 선수단 메뉴에서 자유롭게 변경할 수 있습니다.');
+ save();render();toast(p.name+' 선수 영입 완료.');
 }
 function releasePlayer(id){
  var p=byId(state.players,id);if(!p)return;
@@ -175,14 +232,13 @@ function toggleStarter(id){
  p.isStarter=!p.isStarter;save();render();toast(p.name+(p.isStarter?' 선발 등록 완료':' 후보로 변경했습니다.'));
 }
 function setFocus(id,focus){
- var p=byId(state.players,id);if(!p||!FOCUSES.some(function(x){return x.id===focus}))return;
+ var p=byId(state.players,id);if(!p||!byId(FOCUSES,focus))return;
  p.trainingFocus=focus;save();toast(p.name+' 훈련 목표를 '+byId(FOCUSES,focus).name+'(으)로 설정했습니다.');
 }
 function fireStaff(id){
  var s=byId(state.staff,id);if(!s)return;
  if(!confirm(s.name+' '+byId(STAFF_TYPES,s.type).name+'와 계약을 종료할까요?'))return;
- state.staff=state.staff.filter(function(x){return x.id!==id});
- state.staffMarket.push(makeStaffCandidate(s.type));
+ state.staff=state.staff.filter(function(x){return x.id!==id});state.staffMarket.push(makeStaffCandidate(s.type));
  addLog('코칭스태프 계약 종료',s.name+' '+byId(STAFF_TYPES,s.type).name+'와 계약을 종료했습니다.');save();render();toast('코칭스태프 계약 종료');
 }
 function hireStaff(id){
@@ -196,88 +252,119 @@ function trainPlayer(p){
  var focus=byId(FOCUSES,p.trainingFocus)||FOCUSES[0],head=state.staff.find(function(s){return s.type==='head'}),dev=state.staff.find(function(s){return s.type==='development'});
  var chance=.48+(head?head.skill/500:0)+(dev?dev.skill/650:0);
  if(p.ovr>=p.potential)chance*=.45;
- var gain=0;
- if(Math.random()<Math.min(.92,chance)){
-  var amount=(dev&&dev.skill>=80&&Math.random()<.2)?2:1;
-  var old=p.stats[focus.key];p.stats[focus.key]=clamp(old+amount,0,99);gain=p.stats[focus.key]-old;
-  if(gain>0)refreshOvr(p);
+ var gain=0;if(Math.random()<Math.min(.92,chance)){
+  var amount=(dev&&dev.skill>=80&&Math.random()<.2)?2:1,old=p.stats[focus.key];
+  p.stats[focus.key]=clamp(old+amount,0,99);gain=p.stats[focus.key]-old;if(gain>0)refreshOvr(p);
  }
+ p.condition=clamp((p.condition||80)-rand(1,3),0,100);
  return {name:p.name,focus:focus.name,gain:gain};
 }
 function advanceWeek(){
  if(!state.players.length){toast('훈련할 선수를 먼저 영입하세요.');return}
- var playerWages=state.players.reduce(function(s,p){return s+p.salary/4},0);
- var staffWages=state.staff.reduce(function(s,p){return s+p.monthlySalary/4},0);
- var facility=2000000,baseTraining=state.players.length*350000;
- var analyst=state.staff.find(function(s){return s.type==='analyst'});
- var trainingCost=Math.round(baseTraining*(analyst?Math.max(.7,1-analyst.skill/500):1));
- var total=Math.ceil(playerWages+staffWages+facility+trainingCost);
+ var playerWages=state.players.reduce(function(s,p){return s+p.salary/4},0),staffWages=state.staff.reduce(function(s,p){return s+p.monthlySalary/4},0);
+ var facility=2000000,baseTraining=state.players.length*350000,analyst=state.staff.find(function(s){return s.type==='analyst'});
+ var trainingCost=Math.round(baseTraining*(analyst?Math.max(.7,1-analyst.skill/500):1)),total=Math.ceil(playerWages+staffWages+facility+trainingCost);
  if(state.money<total){toast('운영 자금이 부족합니다. 필요한 금액: '+won(total));return}
- state.money-=total;
- var results=state.players.map(trainPlayer),gains=results.filter(function(r){return r.gain>0});
+ state.money-=total;var results=state.players.map(trainPlayer),gains=results.filter(function(r){return r.gain>0});
+ state.players.forEach(function(p){p.condition=clamp(p.condition+8,0,100)});
  state.week++;
  var monthChanged=state.week%4===1;
  if(monthChanged){
-  state.players.forEach(function(p){p.contractMonths=Math.max(0,p.contractMonths-1);if(p.contractMonths===0){p.contractMonths=12;p.salary=Math.round(p.salary*1.05/10000)*10000;addLog('선수 계약 자동 연장',p.name+' 선수의 계약이 12개월 자동 연장되었습니다. 월급이 5% 조정되었습니다.')}});
-  state.staff.forEach(function(s){s.contractMonths=Math.max(0,s.contractMonths-1);if(s.contractMonths===0){s.contractMonths=12;s.monthlySalary=Math.round(s.monthlySalary*1.03/10000)*10000;addLog('스태프 계약 자동 연장',s.name+'의 계약이 자동 연장되었습니다.')}});
+  state.players.forEach(function(p){p.contractMonths=Math.max(0,p.contractMonths-1);if(p.contractMonths===0){p.contractMonths=12;p.salary=Math.round(p.salary*1.05/10000)*10000;addLog('선수 계약 자동 연장',p.name+' 선수 계약이 자동 연장되었습니다. 월급이 5% 조정되었습니다.')}});
+  state.staff.forEach(function(s){s.contractMonths=Math.max(0,s.contractMonths-1);if(s.contractMonths===0){s.contractMonths=12;s.monthlySalary=Math.round(s.monthlySalary*1.03/10000)*10000;addLog('스태프 계약 자동 연장',s.name+' 계약이 자동 연장되었습니다.')}});
  }
- if(state.week>52){state.week=1;state.season++;}
+ if(state.week>52){state.week=1;state.season++}
+ if(state.week===1)state.season=Math.max(1,state.season);
+ state.matchPlayedThisWeek=false;state.currentMatch=generateMatch();
  var detail='선수 급여 '+won(playerWages)+', 스태프 급여 '+won(staffWages)+', 시설 '+won(facility)+', 훈련 '+won(trainingCost)+'.';
- addFinance('주간 운영비',-total,detail);
- addLog('주간 훈련 완료',gains.length+'/'+state.players.length+'명 능력치 상승. '+detail);
- save();render();
- toast('훈련 완료: '+gains.length+'명 성장 · 운영비 '+won(total));
+ addFinance('주간 운영비',-total,detail);addLog('주간 훈련 완료',gains.length+'/'+state.players.length+'명 능력치 상승. 선수 컨디션을 회복했습니다.');
+ save();render();toast('다음 주 진행 완료: '+gains.length+'명 성장 · 운영비 '+won(total));
 }
-function setTab(tab){activeTab=tab;render()}
-function openDetail(id){
- var p=byId(state.players.concat(state.freeAgents),id);if(!p)return;
- var old=document.getElementById('modalRoot');if(old)old.remove();
- var stats=STAT_LABELS.map(function(pair){var value=p.stats[pair[0]];return '<div class="stat-row"><span>'+pair[1]+'</span><div class="bar"><i style="width:'+value+'%"></i></div><strong>'+value+'</strong></div>'}).join('');
- var html='<div class="modal-backdrop" id="modalRoot"><div class="modal"><div class="modal-head"><div><span class="eyebrow">PLAYER REPORT</span><h2>'+esc(p.name)+' <span class="muted" style="font-size:12px">('+esc(p.nick)+')</span></h2><span class="role-chip '+roleClass(p.assignedRole||p.role)+'">'+esc(p.assignedRole||p.role)+'</span></div><button class="close-btn" data-action="closeModal">닫기</button></div><div class="detail-grid"><div class="detail-box"><span>종합 능력치</span><strong>'+p.ovr+'</strong></div><div class="detail-box"><span>성장 잠재력</span><strong>'+p.potential+'</strong></div><div class="detail-box"><span>나이</span><strong>'+p.age+'세</strong></div><div class="detail-box"><span>성격</span><strong>'+p.personality+'</strong></div><div class="detail-box"><span>월급</span><strong>'+won(p.salary)+'</strong></div><div class="detail-box"><span>계약 기간</span><strong>'+p.contractMonths+'개월</strong></div></div><div class="panel-head"><h3>능력치 세부 분석</h3><span>0–100</span></div><div class="stat-bars">'+stats+'</div></div></div>';
- app.insertAdjacentHTML('beforeend',html);
+function setMatchOption(kind,value){
+ if(!state.currentMatch||state.matchPlayedThisWeek)return;
+ if(kind==='map'&&byId(MAPS,value))state.currentMatch.map=value;
+ if(kind==='tactic'&&byId(TACTICS,value))state.currentMatch.tactic=value;
+ save();
+ var desc=document.getElementById('matchTacticDescription');
+ if(desc&&kind==='tactic')desc.textContent=byId(TACTICS,value).desc;
+ var mapDesc=document.getElementById('matchMapDescription');
+ if(mapDesc&&kind==='map')mapDesc.textContent=byId(MAPS,value).desc;
 }
-function playerCard(p,mode){
- var isStarter=!!p.isStarter;
- var actions=mode==='market'?'<div class="player-actions"><button class="primary" data-action="sign" data-id="'+p.id+'">영입하기 · '+won(p.signingFee)+'</button></div>':'<div class="player-controls"><label><span class="field-label">전술 포지션</span><select class="select-input" data-change="role" data-id="'+p.id+'">'+roleOptions(p.assignedRole||p.role)+'</select></label><label><span class="field-label">개인 훈련</span><select class="select-input" data-change="focus" data-id="'+p.id+'">'+focusOptions(p.trainingFocus||'aim')+'</select></label><button class="'+(isStarter?'secondary':'primary')+'" data-action="toggleStarter" data-id="'+p.id+'">'+(isStarter?'선발 5인 · 등록됨':'선발로 등록')+'</button><button class="quiet" data-action="detail" data-id="'+p.id+'">선수 상세</button><button class="danger wide-control" data-action="release" data-id="'+p.id+'">선수 방출</button></div>';
- return '<article class="player-card"><div class="player-top"><div><div class="player-avatar">'+esc(initials(p.name))+'</div><div class="player-name">'+esc(p.name)+'</div><div class="player-meta">'+esc(p.nick)+' · '+p.age+'세</div></div><div class="ovr-block"><strong>'+p.ovr+'</strong><span>OVERALL</span></div></div><div style="display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap"><span class="role-chip '+roleClass(p.assignedRole||p.role)+'">'+esc(p.assignedRole||p.role)+'</span><span class="tag">'+esc(p.personality)+'</span>'+(mode==='roster'?(isStarter?'<span class="tag" style="color:var(--lime)">선발</span>':'<span class="tag">후보</span>'):'')+'</div><div class="player-rating-line"><i style="width:'+p.ovr+'%"></i></div><div class="card-facts"><div class="fact"><span>성장 잠재력</span><strong>'+p.potential+' / 99</strong></div><div class="fact"><span>월급</span><strong>'+won(p.salary)+'</strong></div></div>'+actions+'</article>';
+function teamRating(players,tacticId,mapId,includeCoach){
+ var count=players.length;if(!count)return 0;
+ var avg=function(key){return players.reduce(function(s,p){return s+(p.stats[key]||50)},0)/count};
+ var avgOvr=players.reduce(function(s,p){return s+p.ovr},0)/count;
+ var avgCondition=players.reduce(function(s,p){return s+(typeof p.condition==='number'?p.condition:85)},0)/count;
+ var tactic=byId(TACTICS,tacticId)||TACTICS[0],map=byId(MAPS,mapId)||MAPS[0];
+ var roleCount=function(role){return players.filter(function(p){return canonicalRole(p.assignedRole||p.role)===role}).length};
+ var bonus=0;
+ if(tactic.id==='aggressive')bonus=(avg('aim')-avgOvr)*.055+roleCount('타격대')*.45;
+ if(tactic.id==='utility')bonus=(avg('sense')-avgOvr)*.05+(roleCount('척후대')+roleCount('전략가'))*.38;
+ if(tactic.id==='defensive')bonus=((avg('teamwork')+avg('mental'))/2-avgOvr)*.055+roleCount('감시자')*.48;
+ if(tactic.id==='balanced')bonus=(avg('sense')+avg('teamwork')-2*avgOvr)*.025;
+ var mapExp=players.reduce(function(s,p){return s+((p.mapExperience&&p.mapExperience[map.id])||0)},0)/count;
+ bonus+=(avg(map.stat)-avgOvr)*.045+mapExp*.25;
+ bonus+=(avgCondition-80)*.085;
+ if(includeCoach){
+  var head=state.staff.find(function(s){return s.type==='head'});
+  if(head)bonus+=head.skill*.012;
+ }
+ return avgOvr+bonus;
 }
-function lineupBoard(){
- var list=starters();
- var slots='';for(var i=0;i<5;i++){var p=list[i];slots+='<div class="lineup-slot '+(p?'filled':'')+'"><span>STARTER '+String(i+1).padStart(2,'0')+'</span><strong>'+(p?esc(p.name):'비어 있음')+'</strong><small>'+(p?'OVR '+p.ovr+' · '+esc(p.assignedRole||'자유 포지션'):'선수단에서 자유롭게 지정')+'</small></div>'}
- return '<div class="lineup-grid">'+slots+'</div>';
+function simulateMatch(){
+ if(state.matchPlayedThisWeek){toast('이번 주 경기는 이미 진행했습니다. 다음 주로 넘어가세요.');return}
+ var lineup=starters();
+ if(lineup.length!==5){toast('경기를 시작하려면 선발 선수 5명을 먼저 지정해야 합니다.');setTab('roster');return}
+ var m=state.currentMatch,op=m.opponent,map=byId(MAPS,m.map)||MAPS[0],tactic=byId(TACTICS,m.tactic)||TACTICS[0];
+ var ourPower=teamRating(lineup,m.tactic,m.map,true),oppPower=op.power+rand(-2,2);
+ var probability=clamp(.5+(ourPower-oppPower)*.012,.27,.73),us=0,them=0,round=0,events=[];
+ var firstSide=pick(['공격','수비']);
+ while(round<40&&((us<13||them<13)||Math.abs(us-them)<2)){
+  round++;
+  var chance=probability;
+  if(round===13)chance=clamp(chance+(firstSide==='공격'?.015:-.015),.25,.75);
+  if(Math.random()<chance){us++;if([1,5,10,13,17,21,round].indexOf(round)>=0)events.push({round:round,text:'우리 팀이 '+round+'라운드를 가져왔습니다.'})}
+  else{them++;if([1,5,10,13,17,21,round].indexOf(round)>=0)events.push({round:round,text:op.name+'이(가) '+round+'라운드를 가져갔습니다.'})}
+ }
+ var win=us>them,ratings=lineup.map(function(p){
+  var impact=(p.stats.aim+p.stats.mechanics+p.stats.sense+p.stats.teamwork+p.stats.mental+p.stats.flex)/6;
+  var score=clamp(6.0+(impact-50)*.045+(p.condition-80)*.018+rand(-8,10)/10+(win?.2:-.1),5.2,10);
+  return {id:p.id,name:p.name,rating:Math.round(score*10)/10};
+ }).sort(function(a,b){return b.rating-a.rating});
+ var mvp=ratings[0],reward=win?12000000:4500000,fanGain=win?rand(900,1800):rand(250,650);
+ state.money+=reward;state.fans+=fanGain;state.reputation=clamp(state.reputation+(win?2:0.6),0,100);
+ lineup.forEach(function(p){p.condition=clamp(p.condition-rand(15,22),15,100);p.mapExperience[p.map]=(p.mapExperience[p.map]||0)+1});
+ state.players.filter(function(p){return !p.isStarter}).forEach(function(p){p.condition=clamp(p.condition+rand(3,7),0,100)});
+ state.matchPlayedThisWeek=true;m.played=true;
+ var result={id:m.id,season:state.season,week:state.week,opponent:op.name,map:map.name,tactic:tactic.name,us:us,them:them,win:win,mvp:mvp.name,mvpRating:mvp.rating,reward:reward,fanGain:fanGain,events:events,ourPower:Math.round(ourPower*10)/10,oppPower:Math.round(oppPower*10)/10,probability:Math.round(probability*100)};
+ state.matchHistory.unshift(result);state.matchHistory=state.matchHistory.slice(0,12);
+ addFinance('경기 '+(win?'승리':'패배')+' 보상',reward,op.name+' · '+us+':'+them);
+ addLog('주간 경기 '+(win?'승리':'패배'),op.name+' 상대 '+us+':'+them+' · '+map.name+' · MVP '+mvp.name);
+ state.lastMatch=result;save();render();toast((win?'경기 승리!':'경기 패배.')+' '+us+':'+them+' · 보상 '+won(reward));
 }
-function renderWelcome(){
- app.innerHTML='<div class="shell"><header class="topbar"><div class="brand"><div class="brandmark">V</div><div class="brandname">VANTAGE<small>VALORANT MANAGEMENT SIMULATOR</small></div></div><div class="topright"><span class="version">VERSION '+VERSION+'</span></div></header><section class="welcome"><div class="welcome-copy"><div class="welcome-kicker"><i class="dot"></i><span class="eyebrow">BUILD YOUR LEGACY</span></div><h1>MAKE YOUR<br><span>OWN</span> DYNASTY.</h1><p>무명 신생 구단에서 세계 최고의 VALORANT 팀으로. 선수를 발굴하고, 영입하고, 당신만의 팀을 만들어라. 모든 전설은 첫 계약에서 시작됩니다.</p><div style="display:flex;gap:9px;margin-top:24px;flex-wrap:wrap"><span class="tag">KOREA · VCT PATH</span><span class="tag">SINGLE PLAYER</span><span class="tag">CAREER MODE</span></div></div><div class="welcome-visual"><div class="visual-grid"></div><div class="visual-ring"></div><div class="visual-cross"></div><div class="visual-caption"><strong>THE NEXT<br>CHAMPION STARTS HERE.</strong><small>SCOUT · SIGN · BUILD · DOMINATE</small></div></div><div class="setup-card"><span class="eyebrow">NEW ORGANIZATION</span><h2>구단을 창설하세요</h2><p>당신의 첫 번째 프로게임단을 만듭니다.</p><label class="field-label" for="clubName">구단 이름</label><input id="clubName" class="text-input" maxlength="22" placeholder="예: VANTAGE" value="VANTAGE"><div class="setup-metrics"><div class="metric-mini"><span>초기 운영 자금</span><strong>₩500,000,000</strong></div><div class="metric-mini"><span>최대 선수단</span><strong>6명</strong></div><div class="metric-mini"><span>활동 지역</span><strong>대한민국</strong></div><div class="metric-mini"><span>현재 명성</span><strong>무명</strong></div></div><button class="primary wide" data-action="createClub">구단 창설하기 →</button><div class="fineprint">커리어는 현재 브라우저에 자동 저장됩니다. 기존 0.1 세이브는 업데이트 후에도 이어집니다.</div></div></section><div class="footer-line">VANTAGE MANAGER · EARLY ACCESS '+VERSION+'</div></div>';
- var input=document.getElementById('clubName');if(input)input.addEventListener('keydown',function(e){if(e.key==='Enter')createClub()});
+function opponentAnalysis(op){
+ var analyst=state.staff.find(function(s){return s.type==='analyst'});
+ if(analyst&&analyst.skill>=78)return '분석 정확도 높음 · 예상 전력 '+op.power+' · '+op.style;
+ if(analyst&&analyst.skill>=62)return '분석 정확도 보통 · 예상 전력 '+Math.max(40,op.power-4)+'~'+(op.power+4)+' · '+op.style;
+ return '기본 정보만 확보 · 예상 전력 '+Math.max(40,op.power-8)+'~'+(op.power+8)+' · 상세 스타일 분석은 전력 분석관 영입 시 개선됩니다.';
 }
-function renderOverview(){
- var count=starters().length,totalSalary=state.players.reduce(function(s,p){return s+p.salary},0);
- var nextExpense=Math.ceil(state.players.reduce(function(s,p){return s+p.salary/4},0)+state.staff.reduce(function(s,p){return s+p.monthlySalary/4},0)+2000000+state.players.length*350000);
- return '<div class="page-head"><div><span class="eyebrow">ORGANIZATION OVERVIEW</span><h1>구단 홈</h1><p>구단의 현재 상황과 다음 운영 일정을 확인하세요.</p></div><div class="head-actions"><button class="primary" data-action="goTraining">주간 운영 진행 →</button></div></div><div class="stat-grid"><div class="stat-card"><span>AVAILABLE FUNDS · 보유 자금</span><strong>'+won(state.money)+'</strong><small>운영 가능 잔액</small></div><div class="stat-card"><span>ROSTER · 선수단</span><strong>'+state.players.length+' / 6</strong><small>선발 '+count+' / 5명 지정</small></div><div class="stat-card"><span>FANBASE · 팬 수</span><strong>'+fmt(state.fans)+'</strong><small>시즌 콘텐츠 업데이트 예정</small></div><div class="stat-card"><span>COACHING STAFF · 스태프</span><strong>'+state.staff.length+' / 3</strong><small>전문 분야별 1명</small></div></div><section class="panel progress-panel"><div class="progress-copy"><span class="eyebrow">YOUR STARTING FIVE</span><h3>'+(count===5?'선발 라인업 구성 완료':'선발 5명을 직접 선택하세요')+'</h3><p>포지션에는 정해진 인원 제한이 없습니다. 원하는 선수를 선발로 지정하고, 각 선수의 전술 포지션도 자유롭게 변경할 수 있습니다. 같은 포지션을 여러 명 배치해도 됩니다.</p><div style="margin-top:16px">'+lineupBoard()+'</div></div><div class="progress-visual"><div class="progress-number">'+count+'<span style="font-size:15px;color:var(--muted)"> / 5</span></div><div class="progress-track"><div class="progress-fill" style="width:'+count/5*100+'%"></div></div><div style="font-size:10px;color:var(--muted);margin-top:9px">선발 라인업 지정</div></div></section><div class="finance-grid"><div class="finance-box"><span>다음 주 예상 운영비</span><strong>'+won(nextExpense)+'</strong></div><div class="finance-box"><span>선수단 월 급여</span><strong>'+won(totalSalary)+'</strong></div><div class="finance-box"><span>진행 상황</span><strong>시즌 '+state.season+' · '+state.week+'주차</strong></div></div><section class="panel" style="margin-top:15px"><div class="panel-head"><h3>ORGANIZATION LOG · 구단 기록</h3><span>최근 활동</span></div><div class="activity-list">'+state.history.slice(0,5).map(function(x){return '<div class="activity"><i class="activity-dot"></i><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.desc)+' · '+esc(x.date)+'</small></div></div>'}).join('')+'</div></section>';
+function renderMatchResult(result){
+ if(!result)return '';
+ return '<section class="match-result '+(result.win?'':'loss')+'"><div class="eyebrow">'+(result.win?'VICTORY':'DEFEAT')+' · SEASON '+result.season+' / WEEK '+result.week+'</div><div class="result-score">'+result.us+'<span>:</span>'+result.them+'</div><div style="font-size:15px;font-weight:900">'+(result.win?'승리했습니다.':'패배했습니다.')+'</div><div class="result-meta" style="margin-top:8px">'+esc(result.opponent)+' · '+esc(result.map)+' · '+esc(result.tactic)+'<br>팀 전력 '+result.ourPower+' vs '+result.oppPower+' · 추정 승률 '+result.probability+'%<br>MVP: '+esc(result.mvp)+' ('+result.mvpRating+') · 팬 '+fmt(result.fanGain)+'명 증가 · 보상 '+won(result.reward)+'</div></section>';
 }
-function renderRoster(){
- return '<div class="page-head"><div><span class="eyebrow">TEAM MANAGEMENT</span><h1>선수단 관리</h1><p>포지션과 선발 여부는 원하는 대로 지정할 수 있습니다.</p></div><div class="head-actions"><span class="tag">ROSTER '+state.players.length+' / 6</span><button class="primary" data-action="goRecruit">선수 영입 +</button></div></div><section class="panel"><div class="panel-head"><h3>STARTING FIVE · 자유 선발 라인업</h3><span>'+starters().length+' / 5</span></div><p class="market-note">포지션은 중복 가능하며 선수마다 언제든 변경할 수 있습니다. 선발은 최대 5명까지 자유롭게 선택합니다. 특정 역할을 반드시 채울 필요가 없습니다.</p>'+lineupBoard()+'</section>'+(state.players.length?'<div class="player-grid">'+state.players.map(function(p){return playerCard(p,'roster')}).join('')+'</div>':'<div class="empty-state"><strong>아직 등록된 선수가 없습니다.</strong>선수 영입 시장에서 첫 번째 선수를 계약하세요.<br><button class="primary" style="margin-top:12px" data-action="goRecruit">영입 시장으로 이동</button></div>');
-}
-function renderMarket(){
- var candidates=state.freeAgents.filter(function(p){return marketFilter==='전체'||(p.preferredRole||p.role)===marketFilter});
- return '<div class="page-head"><div><span class="eyebrow">SCOUTING & RECRUITMENT</span><h1>선수 영입 시장</h1><p>신인을 발굴해 구단의 첫 로스터를 구성하세요.</p></div><div class="head-actions"><span class="tag">AVAILABLE '+state.freeAgents.length+'</span></div></div><section class="panel"><div class="panel-head"><h3>SCOUTING REPORT · 영입 안내</h3><span>FREE AGENTS</span></div><p class="market-note">선수마다 추천 포지션이 표시되지만 영입 후에는 원하는 포지션으로 변경할 수 있습니다. 같은 역할 선수를 여러 명 영입해도 됩니다.</p><div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin:0"><div class="stat-card" style="min-height:85px"><span>보유 자금</span><strong style="font-size:20px">'+won(state.money)+'</strong></div><div class="stat-card" style="min-height:85px"><span>영입 가능 인원</span><strong style="font-size:20px">'+Math.max(0,6-state.players.length)+'명</strong></div><div class="stat-card" style="min-height:85px"><span>시장 선수</span><strong style="font-size:20px">'+state.freeAgents.length+'명</strong></div></div></section><div class="section-toolbar"><div class="filter-row">'+['전체'].concat(ROLES.map(function(r){return r.id})).map(function(f){return '<button class="filter-btn '+(marketFilter===f?'active':'')+'" data-action="filter" data-filter="'+f+'">'+f+'</button>'}).join('')+'</div></div>'+(candidates.length?'<div class="market-grid">'+candidates.map(function(p){return playerCard(p,'market')}).join('')+'</div>':'<div class="empty-state">해당 추천 포지션의 선수가 없습니다.</div>');
-}
-function renderTraining(){
- var head=state.staff.find(function(s){return s.type==='head'}),dev=state.staff.find(function(s){return s.type==='development'}),analyst=state.staff.find(function(s){return s.type==='analyst'});
- var cost=state.players.length*350000*(analyst?Math.max(.7,1-analyst.skill/500):1);
- return '<div class="page-head"><div><span class="eyebrow">PLAYER DEVELOPMENT</span><h1>훈련 센터</h1><p>선수마다 훈련 목표를 정하고 주간 훈련을 진행하세요.</p></div><div class="head-actions"><button class="primary" data-action="advanceWeek">주간 훈련 진행 →</button></div></div><div class="stat-grid"><div class="stat-card"><span>TRAINING COST</span><strong>'+won(cost)+'</strong><small>선수 '+state.players.length+'명 기준</small></div><div class="stat-card"><span>HEAD COACH</span><strong>'+(head?head.skill+' / 100':'미고용')+'</strong><small>훈련 성공률 보정</small></div><div class="stat-card"><span>DEVELOPMENT</span><strong>'+(dev?dev.skill+' / 100':'미고용')+'</strong><small>성장 확률 보정</small></div><div class="stat-card"><span>ANALYST</span><strong>'+(analyst?analyst.skill+' / 100':'미고용')+'</strong><small>훈련비 할인</small></div></div><section class="panel"><div class="panel-head"><h3>WEEKLY TRAINING · 개인별 훈련 계획</h3><span>각 선수 1개 목표</span></div><p class="market-note">주간 운영을 진행하면 지정한 능력치가 확률적으로 1~2 상승합니다. 선수의 종합 능력치가 성장 잠재력에 가까울수록 성장 확률이 낮아집니다. 코칭스태프는 훈련 효율을 높입니다.</p>'+(state.players.length?'<div class="training-grid">'+state.players.map(function(p){var f=byId(FOCUSES,p.trainingFocus)||FOCUSES[0];return '<div class="training-card"><div class="player-top"><div><span class="eyebrow">'+esc(p.assignedRole||'자유 포지션')+'</span><h4>'+esc(p.name)+'</h4><span class="player-meta">OVR '+p.ovr+' · POTENTIAL '+p.potential+'</span></div><div class="ovr-block"><strong>'+p.ovr+'</strong><span>OVERALL</span></div></div><p>현재 훈련 목표: <strong style="color:var(--lime)">'+f.name+'</strong><br>'+f.desc+'</p><label class="field-label">훈련 목표 변경</label><select class="select-input" data-change="focus" data-id="'+p.id+'">'+focusOptions(p.trainingFocus)+'</select><div class="player-rating-line"><i style="width:'+Math.min(100,p.ovr/p.potential*100)+'%"></i></div></div>'}).join('')+'</div>':'<div class="empty-state"><strong>훈련할 선수가 없습니다.</strong>선수 영입 시장에서 선수를 먼저 영입하세요.</div>')+'</section><div class="notice">주간 진행 시 선수 급여, 스태프 급여, 시설비, 훈련비가 차감됩니다. 운영 자금이 부족하면 해당 주는 진행되지 않습니다.</div>';
-}
-function staffCard(s,market){
- var type=byId(STAFF_TYPES,s.type),actions=market?'<button class="primary wide" data-action="hireStaff" data-id="'+s.id+'">영입하기 · '+won(s.signingFee)+'</button>':'<button class="danger wide" data-action="fireStaff" data-id="'+s.id+'">계약 종료</button>';
- return '<article class="staff-card"><div class="player-top"><div><span class="eyebrow">'+type.subtitle+'</span><h4>'+esc(s.name)+'</h4><span class="player-meta">'+type.name+' · '+esc(s.nickname||'STAFF')+'</span></div><div class="staff-skill">'+s.skill+'<small style="font-size:9px;color:var(--muted)"> / 100</small></div></div><p>'+type.desc+'</p><div class="card-facts"><div class="fact"><span>월 급여</span><strong>'+won(s.monthlySalary)+'</strong></div><div class="fact"><span>계약 기간</span><strong>'+s.contractMonths+'개월</strong></div></div>'+actions+'</article>';
-}
-function renderStaff(){
- return '<div class="page-head"><div><span class="eyebrow">COACHING STAFF</span><h1>코칭스태프</h1><p>전문 인력을 영입해 훈련과 구단 운영 효율을 높이세요.</p></div><div class="head-actions"><span class="tag">'+state.staff.length+' / 3명 고용</span></div></div><section class="panel"><div class="panel-head"><h3>YOUR STAFF · 고용 중인 스태프</h3><span>분야별 최대 1명</span></div>'+(state.staff.length?'<div class="staff-grid">'+state.staff.map(function(s){return staffCard(s,false)}).join('')+'</div>':'<div class="empty-state"><strong>고용된 코칭스태프가 없습니다.</strong>아래 후보 중 필요한 전문 인력을 영입하세요.</div>')+'</section><section class="panel"><div class="panel-head"><h3>STAFF MARKET · 영입 후보</h3><span>자유계약 스태프</span></div><p class="market-note">감독은 전체 훈련 성공률, 육성 코치는 선수 성장 확률, 전력 분석관은 훈련 비용에 영향을 줍니다. 동일한 전문 분야는 한 명만 고용할 수 있습니다.</p>'+(state.staffMarket.length?'<div class="staff-grid">'+state.staffMarket.map(function(s){return staffCard(s,true)}).join('')+'</div>':'<div class="empty-state">현재 영입 가능한 후보가 없습니다.</div>')+'</section>';
-}
-function renderFinance(){
- var wages=state.players.reduce(function(s,p){return s+p.salary},0),staffWages=state.staff.reduce(function(s,p){return s+p.monthlySalary},0),training=state.players.length*350000*(state.staff.some(function(s){return s.type==='analyst'})?Math.max(.7,1-state.staff.filter(function(s){return s.type==='analyst'})[0].skill/500):1);
- var next=Math.ceil(wages/4+staffWages/4+2000000+training);
- return '<div class="page-head"><div><span class="eyebrow">FINANCE & OPERATIONS</span><h1>재정 관리</h1><p>주간 운영비와 구단의 현금 흐름을 관리하세요.</p></div></div><div class="stat-grid"><div class="stat-card"><span>AVAILABLE FUNDS</span><strong>'+won(state.money)+'</strong><small>현재 잔액</small></div><div class="stat-card"><span>PLAYER PAYROLL</span><strong>'+won(wages)+'</strong><small>월 선수 급여</small></div><div class="stat-card"><span>STAFF PAYROLL</span><strong>'+won(staffWages)+'</strong><small>월 스태프 급여</small></div><div class="stat-card"><span>NEXT WEEK</span><strong>'+won(next)+'</strong><small>예상 지출</small></div></div><section class="panel"><div class="panel-head"><h3>WEEKLY COST BREAKDOWN · 다음 주 예상 지출</h3><span>자동 정산</span></div><div class="history-row"><span>선수 급여 (월 급여 ÷ 4)</span><strong class="money-out">'+won(wages/4)+'</strong></div><div class="history-row"><span>스태프 급여 (월 급여 ÷ 4)</span><strong class="money-out">'+won(staffWages/4)+'</strong></div><div class="history-row"><span>시설 운영비</span><strong class="money-out">'+won(2000000)+'</strong></div><div class="history-row"><span>개인 훈련비</span><strong class="money-out">'+won(training)+'</strong></div><div class="history-row"><span><strong>총 예상 지출</strong></span><strong class="money-out">'+won(next)+'</strong></div></section><section class="panel"><div class="panel-head"><h3>TRANSACTION HISTORY · 거래 내역</h3><span>최근 12건</span></div>'+(state.financeLog.length?state.financeLog.map(function(x){return '<div class="history-row"><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.detail)+' · '+esc(x.date)+'</small></div><strong class="'+(x.amount<0?'money-out':'money-in')+'">'+(x.amount<0?'-':'+')+won(Math.abs(x.amount))+'</strong></div>'}).join(''):'<div class="empty-state">아직 재정 거래 내역이 없습니다.</div>')+'</section>';
+function renderMatch(){
+ var m=state.currentMatch;if(!m){state.currentMatch=generateMatch();m=state.currentMatch}
+ var op=m.opponent,starterCount=starters().length,played=state.matchPlayedThisWeek,map=byId(MAPS,m.map)||MAPS[0],tactic=byId(TACTICS,m.tactic)||TACTICS[0];
+ var estimate=opponentAnalysis(op),analyst=state.staff.find(function(s){return s.type==='analyst'});
+ var last=state.lastMatch&&state.lastMatch.id===m.id?state.lastMatch:null;
+ var recent=state.matchHistory.slice(0,5);
+ return '<div class="page-head"><div><span class="eyebrow">MATCH CENTER · VERSION 0.3</span><h1>경기 센터</h1><p>맵과 전술을 선택하고 주간 공식 매치를 진행하세요.</p></div><div class="head-actions"><span class="tag">SEASON '+state.season+' · WEEK '+state.week+'</span></div></div>'+
+ (played?'<div class="notice" style="margin-bottom:15px">이번 주 경기를 이미 진행했습니다. 선수 컨디션을 회복하고 훈련하려면 다음 주로 진행하세요.</div>':'')+
+ '<section class="match-banner"><div class="match-side"><small>YOUR ORGANIZATION</small><strong>'+esc(state.clubName)+'</strong><div class="rating">선발 전력 '+(starterCount===5?teamRating(starters(),m.tactic,m.map,true).toFixed(1):'선수 5명 지정 필요')+'</div></div><div class="match-vs">VS</div><div class="match-side" style="text-align:right"><small>WEEKLY OPPONENT</small><strong>'+esc(op.name)+'</strong><div class="rating">상대 정보 · '+esc(opponentAnalysis(op).split(' · ')[0])+'</div></div></section>'+
+ '<section class="panel"><div class="panel-head"><h3>PRE-MATCH PREPARATION · 경기 준비</h3><span>'+ (played?'경기 종료':'경기 전 설정')+'</span></div><div class="match-options"><div class="match-option"><label for="matchMap">경기 맵 선택</label><select class="select-input" id="matchMap" data-change="matchMap" '+(played?'disabled':'')+'>'+mapOptions(m.map)+'</select><div class="map-description" id="matchMapDescription">'+map.desc+'</div></div><div class="match-option"><label for="matchTactic">팀 전술 선택</label><select class="select-input" id="matchTactic" data-change="matchTactic" '+(played?'disabled':'')+'>'+tacticOptions(m.tactic)+'</select><div class="map-description" id="matchTacticDescription">'+tactic.desc+'</div></div></div><div style="margin-top:15px" class="notice">상대 분석: '+esc(estimate)+'</div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px"><span class="match-note">선발 '+starterCount+'/5명 · 한 주에 한 경기 · 승리 시 상금과 팬 증가</span><button class="primary" data-action="playMatch" '+(played||starterCount!==5?'disabled':'')+'> '+(played?'이번 주 경기 완료':'경기 시작하기 →')+'</button></div></section>'+
+ (last?renderMatchResult(last):'')+
+ '<section class="panel"><div class="panel-head"><h3>STARTING LINEUP · 출전 선수</h3><span>'+starterCount+' / 5</span></div>'+(starterCount?'<div class="player-grid">'+starters().map(function(p){return '<div class="player-card"><div class="player-top"><div><div class="player-name" style="margin-top:0">'+esc(p.name)+'</div><div class="player-meta">'+esc(p.assignedRole)+' · OVR '+p.ovr+'</div></div><div class="ovr-block"><strong>'+Math.round(p.condition)+'</strong><span>CONDITION</span></div></div><div class="condition-line '+(p.condition<55?'condition-low':'')+'"><div class="condition-track"><i style="width:'+p.condition+'%"></i></div><span>'+Math.round(p.condition)+'%</span></div></div>'}).join('')+'</div>':'<div class="empty-state"><strong>출전 선수가 지정되지 않았습니다.</strong>선수단 관리에서 선발 5명을 선택하세요.<br><button class="primary" style="margin-top:12px" data-action="goRoster">선수단 관리</button></div>')+'</section>'+
+ (recent.length?'<section class="panel"><div class="panel-head"><h3>MATCH HISTORY · 최근 경기</h3><span>최근 5경기</span></div>'+recent.map(function(r){return '<div class="match-history-item"><div><strong>'+esc(r.opponent)+'</strong><small>시즌 '+r.season+' · '+r.week+'주차 · '+esc(r.map)+'</small></div><div style="text-align:right"><span class="'+(r.win?'win-label':'loss-label')+'">'+(r.win?'WIN':'LOSS')+'</span><strong style="display:block;margin-top:4px">'+r.us+' : '+r.them+'</strong></div></div>'}).join('')+'</section>':'');
 }
 function pageContent(){
  if(activeTab==='roster')return renderRoster();
@@ -285,11 +372,12 @@ function pageContent(){
  if(activeTab==='training')return renderTraining();
  if(activeTab==='staff')return renderStaff();
  if(activeTab==='finance')return renderFinance();
+ if(activeTab==='match')return renderMatch();
  return renderOverview();
 }
 function render(){
  if(!state){renderWelcome();return}
- app.innerHTML='<div class="shell"><header class="topbar"><div class="brand"><div class="brandmark">V</div><div class="brandname">VANTAGE<small>VALORANT MANAGEMENT SIMULATOR</small></div></div><div class="topright"><span class="save-state">● AUTO SAVE</span><span class="version">VERSION '+VERSION+'</span></div></header><div class="app-layout"><aside class="sidebar"><div class="club-identity"><div class="club-symbol">'+esc(initials(state.clubName))+'</div><strong>'+esc(state.clubName)+'</strong><small>KOREA · NEW ORGANIZATION</small></div><div class="nav-label">MANAGEMENT</div><div class="nav-list"><button class="nav-btn '+(activeTab==='overview'?'active':'')+'" data-action="tab" data-tab="overview"><span class="nav-icon">⌂</span>구단 홈</button><button class="nav-btn '+(activeTab==='roster'?'active':'')+'" data-action="tab" data-tab="roster"><span class="nav-icon">♙</span>선수단 관리</button><button class="nav-btn '+(activeTab==='market'?'active':'')+'" data-action="tab" data-tab="market"><span class="nav-icon">⌕</span>선수 영입 시장</button><button class="nav-btn '+(activeTab==='training'?'active':'')+'" data-action="tab" data-tab="training"><span class="nav-icon">▤</span>훈련 센터</button><button class="nav-btn '+(activeTab==='staff'?'active':'')+'" data-action="tab" data-tab="staff"><span class="nav-icon">♧</span>코칭스태프</button><button class="nav-btn '+(activeTab==='finance'?'active':'')+'" data-action="tab" data-tab="finance"><span class="nav-icon">₩</span>재정 관리</button></div><div class="sidebar-bottom">SEASON '+state.season+' · WEEK '+state.week+'<br>LOCAL CAREER SAVE<br><button class="quiet" style="width:100%;margin-top:10px;padding:8px" data-action="reset">커리어 초기화</button></div></aside><main class="content">'+pageContent()+'<div class="footer-line">VANTAGE MANAGER · VERSION '+VERSION+' · SAVED IN THIS BROWSER</div></main></div></div>';
+ app.innerHTML='<div class="shell"><header class="topbar"><div class="brand"><div class="brandmark">V</div><div class="brandname">VANTAGE<small>VALORANT MANAGEMENT SIMULATOR</small></div></div><div class="topright"><span class="save-state">● AUTO SAVE</span><span class="version">VERSION '+VERSION+'</span></div></header><div class="app-layout"><aside class="sidebar"><div class="club-identity"><div class="club-symbol">'+esc(initials(state.clubName))+'</div><strong>'+esc(state.clubName)+'</strong><small>KOREA · NEW ORGANIZATION</small></div><div class="nav-label">MANAGEMENT</div><div class="nav-list"><button class="nav-btn '+(activeTab==='overview'?'active':'')+'" data-action="tab" data-tab="overview"><span class="nav-icon">⌂</span>구단 홈</button><button class="nav-btn '+(activeTab==='roster'?'active':'')+'" data-action="tab" data-tab="roster"><span class="nav-icon">♙</span>선수단 관리</button><button class="nav-btn '+(activeTab==='market'?'active':'')+'" data-action="tab" data-tab="market"><span class="nav-icon">⌕</span>선수 영입 시장</button><button class="nav-btn '+(activeTab==='training'?'active':'')+'" data-action="tab" data-tab="training"><span class="nav-icon">▤</span>훈련 센터</button><button class="nav-btn '+(activeTab==='staff'?'active':'')+'" data-action="tab" data-tab="staff"><span class="nav-icon">♧</span>코칭스태프</button><button class="nav-btn '+(activeTab==='finance'?'active':'')+'" data-action="tab" data-tab="finance"><span class="nav-icon">₩</span>재정 관리</button><button class="nav-btn '+(activeTab==='match'?'active':'')+'" data-action="tab" data-tab="match"><span class="nav-icon">⚑</span>경기 센터'+(state.matchPlayedThisWeek?' ✓':'')+'</button></div><div class="sidebar-bottom">SEASON '+state.season+' · WEEK '+state.week+'<br>LOCAL CAREER SAVE<br><button class="quiet" style="width:100%;margin-top:10px;padding:8px" data-action="reset">커리어 초기화</button></div></aside><main class="content">'+pageContent()+'<div class="footer-line">VANTAGE MANAGER · VERSION '+VERSION+' · SAVED IN THIS BROWSER</div></main></div></div>';
 }
 app.addEventListener('click',function(e){
  var btn=e.target.closest('[data-action]');if(!btn)return;
@@ -298,11 +386,13 @@ app.addEventListener('click',function(e){
  else if(a==='tab')setTab(btn.getAttribute('data-tab'));
  else if(a==='goRecruit')setTab('market');
  else if(a==='goTraining')setTab('training');
+ else if(a==='goRoster')setTab('roster');
  else if(a==='sign')signPlayer(id);
  else if(a==='release')releasePlayer(id);
  else if(a==='detail')openDetail(id);
  else if(a==='toggleStarter')toggleStarter(id);
  else if(a==='advanceWeek')advanceWeek();
+ else if(a==='playMatch')simulateMatch();
  else if(a==='hireStaff')hireStaff(id);
  else if(a==='fireStaff')fireStaff(id);
  else if(a==='closeModal'){var m=document.getElementById('modalRoot');if(m)m.remove()}
@@ -314,6 +404,8 @@ app.addEventListener('change',function(e){
  var type=el.getAttribute('data-change'),id=el.getAttribute('data-id');
  if(type==='role')assignRole(id,el.value);
  else if(type==='focus')setFocus(id,el.value);
+ else if(type==='matchMap')setMatchOption('map',el.value);
+ else if(type==='matchTactic')setMatchOption('tactic',el.value);
 });
 app.addEventListener('click',function(e){var modal=document.getElementById('modalRoot');if(modal&&e.target===modal)modal.remove()});
 window.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.getElementById('modalRoot');if(m)m.remove()}});
