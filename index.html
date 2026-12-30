@@ -282,6 +282,7 @@ function simulateKnockout(a,b){var score=simulateRoundScore(a.power,b.power);ret
 function beginLeaguePlayoffs(){
  var l=state.league,top4=leagueStandings(l.tier).slice(0,4);
  l.playoffs={stage:'semi',seeds:top4.map(function(t){return t.id}),semis:[{a:top4[0].id,b:top4[3].id,winner:null,score:null},{a:top4[1].id,b:top4[2].id,winner:null,score:null}],finalOpponent:null,championId:null};
+ l.phase='playoffs';
  var userSemi=l.playoffs.semis.filter(function(m){return m.a==='club-user'||m.b==='club-user'})[0];
  if(!userSemi){l.playoffs.semis.forEach(function(m){var r=simulateKnockout(leagueTeam(m.a),leagueTeam(m.b));m.winner=r.winner;m.score=r.score});var final=simulateKnockout(leagueTeam(l.playoffs.semis[0].winner),leagueTeam(l.playoffs.semis[1].winner));l.playoffs.championId=final.winner;l.championId=final.winner;if(l.tier===2)l.promotedId=final.winner;l.phase='seasonEnd';return}
  var other=l.playoffs.semis.filter(function(m){return m!==userSemi})[0],r=simulateKnockout(leagueTeam(other.a),leagueTeam(other.b));other.winner=r.winner;other.score=r.score;
