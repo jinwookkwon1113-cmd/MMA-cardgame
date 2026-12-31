@@ -581,10 +581,10 @@ function renderLiveMatchPanel(live){
   return '<i class="arena-wall wall-'+(i+1)+'" style="left:'+w[0]+'%;top:'+w[1]+'%;width:'+w[2]+'%;height:'+w[3]+'%"></i>';
  }).join('');
  var ourTokens=positions.ours.map(function(p,i){
-  return '<span class="arena-agent ours" style="left:'+p.x+'%;top:'+p.y+'%;--to-x:'+p.x+'%;--to-y:'+p.y+'%;--from-x:'+(p.fromX===undefined?p.x:p.fromX)+'%;--from-y:'+(p.fromY===undefined?p.y:p.fromY)+'%;--facing:'+(Number(p.facing)||0)+'deg;--agent-delay:'+(i*55)+'ms;animation-duration:'+animationMs+'ms"><span class="agent-shadow"></span><span class="agent-body"><b>'+(i+1)+'</b></span><span class="agent-ring"></span></span>';
+  return '<span class="arena-agent ours" style="left:'+p.x+'%;top:'+p.y+'%;--to-x:'+p.x+'%;--to-y:'+p.y+'%;--from-x:'+(p.fromX===undefined?p.x:p.fromX)+'%;--from-y:'+(p.fromY===undefined?p.y:p.fromY)+'%;--facing:'+(Number(p.facing)||0)+'deg;--agent-delay:'+(i*8)+'ms;animation-duration:'+animationMs+'ms"><span class="agent-shadow"></span><span class="agent-body"><b>'+(i+1)+'</b></span><span class="agent-ring"></span></span>';
  }).join('');
  var enemyTokens=positions.theirs.map(function(p,i){
-  return '<span class="arena-agent enemies" style="left:'+p.x+'%;top:'+p.y+'%;--to-x:'+p.x+'%;--to-y:'+p.y+'%;--from-x:'+(p.fromX===undefined?p.x:p.fromX)+'%;--from-y:'+(p.fromY===undefined?p.y:p.fromY)+'%;--facing:'+(Number(p.facing)||0)+'deg;--agent-delay:'+(i*55+35)+'ms;animation-duration:'+animationMs+'ms"><span class="agent-shadow"></span><span class="agent-body"><b>'+(i+1)+'</b></span><span class="agent-ring"></span></span>';
+  return '<span class="arena-agent enemies" style="left:'+p.x+'%;top:'+p.y+'%;--to-x:'+p.x+'%;--to-y:'+p.y+'%;--from-x:'+(p.fromX===undefined?p.x:p.fromX)+'%;--from-y:'+(p.fromY===undefined?p.y:p.fromY)+'%;--facing:'+(Number(p.facing)||0)+'deg;--agent-delay:'+(i*8+5)+'ms;animation-duration:'+animationMs+'ms"><span class="agent-shadow"></span><span class="agent-body"><b>'+(i+1)+'</b></span><span class="agent-ring"></span></span>';
  }).join('');
  var activeZone=positions.zone||'A';
  var mapView='<section class="arena-section"><div class="arena-heading"><div><span class="eyebrow">LIVE TACTICAL ARENA</span><h4>2D 경기장</h4><small>'+esc(live.map)+' · 라운드 '+live.currentRound+' 위치 중계</small></div><div class="arena-map-status"><span class="arena-live-dot"></span> LIVE MAP <b>· '+esc(activeZone)+' 구역 활성</b></div></div>'+
