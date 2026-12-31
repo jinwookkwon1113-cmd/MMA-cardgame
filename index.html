@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1017">
-<title>VANTAGE — VALORANT Manager v0.6</title>
+<title>VANTAGE — VALORANT Manager v0.7</title>
 <style>
 :root{--bg:#0b1017;--panel:#111923;--panel2:#151f2b;--line:#263342;--muted:#8998a9;--text:#edf2f7;--lime:#c8f169;--cyan:#76d6d2;--red:#f17e83;--gold:#e8c77e;--shadow:0 18px 50px #0005}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#1a2a34 0,transparent 40%),var(--bg);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--lime)}.shell{max-width:1440px;margin:auto;padding:24px 28px 60px}.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:39px;height:39px;display:grid;place-items:center;background:var(--lime);color:#10170b;font-size:16px;font-weight:1000;letter-spacing:-1px;clip-path:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%)}.brandname{font-size:15px;font-weight:950;letter-spacing:2px}.brandname small{display:block;font-size:9px;letter-spacing:2.2px;color:var(--muted);font-weight:700;margin-top:4px}.topright{display:flex;gap:10px;align-items:center}.version,.save-state{font-size:10px;letter-spacing:1px;color:var(--muted);border:1px solid var(--line);padding:7px 10px}.save-state{color:var(--lime)}.welcome{min-height:calc(100vh - 120px);display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;max-width:1200px;margin:auto;padding:50px 0}.welcome-copy h1{font-size:clamp(44px,7vw,84px);line-height:.95;letter-spacing:-4px;margin:18px 0 20px;font-weight:1000}.welcome-copy h1 span{color:var(--lime)}.welcome-copy p{max-width:560px;font-size:14px;color:#a6b2c0;line-height:1.9}.welcome-kicker{display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 15px #c8f177}.welcome-visual{position:relative;min-height:390px;border:1px solid #324354;background:linear-gradient(145deg,#172630,#111820 55%,#0c121a);overflow:hidden;display:flex;align-items:end;padding:28px;box-shadow:var(--shadow)}.visual-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 90%)}.visual-ring{position:absolute;width:300px;height:300px;border:1px solid #c8f16955;border-radius:50%;right:-10px;top:20px;box-shadow:0 0 0 38px #c8f1690b,0 0 0 78px #c8f16908}.visual-ring:before,.visual-ring:after{content:"";position:absolute;inset:34px;border:1px solid #76d6d244;border-radius:50%}.visual-ring:after{inset:80px;border-color:#c8f16966}.visual-cross{position:absolute;width:150px;height:150px;right:65px;top:95px;border:1px solid #c8f16999;transform:rotate(45deg)}.visual-cross:before,.visual-cross:after{content:"";position:absolute;background:#c8f16999}.visual-cross:before{width:1px;height:100%;left:50%}.visual-cross:after{height:1px;width:100%;top:50%}.visual-caption{position:relative;z-index:2}.visual-caption strong{font-size:28px;letter-spacing:1px}.visual-caption small{display:block;color:#9aaaba;letter-spacing:2px;margin-top:8px;font-size:9px}.setup-card{background:var(--panel);border:1px solid var(--line);padding:26px;box-shadow:var(--shadow)}.setup-card h2{font-size:20px;margin:8px 0}.setup-card>p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 22px}.field-label{display:block;font-size:11px;color:#aab7c5;margin:15px 0 7px}.text-input{width:100%;background:#0b121a;border:1px solid #344455;color:var(--text);padding:13px 14px;outline:none;border-radius:3px}.text-input:focus{border-color:var(--lime);box-shadow:0 0 0 2px #c8f1691a}.setup-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.metric-mini{padding:13px;background:#0d151e;border:1px solid #263543}.metric-mini span{display:block;color:var(--muted);font-size:10px}.metric-mini strong{display:block;font-size:19px;margin-top:5px}.primary,.secondary,.danger,.quiet{border:0;padding:12px 16px;font-weight:850;letter-spacing:.2px;border-radius:3px;transition:.16s}.primary{background:var(--lime);color:#11170b}.primary:hover{background:#d8ff82;transform:translateY(-1px)}.secondary{background:#22313d;color:var(--text);border:1px solid #354858}.secondary:hover{border-color:var(--lime)}.danger{background:#3a2025;color:#ffb2b3;border:1px solid #6b333a}.quiet{background:transparent;border:1px solid var(--line);color:#b8c5d2}.wide{width:100%}.fineprint{font-size:10px;color:#758496;line-height:1.6;margin-top:12px}.app-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-top:24px}.sidebar{border-right:1px solid var(--line);padding-right:18px;min-height:calc(100vh - 120px)}.club-identity{padding:15px 13px;background:linear-gradient(135deg,#1b2a32,#111923);border:1px solid #31414d;margin-bottom:23px}.club-symbol{width:34px;height:34px;background:var(--lime);color:#10170b;display:grid;place-items:center;font-weight:1000;margin-bottom:12px}.club-identity strong{display:block;font-size:13px;overflow-wrap:anywhere}.club-identity small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.2px;margin-top:6px}.nav-label{font-size:9px;letter-spacing:1.8px;color:#647487;font-weight:900;margin:21px 10px 9px}.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:12px 11px;border:1px solid transparent;background:transparent;color:#9eacba;text-align:left;font-size:12px;font-weight:750;margin:3px 0;border-radius:3px}.nav-btn .nav-icon{width:18px;color:#7d91a1;text-align:center;font-size:15px}.nav-btn:hover{background:#18232e;color:var(--text)}.nav-btn.active{background:#1b2a30;border-color:#455c46;color:var(--lime)}.nav-btn.active .nav-icon{color:var(--lime)}.sidebar-bottom{margin-top:35px;padding:13px 10px;border-top:1px solid var(--line);font-size:10px;color:#718093;line-height:1.7}.content{min-width:0}.page-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:4px 0 22px}.page-head h1{font-size:29px;letter-spacing:-.8px;margin:7px 0 5px}.page-head p{font-size:12px;color:var(--muted);margin:0}.head-actions{display:flex;gap:8px;align-items:center}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:17px}.stat-card{border:1px solid var(--line);background:linear-gradient(145deg,#141f2b,#101720);padding:17px 18px;min-height:112px;position:relative;overflow:hidden}.stat-card:after{content:"";position:absolute;width:55px;height:55px;border:1px solid #c8f16922;right:-21px;bottom:-21px;transform:rotate(45deg)}.stat-card span{display:block;font-size:10px;color:var(--muted);letter-spacing:.7px}.stat-card strong{display:block;font-size:26px;font-weight:950;letter-spacing:-.6px;margin-top:12px}.stat-card small{font-size:10px;color:#8493a3}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin-bottom:15px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panel-head h3{font-size:13px;letter-spacing:.7px;margin:0}.panel-head span{font-size:10px;color:var(--muted)}.progress-panel{display:grid;grid-template-columns:1fr 190px;gap:24px;align-items:center}.progress-copy h3{font-size:18px;margin:0 0 7px}.progress-copy p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.progress-visual{border-left:1px solid var(--line);padding-left:22px}.progress-number{font-size:29px;font-weight:950;color:var(--lime)}.progress-track{height:6px;background:#293543;margin-top:10px}.progress-fill{height:100%;background:var(--lime);transition:width .3s}.role-progress{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:16px}.role-progress-item{background:#0c141c;border:1px solid #263442;padding:10px}.role-progress-item span{font-size:9px;color:var(--muted);display:block}.role-progress-item strong{font-size:12px;display:block;margin-top:5px}.activity-list{display:grid;gap:0}.activity{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid #25313e}.activity:first-child{border-top:0}.activity-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-top:5px;flex:none}.activity strong{display:block;font-size:11px}.activity small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.5}.empty-state{padding:30px 18px;border:1px dashed #354554;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}.empty-state strong{color:var(--text);display:block;font-size:14px;margin-bottom:5px}.role-chip,.tag{display:inline-flex;align-items:center;padding:4px 7px;border:1px solid #42515c;color:#c6d0da;font-size:9px;letter-spacing:.3px;border-radius:2px;white-space:nowrap}.role-duelist{color:#f0a0a0;border-color:#70404a;background:#3a2025}.role-initiator{color:#9dd8b6;border-color:#3b6a55;background:#192e27}.role-controller{color:#9dc5f4;border-color:#3e5e80;background:#1b2b3e}.role-sentinel{color:#d6b8ff;border-color:#604c7b;background:#2b2239}.role-flex{color:#e8d18d;border-color:#75613b;background:#342b1b}.player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.player-card{background:linear-gradient(145deg,#17232f,#111923);border:1px solid #2b3a49;padding:15px;min-width:0;transition:.16s}.player-card:hover{border-color:#64765a;transform:translateY(-2px)}.player-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.player-avatar{width:38px;height:38px;background:linear-gradient(135deg,#c8f169,#638e44);color:#14200c;display:grid;place-items:center;font-weight:1000;font-size:15px;flex:none}.player-name{font-weight:900;font-size:14px;margin-top:11px;overflow-wrap:anywhere}.player-meta{font-size:10px;color:var(--muted);margin-top:5px}.ovr-block{text-align:right}.ovr-block strong{display:block;font-size:25px;line-height:1;font-weight:1000}.ovr-block span{font-size:8px;color:var(--muted);letter-spacing:1.2px}.player-rating-line{height:4px;background:#2b3845;margin:13px 0 12px}.player-rating-line i{height:100%;display:block;background:var(--lime)}.card-facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0}.fact{background:#0d151d;padding:8px}.fact span{font-size:8px;color:#8292a2;display:block}.fact strong{font-size:11px;display:block;margin-top:4px}.player-actions{display:flex;gap:7px;margin-top:13px}.player-actions button{flex:1;padding:9px 7px;font-size:10px}.section-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}.filter-row{display:flex;gap:5px;flex-wrap:wrap}.filter-btn{border:1px solid var(--line);background:#101822;color:#aebbc8;padding:8px 11px;font-size:10px;border-radius:2px}.filter-btn.active{border-color:var(--lime);color:var(--lime);background:#1b2921}.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.market-note{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 15px}.vacancy-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:17px}.vacancy{border:1px dashed #45515c;background:#0d151d;padding:12px 10px;min-width:0}.vacancy.filled{border-style:solid;border-color:#516348;background:#17231d}.vacancy span{display:block;font-size:9px;color:var(--muted)}.vacancy strong{display:block;font-size:11px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vacancy small{display:block;font-size:9px;color:var(--lime);margin-top:4px}.modal-backdrop{position:fixed;inset:0;background:#03070bcc;display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(540px,100%);max-height:88vh;overflow:auto;background:#121c27;border:1px solid #40505f;box-shadow:var(--shadow);padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.modal-head h2{font-size:20px;margin:0 0 6px}.close-btn{border:1px solid var(--line);color:#aab7c5;background:transparent;padding:6px 10px}.stat-bars{display:grid;gap:11px;margin:18px 0}.stat-row{display:grid;grid-template-columns:85px 1fr 28px;gap:9px;align-items:center;font-size:10px}.bar{height:6px;background:#293644}.bar i{display:block;height:100%;background:var(--cyan)}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}.detail-box{padding:11px;background:#0b141d;border:1px solid #263543}.detail-box span{display:block;font-size:9px;color:var(--muted)}.detail-box strong{display:block;font-size:15px;margin-top:5px}.notice{border:1px solid #5b5736;background:#2b291b;padding:13px 14px;color:#e7dba7;font-size:11px;line-height:1.7}.footer-line{text-align:center;font-size:9px;color:#596a7a;border-top:1px solid var(--line);padding-top:20px;margin-top:25px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e4f5c1;color:#19220e;font-size:12px;font-weight:850;padding:12px 18px;box-shadow:var(--shadow);z-index:30;max-width:90vw;text-align:center}.disabled-feature{opacity:.55;filter:saturate(.5)}@media(max-width:1050px){.player-grid,.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.shell{padding:15px 14px 35px}.welcome{grid-template-columns:1fr;gap:18px;padding:35px 0}.welcome-visual{min-height:220px}.visual-ring{width:210px;height:210px}.visual-cross{width:105px;height:105px;right:48px;top:55px}.welcome-copy h1{letter-spacing:-2.5px}.app-layout{grid-template-columns:1fr;gap:13px}.sidebar{min-height:0;border:0;padding:0}.club-identity{display:none}.nav-label,.sidebar-bottom{display:none}.nav-list{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.nav-btn{justify-content:center;padding:10px 4px;font-size:10px;gap:5px;margin:0}.nav-btn .nav-icon{width:auto}.page-head{align-items:flex-start;flex-direction:column}.page-head h1{font-size:25px}.head-actions{width:100%}.head-actions button{flex:1}.progress-panel{grid-template-columns:1fr}.progress-visual{border-left:0;border-top:1px solid var(--line);padding:15px 0 0}.vacancy-grid{grid-template-columns:repeat(2,1fr)}.role-progress{grid-template-columns:repeat(2,1fr)}.player-grid,.market-grid{grid-template-columns:1fr}.topbar{height:auto}.topright .version{display:none}.stat-card{padding:14px}.stat-card strong{font-size:22px}.panel{padding:15px}}@media(max-width:380px){.stat-grid{gap:7px}.stat-card strong{font-size:19px}.nav-btn{font-size:9px}.vacancy-grid{grid-template-columns:1fr 1fr}}
@@ -84,6 +84,60 @@
 .live-speed-control{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font-size:10px}.live-speed-control .select-input{min-width:112px;width:auto;padding:8px 28px 8px 10px}
 @media(max-width:620px){.arena-section{padding:9px}.arena-map{min-height:205px}.arena-token{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:8px}.arena-zone{width:15%}.arena-heading{align-items:flex-start;flex-direction:column}.live-controls{align-items:stretch;flex-wrap:wrap}.live-speed-control{margin-left:0;width:100%}.live-speed-control .select-input{flex:1}}
 
+
+/* 0.7 arena presentation */
+.arena-section{margin:16px 0 13px;padding:15px;background:linear-gradient(160deg,#101a23,#0a121a);border:1px solid #344351;box-shadow:inset 0 1px #ffffff08}
+.arena-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.arena-heading h4{margin:5px 0 3px;font-size:16px;letter-spacing:.4px}.arena-heading small{display:block;color:#93a4b0;font-size:9px}
+.arena-map-status{display:flex;align-items:center;gap:7px;font-size:8px;letter-spacing:1px;color:#9eafb8;border:1px solid #34434e;background:#0c141c;padding:7px 9px}.arena-map-status b{color:#f2f5f7;font-weight:800}
+.arena-live-dot{width:6px;height:6px;background:#ff5362;border-radius:50%;box-shadow:0 0 0 4px #ff536222;animation:arenaLiveBlink 1.4s infinite}
+@keyframes arenaLiveBlink{50%{opacity:.28;box-shadow:0 0 0 7px #ff536208}}
+.arena-map{position:relative;width:100%;aspect-ratio:16/9;min-height:280px;max-height:520px;overflow:hidden;border:1px solid #667982;border-radius:5px;background:linear-gradient(145deg,#273940 0%,#1d2d34 44%,#26383e 100%);isolation:isolate}
+.arena-map-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(#9bb2b51c 1px,transparent 1px),linear-gradient(90deg,#9bb2b51c 1px,transparent 1px);background-size:4% 7%;opacity:.75}
+.arena-map-border{position:absolute;inset:3%;z-index:0;border:2px solid #879ba144;clip-path:polygon(4% 0,96% 0,100% 9%,100% 91%,95% 100%,5% 100%,0 91%,0 9%);background:linear-gradient(135deg,#a2b5b509,#08121920)}
+.arena-map:before{content:"";position:absolute;left:31%;top:17%;width:38%;height:66%;z-index:0;border:1px solid #8ba2aa2e;background:linear-gradient(90deg,#83989a0a,#d2e1df09,#83989a0a);clip-path:polygon(0 8%,40% 8%,40% 0,60% 0,60% 8%,100% 8%,100% 92%,60% 92%,60% 100%,40% 100%,40% 92%,0 92%)}
+.arena-map:after{content:"";position:absolute;left:49.7%;top:7%;height:86%;border-left:1px dashed #b4c3c033;z-index:0}
+.arena-lane{position:absolute;z-index:1;color:#b5c5c544;font-size:7px;letter-spacing:2px;font-weight:900;pointer-events:none}
+.lane-north{top:5%;left:43%}.lane-south{bottom:4%;left:43%}.lane-center{left:47%;top:47%;writing-mode:vertical-rl;letter-spacing:3px}
+.arena-spawn{position:absolute;z-index:1;top:43%;width:9%;height:15%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;background:#101c22b8;border:1px solid #8da3a633;box-shadow:inset 0 0 14px #0006}
+.arena-spawn span{font-size:6px;letter-spacing:1px;color:#b4c2c6}.arena-spawn b{font-size:17px;color:#d4e4e1}
+.spawn-left{left:4%;border-left:3px solid #8cd9cb}.spawn-right{right:4%;border-right:3px solid #ff8e83}
+.arena-wall{position:absolute;z-index:2;display:block;border:1px solid #a8b9bb88;background:linear-gradient(145deg,#75878a,#43565d 48%,#293d45);box-shadow:0 3px 0 #16272e,0 5px 9px #0007,inset 0 1px #e5f1ed44;border-radius:2px;pointer-events:none}
+.arena-wall:after{content:"";position:absolute;inset:2px;border:1px solid #c4d2d222}
+.arena-door{position:absolute;z-index:2;width:6%;height:2%;background:#a8c5bd80;box-shadow:0 0 9px #9de0ce77;transform:rotate(-24deg)}
+.door-one{left:31%;top:33%}.door-two{left:59%;top:58%;transform:rotate(22deg)}.door-three{right:22%;top:43%}.door-four{left:15%;bottom:26%;transform:rotate(12deg)}
+.arena-cover{position:absolute;z-index:2;width:4.5%;height:7%;background:linear-gradient(135deg,#607981,#263f49);border:1px solid #aac0c080;box-shadow:0 2px 6px #0008;clip-path:polygon(18% 0,82% 0,100% 20%,100% 80%,82% 100%,18% 100%,0 80%,0 20%)}
+.cover-one{left:39%;top:23%}.cover-two{left:57%;top:72%}.cover-three{left:70%;top:48%}.cover-four{left:24%;top:54%}
+.arena-site{position:absolute;z-index:1;width:15%;height:25%;min-width:54px;min-height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #96bbb966;background:linear-gradient(145deg,#9bb6b61a,#0c1920a8);clip-path:polygon(12% 0,88% 0,100% 20%,100% 80%,88% 100%,12% 100%,0 80%,0 20%);color:#d5e2df;pointer-events:none}
+.arena-site b{font-size:23px;line-height:1;font-weight:1000;text-shadow:0 2px 8px #000}.arena-site small{font-size:6px;letter-spacing:1.4px;color:#adc0c1;margin-top:3px}
+.arena-site i{position:absolute;inset:12%;border:1px dashed #b2c6c66b;transform:rotate(45deg);pointer-events:none}
+.arena-site.active{border-color:#ff5362;background:linear-gradient(145deg,#ff536226,#101921cc);box-shadow:0 0 20px #ff53621c}
+.arena-site.active b{color:#ff6b75}.arena-site.active i{animation:siteRotate 8s linear infinite;border-color:#ff7a8377}
+.arena-site.active:after{content:"";position:absolute;inset:-15%;border:1px solid #ff667344;animation:sitePulse 1.8s ease-out infinite}
+@keyframes sitePulse{0%{transform:scale(.75);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+@keyframes siteRotate{to{transform:rotate(405deg)}}
+.arena-agent-layer{position:absolute;inset:0;z-index:5;pointer-events:none}
+.arena-agent{position:absolute;display:block;width:29px;height:29px;margin:-14px 0 0 -14px;transform:rotate(var(--facing,0deg));transition:left var(--move-ms,650ms) cubic-bezier(.2,.75,.24,1),top var(--move-ms,650ms) cubic-bezier(.2,.75,.24,1),filter .3s;will-change:left,top}
+.arena-agent .agent-shadow{position:absolute;left:4px;right:-2px;bottom:0;height:7px;background:#000a;filter:blur(3px);border-radius:50%}
+.arena-agent .agent-body{position:absolute;inset:3px;border-radius:7px 7px 10px 10px;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0,88% 18%,100% 64%,78% 100%,22% 100%,0 64%,12% 18%);border:1px solid #e9f3f0;background:linear-gradient(145deg,#d1f8ed,#4ea89c 55%,#24565a);box-shadow:inset 0 1px 3px #fff9,0 2px 9px #0009;animation:agentIdle 1.6s ease-in-out infinite;animation-delay:var(--agent-delay,0ms)}
+.arena-agent .agent-body b{font-size:9px;color:#0b2020;text-shadow:0 1px #fff7;transform:rotate(calc(var(--facing,0deg) * -1));font-weight:1000}
+.arena-agent .agent-ring{position:absolute;inset:-2px;border-radius:9px;border:1px solid #c7fff277;opacity:.65;animation:agentRing 2.1s ease-out infinite;animation-delay:var(--agent-delay,0ms)}
+.arena-agent.ours .agent-body{background:linear-gradient(145deg,#c8f3e9,#66c7b1 55%,#275f61)}
+.arena-agent.enemies .agent-body{background:linear-gradient(145deg,#ffd7cf,#ef887b 55%,#8e454c)}
+.arena-agent.enemies .agent-ring{border-color:#ffb4a877}
+@keyframes agentIdle{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-2px) scale(1.04)}65%{transform:translateY(1px) scale(.98)}}
+@keyframes agentRing{0%{transform:scale(.76);opacity:.65}75%,100%{transform:scale(1.5);opacity:0}}
+.arena-sweep{position:absolute;z-index:4;left:0;right:0;top:-10%;height:14%;background:linear-gradient(180deg,transparent,#8cf3e11c,transparent);animation:arenaSweep 5.5s linear infinite;pointer-events:none}
+@keyframes arenaSweep{to{top:110%}}
+.arena-round-pulse{position:absolute;z-index:4;inset:0;pointer-events:none;box-shadow:inset 0 0 40px #7ed9c408;animation:arenaBreath 3s ease-in-out infinite}
+@keyframes arenaBreath{50%{box-shadow:inset 0 0 64px #7ed9c414}}
+.arena-legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:11px;font-size:9px;color:#d4dce0}.arena-legend span{display:inline-flex;align-items:center;gap:6px}
+.arena-roster-key{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.arena-roster-key span{font-size:8px;color:#d2dde0;background:#15232b;border:1px solid #30434b;padding:6px 8px;border-radius:2px}.arena-roster-key small{color:#90a6a8;margin-left:3px;font-size:7px}
+.arena-note{font-size:8px;color:#8798a3;line-height:1.5;margin:10px 0 0}
+.live-current-event{border-left:3px solid #ff5362;background:linear-gradient(90deg,#ff536212,#0b141b 40%)}
+.live-feed-item{transition:background .25s,border-color .25s}.live-feed-item.ours{border-left-color:#8dd9cd}.live-feed-item.theirs{border-left-color:#ff8c80}
+@media(max-width:620px){.arena-section{padding:9px}.arena-map{min-height:220px}.arena-agent{width:23px;height:23px;margin:-11px 0 0 -11px}.arena-agent .agent-body{inset:2px}.arena-agent .agent-body b{font-size:8px}.arena-site{min-width:45px;min-height:35px}.arena-site b{font-size:18px}.arena-heading{align-items:flex-start;flex-direction:column}.arena-map-status{align-self:flex-start}}
+
 </style>
 </head>
 <body>
@@ -93,7 +147,7 @@
 (function(){
 'use strict';
 var KEY='vantage_valorant_manager_v01';
-var VERSION='0.6';
+var VERSION='0.7';
 var app=document.getElementById('app'),state=null,activeTab='overview',marketFilter='전체',toastTimer=null,liveMatchTimer=null;
 var ROLES=[{id:'타격대',en:'DUELIST',cls:'role-duelist'},{id:'척후대',en:'INITIATOR',cls:'role-initiator'},{id:'감시자',en:'SENTINEL',cls:'role-sentinel'},{id:'전략가',en:'CONTROLLER',cls:'role-controller'}];
 var POSITIONS=[{id:'자유 포지션',en:'UNASSIGNED',cls:'role-flex'}].concat(ROLES);
@@ -361,21 +415,28 @@ function opponentAnalysis(op){var analyst=state.staff.find(function(st){return s
 
 
 var LIVE_SPEEDS=[1,2,4,8,16,32,64,128];
+
 function makeRoundPositions(round,oursWin){
- var targets=[{x:39,y:29},{x:52,y:68},{x:63,y:43}],target=targets[(round+1)%targets.length];
- var progress=clamp((round+1)/9,0,1),ours=[],theirs=[],rows=[18,34,50,66,82];
+ var targets=[{x:31,y:26,zone:'A'},{x:53,y:69,zone:'B'},{x:72,y:34,zone:'C'}];
+ var target=targets[(round+1)%targets.length],progress=clamp(.18+round*.075,.18,.88);
+ var ours=[],theirs=[],rows=[16,32,49,66,82];
  for(var i=0;i<5;i++){
-  var spread=(i-2)*5,ownTarget=oursWin?target.x-9:34,enemyTarget=oursWin?target.x+9:66;
-  var ownStart=17+(i%2)*5,enemyStart=83-(i%2)*5;
-  var ownX=ownStart+(ownTarget-ownStart)*progress+(Math.random()*5-2.5);
-  var enemyX=enemyStart+(enemyTarget-enemyStart)*progress+(Math.random()*5-2.5);
-  var ownY=rows[i]+(target.y-50)*progress*.35+(Math.random()*8-4);
-  var enemyY=rows[4-i]+(target.y-50)*progress*.35+(Math.random()*8-4);
-  ours.push({x:Math.round(clamp(ownX,8,92)*10)/10,y:Math.round(clamp(ownY,8,92)*10)/10});
-  theirs.push({x:Math.round(clamp(enemyX,8,92)*10)/10,y:Math.round(clamp(enemyY,8,92)*10)/10});
+  var spread=(i-2)*4.5;
+  var ownTargetX=oursWin?target.x-7:target.x-19;
+  var enemyTargetX=oursWin?target.x+15:target.x+7;
+  var ownStartX=11+(i%2)*3,enemyStartX=89-(i%2)*3;
+  var ownX=ownStartX+(ownTargetX-ownStartX)*progress+(Math.random()*3.5-1.75);
+  var enemyX=enemyStartX+(enemyTargetX-enemyStartX)*progress+(Math.random()*3.5-1.75);
+  var ownY=rows[i]+(target.y-49)*progress*.24+spread*.25+(Math.random()*5-2.5);
+  var enemyY=rows[4-i]+(target.y-49)*progress*.24-spread*.25+(Math.random()*5-2.5);
+  var ownFacing=clamp((oursWin?target.x-ownX:ownTargetX-ownX)*1.8,-40,40);
+  var enemyFacing=clamp((oursWin?enemyTargetX-enemyX:target.x-enemyX)*1.8,-40,40);
+  ours.push({x:Math.round(clamp(ownX,6,94)*10)/10,y:Math.round(clamp(ownY,8,92)*10)/10,facing:Math.round(ownFacing)});
+  theirs.push({x:Math.round(clamp(enemyX,6,94)*10)/10,y:Math.round(clamp(enemyY,8,92)*10)/10,facing:Math.round(enemyFacing)});
  }
- return {ours:ours,theirs:theirs,zone:['A','B','C'][(round+1)%3]};
+ return {ours:ours,theirs:theirs,zone:target.zone,pulse:round%3,phase:round};
 }
+
 function liveSpeedDelay(speed,base){return Math.max(1,Math.round((base||900)/Math.max(1,Number(speed)||1)))}
 function liveSpeedOptions(selected){return LIVE_SPEEDS.map(function(s){return '<option value="'+s+'" '+(Number(selected)===s?'selected':'')+'>'+s+'배속</option>'}).join('')}
 function setLiveSpeed(value){
@@ -416,7 +477,7 @@ function simulateMatch(){
   ourPower:Math.round(ourPower*10)/10,oppPower:Math.round(oppPower*10)/10,
   probability:Math.round(probability*100),competition:m.matchType||'friendly',
   match:m,rounds:rounds,currentRound:0,us:0,them:0,events:[],paused:false,speed:1,mapPositions:makeRoundPositions(0,false),
-  lineup:lineup.map(function(p){return {id:p.id,name:p.name,ovr:p.ovr,stats:Object.assign({},p.stats),condition:p.condition||80}})
+  lineup:lineup.map(function(p){return {id:p.id,name:p.name,role:p.assignedRole||p.role||'자유 포지션',ovr:p.ovr,stats:Object.assign({},p.stats),condition:p.condition||80}})
  };
  save();render();toast('실시간 중계를 시작합니다. 첫 라운드부터 순서대로 진행됩니다.');
  scheduleNextLiveRound();
@@ -481,6 +542,7 @@ function completeLiveMatch(){
  toast((win?'경기 승리!':'경기 패배.')+' '+live.us+':'+live.them+' · 연장전 없음');
 }
 
+
 function renderLiveMatchPanel(live){
  var latest=live.events.length?live.events[live.events.length-1]:null;
  var progress=Math.round(live.currentRound/live.rounds.length*100);
@@ -493,17 +555,40 @@ function renderLiveMatchPanel(live){
  var latestLabel=latest?'ROUND '+latest.round+' · '+(latest.text.indexOf('우리 팀')===0?'VANTAGE POINT':'OPPONENT POINT'):'MATCH STARTING';
  var mode=live.paused?'중계 일시정지':Number(live.speed||1)+'배속 중계';
  var layoutIndex=Math.max(0,MAPS.map(function(m){return m.id}).indexOf(live.mapId));
- var ourTokens=positions.ours.map(function(p,i){return '<span class="arena-token own" style="left:'+p.x+'%;top:'+p.y+'%"><b>'+(i+1)+'</b></span>'}).join('');
- var enemyTokens=positions.theirs.map(function(p,i){return '<span class="arena-token enemy" style="left:'+p.x+'%;top:'+p.y+'%"><b>'+(i+1)+'</b></span>'}).join('');
- var mapView='<section class="arena-section"><div class="arena-heading"><div><span class="eyebrow">TACTICAL OVERVIEW</span><h4>2D 경기장</h4><small>'+esc(live.map)+' · 라운드별 위치 변화</small></div><span class="tag">ZONE '+esc(positions.zone||'A')+' CONTROL</span></div>'+
-  '<div class="arena-map layout-'+layoutIndex+'"><div class="arena-grid"></div><div class="arena-lane lane-top">NORTH LANE</div><div class="arena-lane lane-bottom">SOUTH LANE</div>'+
-  '<div class="arena-zone zone-a"><b>A</b><small>ZONE</small></div><div class="arena-zone zone-b"><b>B</b><small>ZONE</small></div><div class="arena-zone zone-c"><b>C</b><small>ZONE</small></div>'+
-  '<i class="arena-wall wall-one"></i><i class="arena-wall wall-two"></i><i class="arena-wall wall-three"></i><i class="arena-wall wall-four"></i><div class="arena-midline"></div>'+ourTokens+enemyTokens+'</div>'+
-  '<div class="arena-legend"><span><i class="legend-dot own-dot"></i> 우리 팀</span><span><i class="legend-dot enemy-dot"></i> 상대 팀</span><span class="muted">번호는 선발 순서</span></div>'+
-  '<div class="arena-roster-key">'+live.lineup.map(function(p,i){return '<span><b>'+(i+1)+'</b> '+esc(p.name)+'</span>'}).join('')+'</div>'+
-  '<p class="arena-note">게임 내 가상 경기장 개요이며, 위치 표시는 경기 진행에 맞춰 추상적으로 갱신됩니다.</p></section>';
+ var animationMs=Math.max(24,Math.min(720,Math.round(720/Math.max(1,Number(live.speed)||1))));
+ var layouts=[
+  [[16,18,14,5],[34,12,5,17],[43,43,16,5],[65,19,15,5],[76,39,5,18],[19,68,17,5],[44,78,5,13],[63,66,18,5],[30,39,5,12],[81,77,8,5]],
+  [[22,16,5,18],[32,27,17,5],[54,14,5,22],[63,33,17,5],[17,58,18,5],[42,56,5,22],[53,77,17,5],[77,61,5,17],[31,84,12,4],[72,15,9,4]],
+  [[17,25,15,5],[38,12,5,20],[48,30,17,5],[71,17,5,18],[26,55,5,21],[38,69,18,5],[63,55,5,21],[72,75,15,5],[51,85,5,5],[12,78,10,4]],
+  [[17,19,5,20],[28,37,16,5],[48,15,5,18],[58,30,17,5],[78,16,5,18],[19,66,16,5],[42,57,5,22],[53,76,17,5],[78,65,5,20],[84,87,7,4]],
+  [[19,14,18,5],[42,17,5,19],[54,36,18,5],[77,17,5,20],[16,53,5,22],[29,71,18,5],[52,63,5,20],[63,81,19,5],[82,60,5,16],[39,43,10,4]],
+  [[15,31,18,5],[38,14,5,22],[47,34,18,5],[71,13,5,22],[20,65,5,18],[32,76,18,5],[56,60,5,20],[67,77,18,5],[82,43,5,18],[84,87,8,4]],
+  [[17,16,5,21],[27,35,18,5],[51,13,5,20],[61,32,18,5],[18,63,17,5],[41,54,5,22],[51,77,17,5],[76,57,5,21],[78,15,11,5],[33,87,11,4]]
+ ];
+ var wallHTML=layouts[layoutIndex].map(function(w,i){
+  return '<i class="arena-wall wall-'+(i+1)+'" style="left:'+w[0]+'%;top:'+w[1]+'%;width:'+w[2]+'%;height:'+w[3]+'%"></i>';
+ }).join('');
+ var ourTokens=positions.ours.map(function(p,i){
+  return '<span class="arena-agent ours" style="left:'+p.x+'%;top:'+p.y+'%;--facing:'+(Number(p.facing)||0)+'deg;--agent-delay:'+(i*75)+'ms"><span class="agent-shadow"></span><span class="agent-body"><b>'+(i+1)+'</b></span><span class="agent-ring"></span></span>';
+ }).join('');
+ var enemyTokens=positions.theirs.map(function(p,i){
+  return '<span class="arena-agent enemies" style="left:'+p.x+'%;top:'+p.y+'%;--facing:'+(Number(p.facing)||0)+'deg;--agent-delay:'+(i*75+40)+'ms"><span class="agent-shadow"></span><span class="agent-body"><b>'+(i+1)+'</b></span><span class="agent-ring"></span></span>';
+ }).join('');
+ var activeZone=positions.zone||'A';
+ var mapView='<section class="arena-section"><div class="arena-heading"><div><span class="eyebrow">LIVE TACTICAL ARENA</span><h4>2D 경기장</h4><small>'+esc(live.map)+' · 라운드 '+live.currentRound+' 위치 중계</small></div><div class="arena-map-status"><span class="arena-live-dot"></span> LIVE MAP <b>· '+esc(activeZone)+' 구역 활성</b></div></div>'+
+  '<div class="arena-map layout-'+layoutIndex+'" style="--move-ms:'+animationMs+'ms"><div class="arena-map-grid"></div><div class="arena-map-border"></div><div class="arena-lane lane-north">NORTH CORRIDOR</div><div class="arena-lane lane-south">SOUTH CORRIDOR</div><div class="arena-lane lane-center">MID CONNECTOR</div>'+
+  '<div class="arena-spawn spawn-left"><span>TEAM SPAWN</span><b>V</b></div><div class="arena-spawn spawn-right"><span>RIVAL SPAWN</span><b>R</b></div>'+
+  '<div class="arena-site site-a '+(activeZone==='A'?'active':'')+'" style="left:23%;top:12%"><b>A</b><small>OBJECTIVE</small><i></i></div>'+
+  '<div class="arena-site site-b '+(activeZone==='B'?'active':'')+'" style="left:46%;top:66%"><b>B</b><small>OBJECTIVE</small><i></i></div>'+
+  '<div class="arena-site site-c '+(activeZone==='C'?'active':'')+'" style="left:75%;top:29%"><b>C</b><small>OBJECTIVE</small><i></i></div>'+
+  '<i class="arena-door door-one"></i><i class="arena-door door-two"></i><i class="arena-door door-three"></i><i class="arena-door door-four"></i>'+
+  '<i class="arena-cover cover-one"></i><i class="arena-cover cover-two"></i><i class="arena-cover cover-three"></i><i class="arena-cover cover-four"></i>'+
+  wallHTML+'<span class="arena-agent-layer">'+ourTokens+enemyTokens+'</span><span class="arena-sweep"></span><span class="arena-round-pulse"></span></div>'+
+  '<div class="arena-legend"><span><i class="legend-dot own-dot"></i> 우리 팀</span><span><i class="legend-dot enemy-dot"></i> 상대 팀</span><span class="muted">선수 번호는 아래 명단과 연결</span></div>'+
+  '<div class="arena-roster-key">'+live.lineup.map(function(p,i){var role=esc(p.role||'선수');return '<span><b>'+(i+1)+'</b> '+esc(p.name)+' <small>'+role+'</small></span>'}).join('')+'</div>'+
+  '<p class="arena-note">전술 FPS에서 착안한 오리지널 가상 경기장임. 실제 VALORANT 맵 구조를 복제하지 않았으며, 선수 움직임은 경기 연출용 추상 애니메이션임.</p></section>';
  return '<section class="live-match-panel"><div class="live-match-top"><div><span class="live-pill"><i></i> LIVE BROADCAST</span><h3>ROUND-BY-ROUND MATCH</h3><small>'+esc(live.map)+' · '+esc(live.tactic)+' · '+esc(live.opponent)+'</small></div><div class="live-match-clock">R'+live.currentRound+' <small>/ '+live.rounds.length+'</small></div></div>'+
-  '<div class="live-scoreboard"><div class="live-team"><small>YOUR TEAM</small><strong>'+esc(state.clubName)+'</strong></div><div class="live-score">'+live.us+' <i>:</i> '+live.them+'</div><div class="live-team right"><small>OPPONENT</small><strong>'+esc(live.opponent)+'</strong></div></div>'+mapView+
+  '<div class="live-scoreboard"><div class="live-team"><small>YOUR ORGANIZATION</small><strong>'+esc(state.clubName)+'</strong></div><div class="live-score">'+live.us+' <i>:</i> '+live.them+'</div><div class="live-team right"><small>OPPONENT</small><strong>'+esc(live.opponent)+'</strong></div></div>'+mapView+
   '<div class="live-progress"><i style="width:'+progress+'%"></i></div><div class="live-current-event"><span>'+latestLabel+'</span><strong>'+latestText+'</strong><small>'+progress+'% · '+mode+'</small></div>'+
   '<div class="live-controls"><button class="secondary" data-action="toggleLivePause">'+(live.paused?'중계 재개':'일시정지')+'</button><label class="live-speed-control"><span>경기 배속</span><select class="select-input" data-change="liveSpeed">'+liveSpeedOptions(live.speed||1)+'</select></label></div>'+
   '<div class="live-feed"><div class="live-feed-head"><strong>ROUND FEED</strong><span>최근 '+Math.min(8,live.events.length)+'개 장면</span></div>'+(feed||'<div class="empty-state">첫 라운드 결과를 기다리는 중입니다.</div>')+'</div></section>';
@@ -519,7 +604,7 @@ function renderMatch(){
  var estimate=opponentAnalysis(op),recent=state.matchHistory.slice(0,5);
  var last=state.lastMatch&&state.lastMatch.id===m.id?state.lastMatch:null;
  var teamPower=starterCount===5?teamRating(starters(),m.tactic,m.map,true).toFixed(1):'5명 지정 필요';
- var header='<div class="page-head"><div><span class="eyebrow">MATCH CENTER · VERSION 0.5</span><h1>경기 센터</h1><p>맵과 전술을 선택하고, 라운드별 실시간 중계를 확인하세요.</p></div><div class="head-actions"><span class="tag">시즌 '+state.season+' · '+state.week+'주차</span></div></div>';
+ var header='<div class="page-head"><div><span class="eyebrow">MATCH CENTER · VERSION 0.7</span><h1>경기 센터</h1><p>맵과 전술을 선택하고, 라운드별 실시간 중계를 확인하세요.</p></div><div class="head-actions"><span class="tag">시즌 '+state.season+' · '+state.week+'주차</span></div></div>';
  var notice=played?'<div class="notice" style="margin-bottom:15px">이번 주 경기는 이미 진행했습니다. 다음 주 진행으로 컨디션을 회복하고 새 경기를 준비하세요.</div>':'';
  var opponentName=live?live.opponent:op.name;
  var banner='<section class="match-banner"><div class="match-side"><small>YOUR ORGANIZATION</small><strong>'+esc(state.clubName)+'</strong><div class="rating">선발 전력 <span id="matchPowerValue">'+teamPower+'</span></div></div><div class="match-vs">VS</div><div class="match-side" style="text-align:right"><small>'+(live?'LIVE OPPONENT':'WEEKLY OPPONENT')+'</small><strong>'+esc(opponentName)+'</strong><div class="rating">'+(live?esc(live.map)+' · 실시간 경기':'상대 팀 · '+esc(op.style))+'</div></div></section>';
