@@ -424,6 +424,45 @@ th{background:#f8f9fc}
  .overview-stat strong{font-size:18px}
 }
 
+
+.setup-shell{max-width:1260px}
+.setup-welcome{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:28px;align-items:center;max-width:1160px;margin:25px auto;padding:10px 0 35px}
+.setup-intro h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-3px;color:#263449;margin:12px 0}
+.setup-intro h1 span{color:#df8050}
+.setup-intro>p{max-width:540px;font-size:12px;line-height:1.9;color:#7b8798}
+.setup-feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}
+.setup-feature-grid div{padding:11px;background:#fff;border:1px solid #e7ebf1;border-radius:12px}
+.setup-feature-grid strong{display:block;font-size:9px;color:#d77849}
+.setup-feature-grid small{display:block;margin-top:5px;font-size:9px;color:#8b95a4}
+.setup-visual{position:relative;min-height:190px;padding:20px;background:linear-gradient(145deg,#fff,#eef2f7);border:1px solid #e4e9f0;border-radius:20px;overflow:hidden;display:flex;align-items:end}
+.setup-visual .visual-octagon{width:180px;height:180px;top:-10px;right:10%;opacity:.7}
+.setup-visual .visual-fighter{top:32%;right:27%}
+.setup-visual .visual-fighter.two{top:57%;right:58%}
+.setup-visual .visual-caption strong{font-size:20px}
+.setup-card{width:100%;max-width:480px;justify-self:end}
+.matchmaking-intro{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:19px 21px;background:linear-gradient(110deg,#fff7f1,#fff);border:1px solid #f0e1d8;border-radius:17px;margin-bottom:12px}
+.matchmaking-intro h2{color:#2d3a4e;font-size:19px;margin:7px 0 4px}
+.matchmaking-intro p{font-size:10px;color:#8a94a3;margin:0;line-height:1.6}
+.camp-overview{margin-bottom:12px}
+.camp-overview h2{font-size:21px;color:#344157;margin:8px 0 4px}
+.camp-overview>p{font-size:10px;color:#8993a2}
+.camp-overview .progress{margin:8px 0 12px}
+.finance-cost-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eff1f5;font-size:10px;color:#7b8798}
+.finance-cost-row strong{color:#3d4a60}
+.finance-health{padding:13px;background:#effaf7;border:1px solid #cce9e0;border-radius:12px}
+.finance-health strong{display:block;color:#16816e;font-size:12px}
+.finance-health small{display:block;margin-top:5px;color:#778d88;font-size:9px;line-height:1.5}
+.finance-health.warning{background:#fff3f3;border-color:#f0d0d3}
+.finance-health.warning strong{color:#c0525c}
+.finance-health.warning small{color:#a47d81}
+@media(max-width:760px){
+ .setup-welcome{grid-template-columns:1fr;gap:16px;padding:16px 0}
+ .setup-card{max-width:none}
+ .setup-feature-grid{grid-template-columns:1fr 1fr 1fr}
+ .setup-visual{min-height:150px}
+ .matchmaking-intro{align-items:flex-start;flex-direction:column}
+}
+
 </style>
 </head>
 <body>
@@ -543,19 +582,9 @@ function renderGuide(){
   '</div></section>';
 }
 function renderSetup(){
-  root.innerHTML='<div class="shell"><header class="topbar"><div class="brand"><div class="brandmark">OCT</div><div class="brandname">OCTAGON <small>MMA CAREER MANAGER</small></div></div><div class="topright"><div class="pill">CAREER MODE / 01</div></div></header><section class="welcome"><div class="welcome-copy"><div class="welcome-tag"><span class="dot"></span><span class="eyebrow">YOUR FIGHT. YOUR LEGACY.</span></div><h1>ONE FIGHTER.<br><span>ONE LEGACY.</span></h1><p>체육관이나 구단이 아닌 선수 한 명의 인생을 관리한다. 훈련으로 약점을 보완하고, 경기 계약을 선택하고, 매 라운드 옥타곤에서 자신의 커리어를 증명하라. 무명 선수에서 세계 챔피언까지 이어지는 여정이 시작된다.</p><div class="setup-metrics"><div class="metric-mini"><span>CAREER TYPE</span><strong>개인 선수 커리어</strong></div><div class="metric-mini"><span>FIGHT FORMAT</span><strong>3라운드 MMA</strong></div></div></div><div class="welcome-visual"><div class="visual-grid"></div><div class="visual-octagon"></div><div class="visual-fighter"></div><div class="visual-fighter two"></div><div class="visual-caption"><strong>ENTER THE OCTAGON</strong><small>TRAIN · FIGHT · RISE · BECOME A LEGEND</small></div></div><form id="create-form" class="setup-card"><div class="eyebrow">CREATE YOUR FIGHTER</div><h2>선수 프로필 생성</h2><p>선수의 이름과 체급, 기본 전투 스타일을 선택한다. 시작 후에도 선수의 능력치는 훈련을 통해 성장한다.</p><label class="field-label" for="fighter-name">선수 이름</label><input class="text-input" id="fighter-name" name="name" maxlength="14" placeholder="예: 김도윤" required><div class="form-grid"><div><label class="field-label" for="fighter-nick">링네임</label><input class="text-input" id="fighter-nick" name="nickname" maxlength="14" placeholder="예: THE STORM"></div><div><label class="field-label" for="fighter-nation">국적</label><select class="select-input" id="fighter-nation" name="nation"><option>대한민국</option><option>미국</option><option>브라질</option><option>일본</option><option>영국</option><option>러시아</option><option>태국</option><option>기타</option></select></div></div><div class="form-grid"><div><label class="field-label" for="fighter-age">나이</label><select class="select-input" id="fighter-age" name="age"><option>19</option><option>20</option><option selected>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option></select></div><div><label class="field-label" for="fighter-division">체급</label><select class="select-input" id="fighter-division" name="division"><option>플라이급</option><option>밴텀급</option><option>페더급</option><option selected>라이트급</option><option>웰터급</option><option>미들급</option><option>라이트헤비급</option><option>헤비급</option></select></div></div><label class="field-label" for="fighter-style">주요 전투 스타일</label><select class="select-input" id="fighter-style" name="style"><option>올라운더</option><option>타격가</option><option>레슬러</option><option>주짓수</option><option>카운터</option></select><button class="primary wide" style="margin-top:19px" type="submit">커리어 시작하기 →</button><div class="fineprint">초기 자금 180만 원 · 훈련 포인트 주 3회 · 프로 계약 3경기<br>게임 데이터는 현재 브라우저에 저장된다.</div></form></section></div>';
+  root.innerHTML='<div class="shell setup-shell"><header class="topbar"><div class="brand"><div class="brandmark">O</div><div class="brandname">OCTAGON <small>FIGHTER CAREER MANAGER</small></div></div><div class="topright"><div class="pill">CAREER MODE · NEW SAVE</div></div></header><section class="setup-welcome"><div class="setup-intro"><div class="eyebrow">YOUR CAREER STARTS HERE</div><h1>한 명의 선수,<br><span>하나의 커리어.</span></h1><p>무명 파이터에서 세계 정상까지. 훈련 계획을 세우고, 컨디션과 멘탈을 관리하고, 상대를 분석해 경기에서 승리하자.</p><div class="setup-feature-grid"><div><strong>01 · TRAIN</strong><small>주간 훈련과 성장</small></div><div><strong>02 · MANAGE</strong><small>컨디션·멘탈·재정</small></div><div><strong>03 · COMPETE</strong><small>계약·경기·랭킹</small></div></div><div class="setup-visual"><div class="visual-grid"></div><div class="visual-octagon"></div><div class="visual-fighter"></div><div class="visual-fighter two"></div><div class="visual-caption"><strong>OCTAGON CAREER</strong><small>TRAIN · RECOVER · COMPETE · RISE</small></div></div></div><form id="create-form" class="setup-card"><div class="eyebrow">CREATE YOUR FIGHTER</div><h2>선수 프로필 만들기</h2><p>기본 프로필과 주 전투 스타일을 설정한다. 세부 능력치는 커리어를 진행하며 성장한다.</p><label class="field-label" for="fighter-name">선수 이름</label><input class="text-input" id="fighter-name" name="name" maxlength="14" placeholder="예: 김도윤" required><div class="form-grid"><div><label class="field-label" for="fighter-nick">링네임</label><input class="text-input" id="fighter-nick" name="nickname" maxlength="14" placeholder="예: THE STORM"></div><div><label class="field-label" for="fighter-nation">국적</label><select class="select-input" id="fighter-nation" name="nation"><option>대한민국</option><option>미국</option><option>브라질</option><option>일본</option><option>영국</option><option>러시아</option><option>태국</option><option>기타</option></select></div></div><div class="form-grid"><div><label class="field-label" for="fighter-age">나이</label><select class="select-input" id="fighter-age" name="age"><option>19</option><option>20</option><option selected>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option></select></div><div><label class="field-label" for="fighter-division">체급</label><select class="select-input" id="fighter-division" name="division"><option>플라이급</option><option>밴텀급</option><option>페더급</option><option selected>라이트급</option><option>웰터급</option><option>미들급</option><option>라이트헤비급</option><option>헤비급</option></select></div></div><label class="field-label" for="fighter-style">주 전투 스타일</label><select class="select-input" id="fighter-style" name="style"><option>올라운더</option><option>타격가</option><option>레슬러</option><option>주짓수</option><option>카운터</option></select><button class="primary wide" style="margin-top:19px" type="submit">선수 생성 · 커리어 시작 →</button><div class="fineprint">초기 자금 180만 원 · 주간 활동 포인트 3회 · 자동 저장<br>저장 데이터는 현재 브라우저에 보관된다.</div></form></section></div>';
 }
-function careerTier(){
-  if(game.belt)return {name:"세계 챔피언",rank:5,next:"타이틀 방어"};
-  if(game.rank<=10)return {name:"타이틀 도전자",rank:4,next:"챔피언 결정전"};
-  if(game.rank<=35)return {name:"상위 랭커",rank:3,next:"TOP 10 진입"};
-  if(game.rank<=100)return {name:"프로 강자",rank:2,next:"TOP 35 진입"};
-  if(game.rank<=180)return {name:"유망주",rank:1,next:"TOP 100 진입"};
-  return {name:"신인 파이터",rank:0,next:"첫 랭킹 진입"};
-}
-function programLabel(program){
-  return {striking:"타격",wrestling:"레슬링",grappling:"그래플링",defense:"방어",cardio:"체력",speed:"스피드",power:"파워",iq:"경기 지능",recovery:"회복",mental:"멘탈 관리"}[program]||"미배정";
-}
+
 function renderDashboard(){
   var f=game.fighter,rec=f.record,tier=careerTier();
   ensureTrainingPlan();
@@ -692,20 +721,23 @@ function renderOffer(offer){
 
 function renderMatchmaking(){
   if(game.pendingOffer&&game.pendingOffer.type==="offer"){
-    return header("경기 매칭","제안된 경기 조건을 확인한다.")+renderOffer(game.pendingOffer);
+    return header("경기 일정","새로 도착한 제안의 상대 전력과 계약 조건을 확인한다.")+
+      '<div class="matchmaking-intro"><div><div class="eyebrow">MATCHMAKING OFFICE</div><h2>새로운 경기 제안</h2><p>상대의 전력, 체급, 랭킹과 계약 조건을 비교한 뒤 결정하자.</p></div><span class="event-label">OFFER RECEIVED</span></div>'+renderOffer(game.pendingOffer);
   }
   if(game.pendingOffer){
     var p=game.pendingOffer;
     var steps=[0,1,2].map(function(i){return '<i class="'+(i>=p.campWeeks?'done':'')+'"></i>';}).join("");
-    return header("경기 매칭","계약한 경기의 준비 상태를 관리한다.",'<button class="secondary" data-tab="fight">경기장 보기</button>')+
-    '<div class="camp-box"><span class="tag teal">'+(p.ready?'FIGHT READY':'TRAINING CAMP')+'</span><h3>'+esc(p.opponent.name)+'와의 경기</h3><p class="panel-sub">'+esc(p.event)+' · '+esc(p.promotion)+' · '+esc(game.fighter.division)+'</p><div class="camp-week">'+steps+'</div><div class="progress-head"><span>남은 준비 기간</span><strong>'+ (p.ready?'준비 완료':p.campWeeks+'주')+'</strong></div><p class="panel-sub" style="margin-top:12px">'+(p.ready?'옥타곤에 입장할 수 있다. 경기 메뉴에서 전략을 고르고 시합을 시작하자.':'훈련 캠프를 진행하고 다음 주로 넘어가면 경기 날짜가 가까워진다.')+'</p>'+(p.ready?'<button class="primary" data-tab="fight" style="margin-top:12px">경기 시작 준비 →</button>':'<button class="secondary" data-action="advance-week" style="margin-top:12px">다음 주 진행 →</button>')+'</div><div class="two-col" style="margin-top:13px"><section class="panel"><h3>상대 정보</h3><div class="offer-meta"><span class="tag">'+esc(p.opponent.style)+'</span><span class="tag">OVR '+p.opponent.overall+'</span><span class="tag">랭킹 #'+p.opponent.rank+'</span></div><div class="stat-list">'+statBar("타격",p.opponent.stats.striking)+statBar("레슬링",p.opponent.stats.wrestling)+statBar("주짓수",p.opponent.stats.grappling)+statBar("방어",p.opponent.stats.defense)+'</div></section><section class="panel"><h3>경기 계약</h3><div class="finance-grid" style="grid-template-columns:1fr 1fr"><div class="finance-box"><span>출전료</span><strong style="font-size:17px">'+money(p.purse)+'</strong></div><div class="finance-box"><span>승리 보너스</span><strong style="font-size:17px">'+money(p.bonus)+'</strong></div></div><p class="panel-sub" style="margin-top:12px">경기 결과는 선수의 전적과 랭킹, 수입, 인지도에 반영된다.</p></section></div>';
+    return header("경기 일정","계약한 경기까지 남은 준비 기간을 관리한다.",'<button class="secondary" data-tab="training">훈련 루틴</button>')+
+    '<section class="workspace-card camp-overview"><div class="eyebrow">'+(p.ready?'FIGHT READY':'TRAINING CAMP')+'</div><h2>'+esc(p.opponent.name)+'와의 경기</h2><p>'+esc(p.event)+' · '+esc(p.promotion)+' · '+esc(game.fighter.division)+'</p><div class="camp-week">'+steps+'</div><div class="progress-head"><span>경기 준비 진행</span><strong>'+(p.ready?'완료':(3-p.campWeeks)+' / 3주')+'</strong></div><div class="progress"><i style="width:'+((3-p.campWeeks)/3*100)+'%"></i></div><div class="workspace-foot"><span>'+(p.ready?'경기 전략을 선택하고 옥타곤에 입장할 수 있다.':'이번 주 계획을 마친 뒤 다음 주로 이동하면 캠프가 진행된다.')+'</span>'+(p.ready?'<button class="primary" data-tab="fight">경기 전략실 →</button>':'<button class="secondary" data-action="advance-week">다음 주 진행 →</button>')+'</div></section>'+
+    '<div class="two-col matchup-cards"><section class="workspace-card"><div class="eyebrow">OPPONENT PROFILE</div><h3>'+esc(p.opponent.name)+'</h3><div class="offer-meta"><span class="tag">'+esc(p.opponent.style)+'</span><span class="tag">OVR '+p.opponent.overall+'</span><span class="tag">#'+p.opponent.rank+'</span></div><div class="stat-list">'+statBar("타격",p.opponent.stats.striking)+statBar("레슬링",p.opponent.stats.wrestling)+statBar("그래플링",p.opponent.stats.grappling)+statBar("방어",p.opponent.stats.defense)+'</div></section><section class="workspace-card"><div class="eyebrow">CONTRACT DETAILS</div><h3>경기 계약</h3><div class="fight-contract-summary"><div><span>출전료</span><strong>'+money(p.purse)+'</strong></div><div><span>승리 보너스</span><strong>'+money(p.bonus)+'</strong></div><div><span>남은 계약 경기</span><strong>'+game.contract.fights+'회</strong></div></div><p class="panel-sub">경기 결과는 선수의 전적, 랭킹, 팬덤과 재정에 반영된다.</p></section></div>';
   }
-  if(game.pendingOffer===null){
-    return header("경기 매칭","상대 선수를 찾고 경기 계약을 결정한다.")+
-    '<div class="empty-state"><div class="eyebrow">MATCHMAKING OFFICE</div><strong>현재 계약된 경기가 없다</strong><p>새 경기 제안을 받아 상대의 전력과 계약 조건을 살펴보자. 선수의 컨디션이 좋을 때 계약하는 것이 유리하다.</p><button class="primary" data-action="generate-offer">새 경기 제안 찾기</button></div><div class="two-col" style="margin-top:13px"><section class="panel"><h3>매칭 기준</h3><p class="panel-sub">같은 체급의 선수 중 현재 랭킹과 비슷한 상대를 우선적으로 매칭한다. 연승을 쌓으면 더 높은 랭커가 도전장을 보낸다.</p></section><section class="panel"><h3>경기 전 체크</h3>'+meter("컨디션",game.fighter.condition,"%","teal")+meter("피로도",game.fighter.fatigue,"%","orange")+'</section></div>';
-  }
-  return header("경기 매칭","새 상대를 찾는다.")+'<div class="empty-state"><strong>현재 확인할 제안이 없다</strong><button class="primary" data-action="generate-offer">경기 제안 받기</button></div>';
+  return header("경기 일정","상대와 계약을 맺고 다음 커리어 도전을 준비한다.")+
+  '<section class="matchmaking-intro"><div><div class="eyebrow">MATCHMAKING OFFICE</div><h2>다음 도전을 선택할 시간</h2><p>현재 랭킹과 종합 전력을 바탕으로 비슷한 수준의 상대를 찾는다. 경기 전 컨디션과 멘탈도 점검하자.</p></div><span class="event-label">NO ACTIVE OFFER</span></section>'+
+  '<div class="overview-stats"><div class="overview-stat"><span>현재 랭킹</span><strong>#'+game.rank+'</strong><small>'+careerTier().name+'</small></div><div class="overview-stat"><span>종합 능력치</span><strong>'+overall()+'</strong><small>현재 선수 전력</small></div><div class="overview-stat"><span>컨디션</span><strong>'+game.fighter.condition+'%</strong><small>경기 준비 상태</small></div><div class="overview-stat"><span>멘탈</span><strong>'+game.fighter.morale+'%</strong><small>경기 집중력</small></div></div>'+
+  '<section class="workspace-card"><div class="eyebrow">MATCHMAKING</div><h3>새 상대 찾기</h3><p class="panel-sub">상대 제안을 받으면 경기 계약금, 승리 보너스, 상대 전력과 랭킹을 확인할 수 있다. 제안을 수락하면 3주 캠프가 시작된다.</p><button class="primary" data-action="generate-offer">새 경기 제안 찾기 →</button></section>'+
+  '<div class="two-col matchup-cards" style="margin-top:12px"><section class="workspace-card"><div class="eyebrow">BEFORE THE OFFER</div><h3>경기 전 체크리스트</h3><div class="profile-info-list"><div><span>컨디션</span><strong>'+(game.fighter.condition>=75?'양호':'회복 권장')+'</strong></div><div><span>피로도</span><strong>'+(game.fighter.fatigue<=40?'안정':'피로 누적')+'</strong></div><div><span>멘탈</span><strong>'+(game.fighter.morale>=65?'안정':'멘탈 관리 권장')+'</strong></div></div></section><section class="workspace-card"><div class="eyebrow">CAREER TARGET</div><h3>'+careerTier().next+'</h3><p class="panel-sub">현재 단계는 '+careerTier().name+'이다. 승리를 쌓아 다음 단계의 랭커에게 도전하자.</p><button class="secondary" data-tab="rankings">랭킹 확인</button></section></div>';
 }
+
 function renderFight(){
   if(game.liveFight&&!game.liveFight.finished)return renderLiveFight();
   if(game.liveFight&&game.liveFight.finished)return renderFightResult();
@@ -735,8 +767,9 @@ function simulateFight(strategy){
       if(strategy==="counter"){pSkill=p.stats.striking+4;pDef+=9;}
       if(strategy==="pressure"){pSkill=p.stats.striking+8;pDef-=4;}
       var enemySkill=op.style==="레슬러"?op.stats.wrestling:op.style==="주짓수"?op.stats.grappling:op.stats.striking;
-      var chance=clamp(48+(pSkill-oDef)*0.58+(p.stats.iq-op.stats.iq)*0.13+(pSt-60)*0.12+(pCondition-0.8)*20,20,84);
-      var enemyChance=clamp(45+(enemySkill-pDef)*0.52+(op.stats.iq-p.stats.iq)*0.1+(oSt-60)*0.1,18,80);
+      var playerMind=Number(p.morale==null?70:p.morale),opponentMind=Number(op.morale==null?70:op.morale);
+      var chance=clamp(48+(pSkill-oDef)*0.58+(p.stats.iq-op.stats.iq)*0.13+(pSt-60)*0.12+(pCondition-0.8)*20+(playerMind-60)*0.10,20,84);
+      var enemyChance=clamp(45+(enemySkill-pDef)*0.52+(op.stats.iq-p.stats.iq)*0.1+(oSt-60)*0.1+(opponentMind-60)*0.06,18,80);
       if(strategy==="counter")enemyChance-=9;
       if(strategy==="pressure")enemyChance+=4;
       var pHit=Math.random()*100<chance;
@@ -780,7 +813,8 @@ function simulateFight(strategy){
 }
 function startFight(){
   if(!game.pendingOffer||!game.pendingOffer.ready)return;
-  var strategy=document.getElementById("fight-strategy").value;
+  var strategyNode=document.querySelector('input[name="strategy-choice"]:checked');
+  var strategy=strategyNode?strategyNode.value:"balanced";
   var sim=simulateFight(strategy);
   game.liveFight={events:sim.events,result:sim.result,playerDamage:sim.playerDamage,opponentDamage:sim.opponentDamage,strategy:strategy,opponent:sim.opponent,step:0,finished:false};
   saveGame();tab="fight";isPaused=false;render();startPlayback();
@@ -870,11 +904,16 @@ function renderRankings(){
   '<section class="panel"><div class="section-title" style="margin-top:0"><h3>'+esc(game.fighter.division)+' 랭킹</h3><span class="tag orange">WORLD RANKING</span></div><div class="table-wrap"><table><thead><tr><th>순위</th><th>선수</th><th>전적</th><th>OVR</th><th>상태</th></tr></thead><tbody>'+rows.sort(function(a,b){return a.rank-b.rank;}).map(function(r){return '<tr style="'+(r.isPlayer?'background:#2b241f':'')+'"><td class="rank-num">#'+r.rank+'</td><td><strong>'+esc(r.name)+(r.isPlayer?' (YOU)':'')+'</strong></td><td>'+r.record.w+'-'+r.record.l+'-'+r.record.d+'</td><td>'+r.ovr+'</td><td>'+(r.rank===1&&game.belt?'<span class="record-chip">CHAMPION</span>':r.isPlayer?'<span class="record-chip">MY RANK</span>':'<span class="muted">CONTENDER</span>')+'</td></tr>';}).join("")+'</tbody></table></div><p class="panel-sub" style="margin-top:12px">랭킹은 경기 결과에 따라 변화한다. 상위 랭커를 꺾고 타이틀 도전 기회를 얻자.</p></section>';
 }
 function renderFinance(){
-  return header("재정 관리","개인 선수의 출전료, 승리 보너스와 훈련 지출을 관리한다.")+
-  '<div class="stat-grid">'+statCard("보유 자금",money(game.cash),"현재 사용 가능 자금")+statCard("누적 수입",money(game.careerStats.earnings),"경기 출전료 및 보너스")+statCard("누적 지출",money(game.careerStats.expenses),"훈련 및 생활 비용")+statCard("스폰서 팬덤",game.fans.toLocaleString("ko-KR"),"인지도 및 후원 가치")+'</div>'+
-  '<div class="finance-grid"><div class="finance-box"><span>현재 계약 출전료</span><strong>'+money(game.contract.showMoney)+'</strong><div class="panel-sub">경기 출전 시 지급</div></div><div class="finance-box"><span>승리 보너스</span><strong>'+money(game.contract.winBonus)+'</strong><div class="panel-sub">경기에서 승리하면 추가 지급</div></div><div class="finance-box"><span>남은 계약 경기</span><strong>'+game.contract.fights+'회</strong><div class="panel-sub">'+esc(game.contract.promotion)+'</div></div></div>'+
-  '<div class="two-col" style="margin-top:13px"><section class="panel"><h3>수입 늘리기</h3><p class="panel-sub">미디어 활동으로 인지도를 높이면 추가 후원과 보너스 기회가 열린다.</p><button class="secondary" data-action="media" '+(game.trainingPoints<=0?'disabled':'')+'>인터뷰 / 미디어 활동 · 1 포인트</button></section><section class="panel"><h3>주간 지출</h3><p class="panel-sub">다음 주로 넘어갈 때 훈련 및 생활 비용 8만 원이 지출된다. 자금을 관리하자.</p><div class="tag">주간 고정비 '+money(80000)+'</div></section></div>';
+  var f=game.fighter;
+  var wage=80000;
+  var freePoints=game.trainingPoints;
+  return header("재정 관리","훈련비와 생활비를 관리하고 경기 수입으로 커리어를 유지한다.")+
+  '<div class="overview-stats"><div class="overview-stat"><span>보유 자금</span><strong>'+money(game.cash)+'</strong><small>현재 사용 가능 자금</small></div><div class="overview-stat"><span>누적 수입</span><strong>'+money(game.careerStats.earnings)+'</strong><small>경기 출전료·보너스</small></div><div class="overview-stat"><span>누적 지출</span><strong>'+money(game.careerStats.expenses)+'</strong><small>훈련·생활 비용</small></div><div class="overview-stat"><span>팬덤</span><strong>'+game.fans.toLocaleString("ko-KR")+'</strong><small>인지도와 후원 가치</small></div></div>'+
+  '<div class="home-layout"><main class="home-primary"><section class="workspace-card"><div class="eyebrow">INCOME</div><h3>현재 경기 계약</h3><div class="fight-contract-summary"><div><span>출전료</span><strong>'+money(game.contract.showMoney)+'</strong></div><div><span>승리 보너스</span><strong>'+money(game.contract.winBonus)+'</strong></div><div><span>남은 계약 경기</span><strong>'+game.contract.fights+'회</strong></div></div><p class="panel-sub">경기 출전료는 결과와 관계없이 지급되고, 승리하면 보너스가 추가된다.</p></section>'+
+  '<section class="workspace-card"><div class="eyebrow">EXPENSES</div><h3>주간 운영 비용</h3><div class="finance-cost-row"><span>훈련 시설·생활비</span><strong>'+money(wage)+'</strong></div><div class="finance-cost-row"><span>훈련 1회 비용</span><strong>2만 5천 ~ 8만 원</strong></div><div class="finance-cost-row"><span>회복 프로그램</span><strong>1만 5천 원</strong></div><div class="finance-cost-row"><span>멘탈 관리</span><strong>3만 원</strong></div><div class="status-note">매주 진행 시 기본 운영 비용이 지출된다. 보유 자금이 부족해지지 않도록 경기 일정과 훈련 강도를 조절하자.</div></section>'+
+  '<section class="workspace-card"><div class="eyebrow">MEDIA & SPONSOR</div><h3>미디어 활동</h3><p class="panel-sub">인터뷰와 홍보로 팬덤과 후원 수입을 늘릴 수 있다. 훈련 포인트 1회를 사용한다.</p><div class="fight-contract-summary"><div><span>활동 가능 여부</span><strong>'+(freePoints>0?'가능':'포인트 부족')+'</strong></div><div><span>남은 포인트</span><strong>'+freePoints+'회</strong></div><div><span>현재 팬덤</span><strong>'+game.fans.toLocaleString("ko-KR")+'</strong></div></div><button class="secondary" data-action="media" '+(freePoints<=0?'disabled':'')+'>인터뷰 / 미디어 활동 진행</button></section></main><aside class="home-aside"><section class="workspace-card"><div class="eyebrow">FINANCIAL HEALTH</div><h3>재정 상태</h3><div class="finance-health '+(game.cash<250000?'warning':'')+'"><strong>'+(game.cash<250000?'주의 필요':game.cash<700000?'절약 권장':'안정')+'</strong><small>'+(game.cash<250000?'훈련 비용을 줄이고 경기 수입을 확보하자.':game.cash<700000?'고강도 세션은 필요한 능력치에만 사용하자.':'훈련과 회복에 투자할 여유가 있다.')+'</small></div><div class="profile-info-list"><div><span>예상 주간 기본 지출</span><strong>'+money(wage)+'</strong></div><div><span>현재 소속</span><strong>'+esc(game.promotion)+'</strong></div><div><span>현재 체급</span><strong>'+esc(f.division)+'</strong></div></div></section><div class="tip-card"><div class="tip-mark">MANAGER TIP</div><strong>투자 우선순위</strong><p>초반에는 모든 훈련을 집중 강도로 진행하기보다, 부족한 능력치를 골라 투자하고 남은 자금은 회복과 생활비에 남겨 두자.</p></div></aside></div>';
 }
+
 function renderRetired(){
   var f=game.fighter;
   root.innerHTML='<div class="shell"><header class="topbar"><div class="brand"><div class="brandmark">OCT</div><div class="brandname">OCTAGON <small>CAREER COMPLETE</small></div></div><div class="pill">RETIRED</div></header><section class="welcome" style="grid-template-columns:1fr"><div class="result-card"><div class="eyebrow">THE END OF A JOURNEY</div><h1 style="font-size:52px;margin:15px 0">'+esc(f.name)+'</h1><h2 style="color:var(--gold)">커리어 종료</h2><p class="panel-sub">'+(game.belt?"세계 챔피언으로 은퇴했다.":"옥타곤에서의 여정을 마무리했다.")+'</p><div class="stat-grid" style="margin-top:22px">'+statCard("최종 전적",f.record.w+"-"+f.record.l+"-"+f.record.d,"승-패-무")+statCard("최종 랭킹","#"+game.rank,"은퇴 당시 랭킹")+statCard("KO 승리",f.winsByKO,"KO / TKO")+statCard("타이틀 방어",game.defenses,"챔피언 기록")+'</div><button class="primary" data-action="reset-career">새 선수로 시작하기</button></div></section></div>';
