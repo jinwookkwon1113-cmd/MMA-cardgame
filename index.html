@@ -479,6 +479,17 @@ th{background:#f8f9fc}
 .review-next small{display:block;color:#9aa3b0;font-size:9px;margin-top:3px}
 @media(max-width:500px){.review-next{align-items:flex-start;flex-direction:column}.review-score strong{font-size:19px}}
 
+
+/* ONE ACTION / ONE WEEK */
+.weekly-action-card{margin:10px 0 14px}
+.weekly-action-form{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin:17px 0}
+.weekly-action-form .schedule-label{font-size:10px;font-weight:800;color:#718096}
+.weekly-action-form .select-input{display:block;width:100%;margin-top:7px;font-size:12px}
+.weekly-action-button{margin-top:12px;padding:14px;font-size:12px}
+.weekly-action-note{text-align:center;font-size:9px;margin:10px 0 0}
+.weekly-action-card .schedule-preview{margin:12px 0;min-height:0}
+@media(max-width:600px){.weekly-action-form{grid-template-columns:1fr}.weekly-action-button{padding:13px}}
+
 </style>
 </head>
 <body>
@@ -536,7 +547,7 @@ function createCareer(data){
   game={
     version:1,week:1,cash:1800000,fans:160,rank:240,promotion:"Korea Fight League",
     fighter:{name:data.name,nickname:data.nickname,nation:data.nation,age:Number(data.age),division:data.division,style:style,stats:base,condition:96,fatigue:8,morale:72,record:{w:0,l:0,d:0},potential:rand(73,94),winsByKO:0,winsBySub:0,streak:0,retired:false,injuryWeeks:0},
-    trainingPoints:3,trainingPlan:trainingPlanDefaults(),pendingOffer:null,camp:null,liveFight:null,lastFight:null,history:[],news:[],
+    trainingPoints:1,weeklyTurnVersion:1,weeklyPlan:weeklyPlanDefaults(),trainingPlan:trainingPlanDefaults(),pendingOffer:null,camp:null,liveFight:null,lastFight:null,history:[],news:[],
     contract:{fights:3,promotion:"Korea Fight League",showMoney:350000,winBonus:260000},
     careerStats:{training:0,media:0,earnings:0,expenses:0},belt:false,defenses:0
   };
@@ -564,6 +575,7 @@ function mobileNav(){
 }
 function render(){
   if(!game){renderSetup();return;}
+  migrateWeeklySystem();
   if(game.fighter.retired){renderRetired();return;}
   var page="";
   if(tab==="dashboard")page=renderDashboard();
@@ -583,13 +595,13 @@ function renderGuide(){
   return header("게임 방법","무명 선수에서 세계 챔피언까지. 매주 선택을 쌓아 커리어를 완성하자.")+
   '<section class="guide-hero"><div class="eyebrow">HOW TO PLAY</div><h2>선수의 일주일을 직접 설계하자.</h2><p>훈련만 많이 한다고 성장하는 것은 아니다. 컨디션, 피로도, 멘탈과 자금까지 함께 관리해야 한다.</p></section>'+
   '<div class="guide-grid">'+
-    '<article class="guide-step"><span>01</span><h3>훈련 계획 세우기</h3><p>주 3회의 세션에 타격, 레슬링, 그래플링, 체력, 방어 등 프로그램을 배정한다. 강도에 따라 성장량과 피로 부담이 달라진다.</p><button class="secondary" data-tab="training">훈련 루틴 열기</button></article>'+
+    '<article class="guide-step"><span>01</span><h3>훈련 계획 세우기</h3><p>매주 타격, 레슬링, 그래플링, 체력, 방어, 회복, 스파링, 미디어 활동 중 하나를 선택한다. 행동을 실행하면 다음 주로 자동 이동한다.</p><button class="secondary" data-tab="training">훈련 루틴 열기</button></article>'+
     '<article class="guide-step"><span>02</span><h3>상태 관리하기</h3><p>피로가 높으면 훈련 효율이 떨어진다. 회복 프로그램으로 컨디션을 되찾고, 멘탈 관리로 경기 집중력을 유지하자.</p><button class="secondary" data-tab="training">회복 계획하기</button></article>'+
     '<article class="guide-step"><span>03</span><h3>경기 계약 선택하기</h3><p>상대 전력, 스타일, 랭킹과 계약금을 확인한다. 제안을 수락하면 경기 캠프가 시작된다.</p><button class="secondary" data-tab="matchmaking">경기 일정 보기</button></article>'+
     '<article class="guide-step"><span>04</span><h3>전략을 정하고 출전하기</h3><p>상대의 스타일과 선수의 강점을 비교해 경기 전략을 선택한다. 경기 결과는 전적, 수입, 팬덤과 랭킹에 반영된다.</p><button class="secondary" data-tab="fight">경기 센터 열기</button></article>'+
   '</div>'+
   '<section class="workspace-card guide-rules"><div class="eyebrow">CORE SYSTEMS</div><h3>주요 시스템</h3><div class="guide-rule-grid">'+
-  '<div><strong>훈련 포인트</strong><p>매주 3포인트가 주어진다. 세션을 진행하거나 미디어 활동에 사용할 수 있다.</p></div>'+
+  '<div><strong>훈련 포인트</strong><p>매주 행동 한 번을 선택한다. 행동을 실행해야만 다음 주로 넘어간다.</p></div>'+
   '<div><strong>컨디션과 피로</strong><p>강도 높은 훈련은 성장에 유리하지만 피로와 컨디션을 소모한다.</p></div>'+
   '<div><strong>멘탈</strong><p>멘탈은 경기 중 집중력에 영향을 준다. 훈련 결과와 경기 결과에 따라 변화한다.</p></div>'+
   '<div><strong>재정</strong><p>훈련비와 매주 생활비를 관리하고, 경기 출전료와 승리 보너스를 활용한다.</p></div>'+
@@ -620,9 +632,9 @@ function programLabel(program){
 }
 function renderDashboard(){
   var f=game.fighter,rec=f.record,tier=careerTier();
-  ensureTrainingPlan();
-  var done=game.trainingPlan.filter(function(s){return s.done;}).length;
-  var selected=game.trainingPlan.filter(function(s){return s.program;}).length;
+  ensureWeeklyPlan();
+  var weeklyChoice=game.weeklyPlan;
+  var selected=weeklyProgramLabel(weeklyChoice.program);
   var total=rec.w+rec.l+rec.d;
   var winRate=total?Math.round(rec.w/total*100):0;
   var weak=Object.keys(f.stats).sort(function(a,b){return f.stats[a]-f.stats[b];})[0];
@@ -643,14 +655,12 @@ function renderDashboard(){
     eventButton='<button class="primary" data-tab="matchmaking">캠프 확인</button>';
     eventTag="TRAINING CAMP";
   }
-  var schedule=game.trainingPlan.map(function(slot,i){
-    return '<div class="routine-row"><span class="routine-day">'+["월","수","금"][i]+'</span><div class="routine-copy"><strong>'+programLabel(slot.program)+'</strong><small>'+(slot.program?(slot.intensity==="light"?"가볍게":slot.intensity==="intense"?"집중":"보통"):"훈련 종목을 배정하세요")+'</small></div><span class="routine-check '+(slot.done?"finished":"")+'">'+(slot.done?"완료":"예정")+'</span></div>';
-  }).join("");
+  var schedule='<div class="routine-row"><span class="routine-day">이번 주</span><div class="routine-copy"><strong>'+selected+'</strong><small>'+(weeklyChoice.intensity==="light"?"가볍게":weeklyChoice.intensity==="intense"?"집중":"보통")+' · 실행하면 다음 주로 자동 이동</small></div><span class="routine-check">선택 대기</span></div>';
   var feed=game.news.slice(0,4).map(function(n){
     return '<div class="feed-row"><span class="feed-dot"></span><div><strong>'+esc(n.title)+'</strong><small>'+esc(n.body)+'</small></div><time>W'+n.week+'</time></div>';
   }).join("");
   var rankProgress=tier.rank===5?100:clamp((([240,180,100,35,10,1][tier.rank]-game.rank)/Math.max(1,[240,180,100,35,10,1][tier.rank]-[180,100,35,10,1,1][tier.rank]))*100,0,100);
-  return header("커리어 홈","선수 한 명의 성장과 경기 일정을 관리한다. 훈련, 회복, 경기 선택이 커리어를 바꾼다.",'<button class="secondary" data-action="advance-week">다음 주로 이동 →</button>')+
+  return header("커리어 홈","선수 한 명의 성장과 경기 일정을 관리한다. 행동을 하나 실행하면 다음 주로 넘어간다.",'<button class="secondary" data-tab="training">이번 주 행동 선택 →</button>')+
   '<section class="home-hero"><div class="hero-main"><div class="hero-kicker">CAREER PROFILE · WEEK '+game.week+'</div><div class="hero-name">'+esc(f.name)+'</div><div class="hero-sub">'+(f.nickname?'“'+esc(f.nickname)+'” · ':'')+esc(f.division)+' · '+esc(f.style)+' · '+f.age+'세</div><div class="hero-tags"><span class="hero-tag">'+tier.name+'</span><span class="hero-tag">OVR '+overall()+'</span><span class="hero-tag">'+rec.w+'승 '+rec.l+'패 '+rec.d+'무</span></div><div class="hero-quote">'+(game.belt?"정상에 올랐다. 이제 챔피언의 자리를 지켜야 한다.":"오늘의 선택이 다음 경기와 선수의 미래를 만든다.")+'</div></div><div class="hero-side"><div class="hero-rank-label">WORLD RANKING</div><div class="hero-rank">#'+game.rank+'</div><div class="hero-rank-sub">'+esc(game.promotion)+'</div><div class="hero-progress"><span>다음 단계 · '+tier.next+'</span><div class="progress"><i style="width:'+rankProgress+'%"></i></div></div></div></section>'+
   '<div class="overview-stats">'+
     '<div class="overview-stat"><span>통산 전적</span><strong>'+rec.w+'–'+rec.l+'–'+rec.d+'</strong><small>승 · 패 · 무</small></div>'+
@@ -659,7 +669,7 @@ function renderDashboard(){
     '<div class="overview-stat"><span>보유 자금</span><strong>'+money(game.cash)+'</strong><small>훈련·생활비 관리</small></div>'+
   '</div>'+
   '<div class="home-layout"><main class="home-primary">'+
-    '<section class="workspace-card"><div class="workspace-heading"><div><div class="eyebrow">THIS WEEK</div><h3>주간 루틴</h3><p>훈련 세션을 계획하고 하나씩 완료하자.</p></div><span class="completion-count">'+done+' / 3</span></div><div class="routine-progress"><div class="progress"><i style="width:'+(done/3*100)+'%"></i></div><small>'+selected+'개 일정 배정 · '+game.trainingPoints+'포인트 남음</small></div><div class="routine-list">'+schedule+'</div><div class="workspace-foot"><span>훈련 비용과 피로도를 함께 고려하자.</span><button class="text-action" data-tab="training">일정 편집 →</button></div></section>'+
+    '<section class="workspace-card"><div class="workspace-heading"><div><div class="eyebrow">THIS WEEK</div><h3>이번 주 행동</h3><p>행동 한 가지를 실행하면 다음 주로 이동한다.</p></div><span class="completion-count">1회</span></div><div class="routine-progress"><div class="progress"><i style="width:0%"></i></div><small>'+selected+' 선택됨 · 실행하면 WEEK '+(game.week+1)+' 시작</small></div><div class="routine-list">'+schedule+'</div><div class="workspace-foot"><span>이번 주에는 한 가지 행동만 할 수 있다.</span><button class="text-action" data-tab="training">행동 선택 →</button></div></section>'+
     '<section class="workspace-card"><div class="workspace-heading"><div><div class="eyebrow">NEXT EVENT</div><h3>경기 일정</h3><p>다음 커리어 목표</p></div><span class="event-label">'+eventTag+'</span></div><div class="event-focus"><div class="event-icon">O</div><div class="event-copy"><strong>'+esc(eventTitle)+'</strong><small>'+esc(eventDesc)+'</small></div></div><div class="workspace-foot"><span>'+(game.pendingOffer?"계약과 캠프 상태를 확인할 수 있다.":"상대는 현재 랭킹과 전력을 기준으로 매칭된다.")+'</span>'+eventButton+'</div></section>'+
     '<section class="workspace-card"><div class="workspace-heading"><div><div class="eyebrow">FIGHTER DEVELOPMENT</div><h3>능력치 리포트</h3><p>약점부터 보완해 균형 있는 선수로 성장하자.</p></div><button class="text-action" data-tab="career">전체 분석 →</button></div><div class="attribute-grid">'+Object.keys(f.stats).map(function(k){return '<div class="attribute-row"><span>'+({striking:"타격",wrestling:"레슬링",grappling:"그래플링",defense:"방어",cardio:"체력",speed:"스피드",power:"파워",iq:"경기 지능"}[k])+'</span><div class="attribute-track"><i style="width:'+f.stats[k]+'%"></i></div><b>'+f.stats[k]+'</b></div>';}).join("")+'</div><div class="insight-box"><span class="insight-icon">!</span><div><strong>가장 먼저 보완할 능력치: '+programLabel(weak)+'</strong><small>현재 능력치 '+f.stats[weak]+' · 훈련 메뉴에서 집중 프로그램을 배정할 수 있다.</small></div><button class="text-action" data-tab="training">훈련하기</button></div></section>'+
   '</main><aside class="home-aside">'+
@@ -676,66 +686,45 @@ function statBar(label,value){
 function meter(label,value,suffix,tone){
   return '<div class="progress-wrap"><div class="progress-head"><span>'+label+'</span><strong>'+Math.round(value)+suffix+'</strong></div><div class="progress"><i style="width:'+clamp(value,0,100)+'%;background:'+(tone==="teal"?"linear-gradient(90deg,#3b988b,#8ae2d0)":"linear-gradient(90deg,#c15a43,#f1a16c)")+'"></i></div></div>';
 }
-function renderTraining(){
-  var f=game.fighter;
-  ensureTrainingPlan();
-  var slots=game.trainingPlan;
-  var completed=slots.filter(function(s){return s.done;}).length;
-  var names=["월요일","수요일","금요일"];
-  var programs=[
-    ["","훈련 종목 선택"],
-    ["striking","타격 능력"],
-    ["wrestling","레슬링 능력"],
-    ["grappling","그래플링 능력"],
-    ["defense","방어 능력"],
-    ["cardio","체력"],
-    ["speed","스피드"],
-    ["power","파워"],
-    ["iq","경기 지능"],
-    ["mental","멘탈 관리"],
-    ["recovery","회복 프로그램"]
-  ];
-  var descriptions={
-    "":"종목을 선택하면 세션의 예상 효과가 표시된다.",
-    striking:"타격 능력치 성장에 집중하는 프로그램이다.",
-    wrestling:"레슬링 능력치 성장에 집중하는 프로그램이다.",
-    grappling:"그래플링 능력치 성장에 집중하는 프로그램이다.",
-    defense:"방어 능력치와 경기 안정성 향상을 목표로 한다.",
-    cardio:"체력과 장기전 대응 능력 향상을 목표로 한다.",
-    speed:"스피드 관련 능력치 향상을 목표로 한다.",
-    power:"파워 관련 능력치 향상을 목표로 한다.",
-    iq:"경기 분석과 상황 판단 능력 향상을 목표로 한다.",
-    mental:"집중력과 자신감을 회복해 경기 멘탈을 관리한다.",
-    recovery:"컨디션을 회복하고 누적 피로를 낮춘다."
-  };
-  var intensityNames={light:"가볍게",normal:"보통",intense:"집중"};
-  var intensityOptions=[["light","가볍게"],["normal","보통"],["intense","집중"]];
-  var schedule=slots.map(function(slot,i){
-    var done=!!slot.done;
-    var selected=slot.program||"";
-    var recovery=selected==="recovery";
-    var mental=selected==="mental";
-    var preview=recovery?"컨디션 회복 · 피로 감소":mental?"멘탈 회복 · 경기 지능 보조":selected?("능력치 성장 예상 +"+(slot.intensity==="light"?"1":slot.intensity==="intense"?"2~3":"1~2")+" · 피로도 증가"):"종목을 선택해 훈련 계획을 세우자.";
-    var options=programs.map(function(p){return '<option value="'+p[0]+'" '+(selected===p[0]?'selected':'')+'>'+p[1]+'</option>';}).join("");
-    var intensity=intensityOptions.map(function(p){return '<option value="'+p[0]+'" '+(slot.intensity===p[0]?'selected':'')+'>'+p[1]+'</option>';}).join("");
-    var locked=done?'disabled':'';
-    var cannotRun=done||game.trainingPoints<=0||!selected||(f.injuryWeeks>0&&!recovery&&!mental);
-    return '<article class="schedule-card '+(done?'completed':'')+'">'+
-      '<div class="schedule-head"><div><span class="schedule-index">SESSION 0'+(i+1)+'</span><h3>'+names[i]+'</h3></div><span class="schedule-status '+(done?'done':'')+'">'+(done?'완료':'대기')+'</span></div>'+
-      '<label class="schedule-label">훈련 프로그램<select class="select-input" data-plan-slot="'+i+'" data-field="program" '+locked+'>'+options+'</select></label>'+
-      '<label class="schedule-label">훈련 강도<select class="select-input" data-plan-slot="'+i+'" data-field="intensity" '+(locked||recovery?'disabled':'')+'>'+intensity+'</select></label>'+
-      '<div class="schedule-preview"><span>세션 효과</span><strong>'+preview+'</strong><small>'+descriptions[selected]+'</small></div>'+
-      '<button class="'+(done?'secondary':'primary')+' wide" data-action="run-session" data-slot="'+i+'" '+(cannotRun?'disabled':'')+'>'+(done?'훈련 완료':'세션 진행')+'</button>'+
-    '</article>';
-  }).join("");
-  var injuryNotice=f.injuryWeeks>0?'<div class="panel injury-notice"><span class="tag red">회복 중</span><h3>훈련 제한</h3><p class="panel-sub">회복까지 '+f.injuryWeeks+'주 남았다. 이 기간에는 회복 프로그램만 진행할 수 있다.</p></div>':'';
-  return header("주간 훈련 계획","세션별 프로그램과 강도를 직접 배정하고, 계획한 훈련을 하나씩 진행한다.",'<button class="secondary" data-action="recommended-plan">추천 일정</button><button class="primary" data-action="advance-week">다음 주 진행 →</button>')+
-  '<div class="stat-grid">'+statCard("남은 활동 포인트",game.trainingPoints+"/3","훈련 및 주간 활동")+statCard("완료 세션",completed+"/3","이번 주 훈련 일정")+statCard("컨디션",f.condition+"%","현재 회복 상태")+statCard("피로도",f.fatigue+"%","높을수록 성장 효율 저하")+'</div>'+
-  injuryNotice+
-  '<section class="panel training-intro"><div><div class="eyebrow">WEEKLY CAMP</div><h2>이번 주 훈련 스케줄</h2><p class="panel-sub">먼저 각 날짜에 프로그램을 배정한 뒤, 세션 진행을 눌러 결과를 적용한다. 훈련 강도가 높을수록 성장 기대치와 피로 부담이 함께 커진다.</p></div><div class="week-progress"><div class="progress-head"><span>이번 주 진행률</span><strong>'+completed+' / 3</strong></div><div class="progress"><i style="width:'+(completed/3*100)+'%"></i></div></div></section>'+
-  '<div class="training-schedule">'+schedule+'</div>'+
-  '<div class="two-col training-lower"><section class="panel"><div class="section-title" style="margin-top:0"><h3>선수 능력치</h3><small>현재 성장 수준</small></div><div class="stat-list">'+Object.keys(f.stats).map(function(k){return meter(statName(k),f.stats[k],"/100","teal");}).join("")+'</div></section><section class="panel"><div class="eyebrow">CAMP GUIDE</div><h3 style="margin-top:8px">훈련 운영</h3><div class="camp-guide-list"><div><strong>가볍게</strong><span>성장량은 적지만 피로 누적이 낮다.</span></div><div><strong>보통</strong><span>성장과 컨디션의 균형을 맞춘다.</span></div><div><strong>집중</strong><span>성장 기대치가 높지만 비용과 피로 부담도 크다.</span></div><div><strong>회복</strong><span>능력치 대신 컨디션과 피로를 관리한다.</span></div></div><p class="panel-sub" style="margin-top:14px">잠재력에 도달한 능력치는 더 이상 크게 성장하지 않는다. 피로가 높다면 회복 세션을 일정에 포함하자.</p></section></div>';
+function weeklyPlanDefaults(){return {program:"striking",intensity:"normal"};}
+function ensureWeeklyPlan(){
+  if(!game.weeklyPlan){
+    var old=Array.isArray(game.trainingPlan)?game.trainingPlan.find(function(s){return s&&s.program&&!s.done;}):null;
+    game.weeklyPlan={program:old?old.program:"striking",intensity:old&&old.intensity?old.intensity:"normal"};
+  }
+  if(!game.weeklyPlan.program)game.weeklyPlan.program="striking";
+  if(["light","normal","intense"].indexOf(game.weeklyPlan.intensity)<0)game.weeklyPlan.intensity="normal";
 }
+function weeklyProgramLabel(program){
+  return {striking:"타격 훈련",wrestling:"레슬링 훈련",grappling:"그래플링 훈련",defense:"방어 훈련",cardio:"체력 훈련",speed:"스피드 훈련",power:"파워 훈련",iq:"경기 지능 훈련",mental:"멘탈 관리",recovery:"회복",spar:"스파링",media:"미디어 활동"}[program]||"훈련";
+}
+function migrateWeeklySystem(){
+  if(!game)return;
+  if(game.weeklyTurnVersion!==1){
+    ensureWeeklyPlan();
+    game.weeklyTurnVersion=1;game.trainingPoints=1;game.trainingPlan=trainingPlanDefaults();saveGame();
+  }else ensureWeeklyPlan();
+}
+function renderTraining(){
+  var f=game.fighter;ensureWeeklyPlan();var plan=game.weeklyPlan;
+  var programs=[["striking","타격 훈련"],["wrestling","레슬링 훈련"],["grappling","그래플링 훈련"],["defense","방어 훈련"],["cardio","체력 훈련"],["speed","스피드 훈련"],["power","파워 훈련"],["iq","경기 지능 훈련"],["mental","멘탈 관리"],["recovery","회복"],["spar","스파링"],["media","미디어 활동"]];
+  var descriptions={striking:"타격 능력치를 성장시킨다.",wrestling:"레슬링 능력치를 성장시킨다.",grappling:"그래플링 능력치를 성장시킨다.",defense:"방어 능력치를 성장시킨다.",cardio:"체력 능력치를 성장시킨다.",speed:"스피드 능력치를 성장시킨다.",power:"파워 능력치를 성장시킨다.",iq:"경기 지능을 성장시킨다.",mental:"멘탈과 경기 지능을 회복한다.",recovery:"컨디션과 피로를 회복한다.",spar:"실전 스파링으로 경기 지능과 방어를 높인다. 피로가 많이 쌓인다.",media:"인터뷰와 홍보로 팬덤과 후원 수입을 늘린다."};
+  var options=programs.map(function(p){return '<option value="'+p[0]+'" '+(plan.program===p[0]?"selected":"")+'>'+p[1]+'</option>';}).join("");
+  var nonIntensity=["recovery","media","spar"].indexOf(plan.program)>=0;
+  var intensities=[["light","가볍게"],["normal","보통"],["intense","집중"]].map(function(v){return '<option value="'+v[0]+'" '+(plan.intensity===v[0]?"selected":"")+'>'+v[1]+'</option>';}).join("");
+  var cost=plan.program==="recovery"?"15,000원":plan.program==="mental"?"30,000원":plan.program==="spar"?"40,000원":plan.program==="media"?"비용 없음":({light:"25,000원",normal:"50,000원",intense:"80,000원"}[plan.intensity]||"50,000원");
+  var blocked=f.injuryWeeks>0&&["recovery","mental","media"].indexOf(plan.program)<0;
+  var injuryNotice=f.injuryWeeks>0?'<div class="panel injury-notice"><span class="tag red">회복 중</span><h3>일반 훈련 제한</h3><p class="panel-sub">부상 회복까지 '+f.injuryWeeks+'주 남았다. 이 기간에는 회복 또는 멘탈 관리만 실행할 수 있다.</p></div>':'';
+  return header("이번 주 행동","한 주에 행동은 딱 한 번. 활동을 실행하면 결과가 반영되고 다음 주로 자동 이동한다.",'<button class="secondary" data-action="recommended-plan">추천 행동</button>')+
+  '<div class="overview-stats"><div class="overview-stat"><span>현재 주차</span><strong>WEEK '+game.week+'</strong><small>행동을 하면 다음 주로 이동</small></div><div class="overview-stat"><span>남은 행동</span><strong>1회</strong><small>이번 주에 한 번 선택</small></div><div class="overview-stat"><span>컨디션</span><strong>'+f.condition+'%</strong><small>선수 회복 상태</small></div><div class="overview-stat"><span>피로도</span><strong>'+f.fatigue+'%</strong><small>높을수록 성장 효율 감소</small></div></div>'+
+  injuryNotice+
+  '<section class="workspace-card weekly-action-card"><div class="workspace-heading"><div><div class="eyebrow">ONE ACTION PER WEEK</div><h3>이번 주에 할 행동을 선택하자</h3><p>종류와 강도를 정한 뒤 실행하면 주차가 자동으로 넘어간다. 아무것도 하지 않으면 시간도 흐르지 않는다.</p></div><span class="event-label">WEEK '+game.week+'</span></div>'+
+  '<div class="weekly-action-form"><label class="schedule-label">행동<select id="weekly-program" class="select-input" data-weekly-field="program">'+options+'</select></label><label class="schedule-label">강도<select id="weekly-intensity" class="select-input" data-weekly-field="intensity" '+(nonIntensity?"disabled":"")+'>'+intensities+'</select></label></div>'+
+  '<div class="schedule-preview"><span>예상 활동 효과</span><strong>'+descriptions[plan.program]+'</strong><small>예상 비용: '+cost+' · 실행 후 WEEK '+(game.week+1)+'로 이동</small></div>'+
+  '<button class="primary wide weekly-action-button" data-action="run-weekly-activity" '+(blocked?"disabled":"")+'>선택한 행동 실행 · 이번 주 행동 선택 →</button><p class="panel-sub weekly-action-note">한 번 실행한 뒤에는 다음 주가 시작된다. 다음 주에도 원하는 행동을 새로 선택할 수 있다.</p></section>'+
+  '<div class="two-col training-lower"><section class="workspace-card"><div class="section-title" style="margin-top:0"><h3>선수 능력치</h3><small>현재 성장 수준</small></div><div class="stat-list">'+Object.keys(f.stats).map(function(k){return meter(statName(k),f.stats[k],"/100","teal");}).join("")+'</div></section><section class="workspace-card"><div class="eyebrow">WEEKLY MANAGEMENT</div><h3>주간 행동 안내</h3><div class="camp-guide-list"><div><strong>훈련</strong><span>선택한 능력치를 성장시키고 피로가 쌓인다.</span></div><div><strong>회복</strong><span>컨디션과 피로를 관리한다.</span></div><div><strong>스파링</strong><span>경기 감각을 올리지만 부담이 크다.</span></div><div><strong>미디어</strong><span>팬덤과 자금을 확보할 수 있다.</span></div></div></section></div>';
+}
+
 function makeOpponent(){
   var f=game.fighter;var target=overall()+rand(-7,8);
   var names=["박준서","마르코 실바","에단 콜","이시다 렌","알렉세이 볼코프","루카스 모레노","정태현","카를로스 로페즈","마이클 리드","최강민","다니엘 페레이라","노아 윌슨","이반 페트로프","사토 타쿠미","라파엘 코스타","장민혁"];
@@ -761,7 +750,7 @@ function renderMatchmaking(){
     var p=game.pendingOffer;
     var steps=[0,1,2].map(function(i){return '<i class="'+(i>=p.campWeeks?'done':'')+'"></i>';}).join("");
     return header("경기 일정","계약한 경기까지 남은 준비 기간을 관리한다.",'<button class="secondary" data-tab="training">훈련 루틴</button>')+
-    '<section class="workspace-card camp-overview"><div class="eyebrow">'+(p.ready?'FIGHT READY':'TRAINING CAMP')+'</div><h2>'+esc(p.opponent.name)+'와의 경기</h2><p>'+esc(p.event)+' · '+esc(p.promotion)+' · '+esc(game.fighter.division)+'</p><div class="camp-week">'+steps+'</div><div class="progress-head"><span>경기 준비 진행</span><strong>'+(p.ready?'완료':(3-p.campWeeks)+' / 3주')+'</strong></div><div class="progress"><i style="width:'+((3-p.campWeeks)/3*100)+'%"></i></div><div class="workspace-foot"><span>'+(p.ready?'경기 전략을 선택하고 옥타곤에 입장할 수 있다.':'이번 주 계획을 마친 뒤 다음 주로 이동하면 캠프가 진행된다.')+'</span>'+(p.ready?'<button class="primary" data-tab="fight">경기 전략실 →</button>':'<button class="secondary" data-action="advance-week">다음 주 진행 →</button>')+'</div></section>'+
+    '<section class="workspace-card camp-overview"><div class="eyebrow">'+(p.ready?'FIGHT READY':'TRAINING CAMP')+'</div><h2>'+esc(p.opponent.name)+'와의 경기</h2><p>'+esc(p.event)+' · '+esc(p.promotion)+' · '+esc(game.fighter.division)+'</p><div class="camp-week">'+steps+'</div><div class="progress-head"><span>경기 준비 진행</span><strong>'+(p.ready?'완료':(3-p.campWeeks)+' / 3주')+'</strong></div><div class="progress"><i style="width:'+((3-p.campWeeks)/3*100)+'%"></i></div><div class="workspace-foot"><span>'+(p.ready?'경기 전략을 선택하고 옥타곤에 입장할 수 있다.':'이번 주 행동을 하나 실행하면 캠프가 1주 진행된다.')+'</span>'+(p.ready?'<button class="primary" data-tab="fight">경기 전략실 →</button>':'<button class="secondary" data-tab="training">이번 주 행동 선택 →</button>')+'</div></section>'+
     '<div class="two-col matchup-cards"><section class="workspace-card"><div class="eyebrow">OPPONENT PROFILE</div><h3>'+esc(p.opponent.name)+'</h3><div class="offer-meta"><span class="tag">'+esc(p.opponent.style)+'</span><span class="tag">OVR '+p.opponent.overall+'</span><span class="tag">#'+p.opponent.rank+'</span></div><div class="stat-list">'+statBar("타격",p.opponent.stats.striking)+statBar("레슬링",p.opponent.stats.wrestling)+statBar("그래플링",p.opponent.stats.grappling)+statBar("방어",p.opponent.stats.defense)+'</div></section><section class="workspace-card"><div class="eyebrow">CONTRACT DETAILS</div><h3>경기 계약</h3><div class="fight-contract-summary"><div><span>출전료</span><strong>'+money(p.purse)+'</strong></div><div><span>승리 보너스</span><strong>'+money(p.bonus)+'</strong></div><div><span>남은 계약 경기</span><strong>'+game.contract.fights+'회</strong></div></div><p class="panel-sub">경기 결과는 선수의 전적, 랭킹, 팬덤과 재정에 반영된다.</p></section></div>';
   }
   return header("경기 일정","상대와 계약을 맺고 다음 커리어 도전을 준비한다.")+
@@ -885,7 +874,7 @@ function finalizeFight(){
   f.condition=clamp(f.condition-24,18,100);f.fatigue=clamp(f.fatigue+28,0,100);
   pushNews(outcome+" — "+lf.opponent.name,lf.result.method+" · "+lf.result.round+"라운드 · 경기 수입 "+money(earned));
   game.lastFight={result:outcome,method:lf.result.method,round:lf.result.round,opponent:lf.opponent.name,purse:earned,week:game.week,playerDamage:lf.playerDamage,opponentDamage:lf.opponentDamage,strategy:lf.strategy};
-  game.pendingOffer=null;saveGame();render();
+  game.pendingOffer=null;advanceWeek();pushNews("경기 종료","경기 결과가 반영되고 다음 주가 시작됐다.");saveGame();render();
 }
 function renderLiveFight(){
   var lf=game.liveFight;var ev=lf.events[Math.max(0,Math.min(lf.step-1,lf.events.length-1))]||{round:1,pHp:100,oHp:100,pSt:100,oSt:100,text:"선수 소개가 끝나고 경기가 시작된다."};
@@ -963,7 +952,7 @@ function renderFinance(){
   '<div class="overview-stats"><div class="overview-stat"><span>보유 자금</span><strong>'+money(game.cash)+'</strong><small>현재 사용 가능 자금</small></div><div class="overview-stat"><span>누적 수입</span><strong>'+money(game.careerStats.earnings)+'</strong><small>경기 출전료·보너스</small></div><div class="overview-stat"><span>누적 지출</span><strong>'+money(game.careerStats.expenses)+'</strong><small>훈련·생활 비용</small></div><div class="overview-stat"><span>팬덤</span><strong>'+game.fans.toLocaleString("ko-KR")+'</strong><small>인지도와 후원 가치</small></div></div>'+
   '<div class="home-layout"><main class="home-primary"><section class="workspace-card"><div class="eyebrow">INCOME</div><h3>현재 경기 계약</h3><div class="fight-contract-summary"><div><span>출전료</span><strong>'+money(game.contract.showMoney)+'</strong></div><div><span>승리 보너스</span><strong>'+money(game.contract.winBonus)+'</strong></div><div><span>남은 계약 경기</span><strong>'+game.contract.fights+'회</strong></div></div><p class="panel-sub">경기 출전료는 결과와 관계없이 지급되고, 승리하면 보너스가 추가된다.</p></section>'+
   '<section class="workspace-card"><div class="eyebrow">EXPENSES</div><h3>주간 운영 비용</h3><div class="finance-cost-row"><span>훈련 시설·생활비</span><strong>'+money(wage)+'</strong></div><div class="finance-cost-row"><span>훈련 1회 비용</span><strong>2만 5천 ~ 8만 원</strong></div><div class="finance-cost-row"><span>회복 프로그램</span><strong>1만 5천 원</strong></div><div class="finance-cost-row"><span>멘탈 관리</span><strong>3만 원</strong></div><div class="status-note">매주 진행 시 기본 운영 비용이 지출된다. 보유 자금이 부족해지지 않도록 경기 일정과 훈련 강도를 조절하자.</div></section>'+
-  '<section class="workspace-card"><div class="eyebrow">MEDIA & SPONSOR</div><h3>미디어 활동</h3><p class="panel-sub">인터뷰와 홍보로 팬덤과 후원 수입을 늘릴 수 있다. 훈련 포인트 1회를 사용한다.</p><div class="fight-contract-summary"><div><span>활동 가능 여부</span><strong>'+(freePoints>0?'가능':'포인트 부족')+'</strong></div><div><span>남은 포인트</span><strong>'+freePoints+'회</strong></div><div><span>현재 팬덤</span><strong>'+game.fans.toLocaleString("ko-KR")+'</strong></div></div><button class="secondary" data-action="media" '+(freePoints<=0?'disabled':'')+'>인터뷰 / 미디어 활동 진행</button></section></main><aside class="home-aside"><section class="workspace-card"><div class="eyebrow">FINANCIAL HEALTH</div><h3>재정 상태</h3><div class="finance-health '+(game.cash<250000?'warning':'')+'"><strong>'+(game.cash<250000?'주의 필요':game.cash<700000?'절약 권장':'안정')+'</strong><small>'+(game.cash<250000?'훈련 비용을 줄이고 경기 수입을 확보하자.':game.cash<700000?'고강도 세션은 필요한 능력치에만 사용하자.':'훈련과 회복에 투자할 여유가 있다.')+'</small></div><div class="profile-info-list"><div><span>예상 주간 기본 지출</span><strong>'+money(wage)+'</strong></div><div><span>현재 소속</span><strong>'+esc(game.promotion)+'</strong></div><div><span>현재 체급</span><strong>'+esc(f.division)+'</strong></div></div></section><div class="tip-card"><div class="tip-mark">MANAGER TIP</div><strong>투자 우선순위</strong><p>초반에는 모든 훈련을 집중 강도로 진행하기보다, 부족한 능력치를 골라 투자하고 남은 자금은 회복과 생활비에 남겨 두자.</p></div></aside></div>';
+  '<section class="workspace-card"><div class="eyebrow">MEDIA & SPONSOR</div><h3>미디어 활동</h3><p class="panel-sub">인터뷰와 홍보로 팬덤과 후원 수입을 늘릴 수 있다. 주간 행동 한 번을 사용한다.</p><div class="fight-contract-summary"><div><span>활동 가능 여부</span><strong>'+(freePoints>0?'가능':'포인트 부족')+'</strong></div><div><span>남은 포인트</span><strong>'+freePoints+'회</strong></div><div><span>현재 팬덤</span><strong>'+game.fans.toLocaleString("ko-KR")+'</strong></div></div><button class="secondary" data-action="media" '+(freePoints<=0?'disabled':'')+'>인터뷰 / 미디어 활동 진행</button></section></main><aside class="home-aside"><section class="workspace-card"><div class="eyebrow">FINANCIAL HEALTH</div><h3>재정 상태</h3><div class="finance-health '+(game.cash<250000?'warning':'')+'"><strong>'+(game.cash<250000?'주의 필요':game.cash<700000?'절약 권장':'안정')+'</strong><small>'+(game.cash<250000?'훈련 비용을 줄이고 경기 수입을 확보하자.':game.cash<700000?'고강도 세션은 필요한 능력치에만 사용하자.':'훈련과 회복에 투자할 여유가 있다.')+'</small></div><div class="profile-info-list"><div><span>예상 주간 기본 지출</span><strong>'+money(wage)+'</strong></div><div><span>현재 소속</span><strong>'+esc(game.promotion)+'</strong></div><div><span>현재 체급</span><strong>'+esc(f.division)+'</strong></div></div></section><div class="tip-card"><div class="tip-mark">MANAGER TIP</div><strong>투자 우선순위</strong><p>초반에는 모든 훈련을 집중 강도로 진행하기보다, 부족한 능력치를 골라 투자하고 남은 자금은 회복과 생활비에 남겨 두자.</p></div></aside></div>';
 }
 
 function renderRetired(){
@@ -985,111 +974,88 @@ function ensureTrainingPlan(){
   });
 }
 function recommendTrainingPlan(){
-  ensureTrainingPlan();
-  var f=game.fighter;
-  var weak=Object.keys(f.stats).sort(function(a,b){return f.stats[a]-f.stats[b];});
-  var suggested=[
-    {program:weak[0]||"cardio",intensity:"normal",done:false},
-    {program:weak[1]||"iq",intensity:"light",done:false},
-    {program:f.morale<60?"mental":f.fatigue>55?"recovery":"iq",intensity:"light",done:false}
-  ];
-  game.trainingPlan=game.trainingPlan.map(function(slot,i){return slot.done?slot:suggested[i];});
-  saveGame();render();showToast("선수 상태에 맞춰 추천 일정을 배정했다");
+  ensureWeeklyPlan();var f=game.fighter;
+  var weak=Object.keys(f.stats).sort(function(a,b){return f.stats[a]-f.stats[b];})[0];
+  game.weeklyPlan={program:weak,intensity:f.fatigue>=60?"light":"normal"};
+  saveGame();render();showToast(programLabel(weak)+" 행동을 추천했다");
 }
+
+function runWeeklyActivity(){
+  ensureWeeklyPlan();
+  var program=document.getElementById("weekly-program"),intensity=document.getElementById("weekly-intensity");
+  if(!program)return;
+  game.weeklyPlan={program:program.value,intensity:intensity?intensity.value:"normal"};saveGame();
+  if(program.value==="spar"){spar();return;}
+  if(program.value==="media"){media();return;}
+  game.trainingPlan=trainingPlanDefaults();
+  game.trainingPlan[0]={program:program.value,intensity:game.weeklyPlan.intensity,done:false};
+  runTrainingSession(0);
+}
+function finishWeeklyActivity(message){advanceWeek();showToast(message+" · WEEK "+game.week+" 시작");}
 function runTrainingSession(index){
-  ensureTrainingPlan();
-  var slot=game.trainingPlan[index];
+  ensureTrainingPlan();var slot=game.trainingPlan[index];
   if(!slot||slot.done||!slot.program)return;
-  if(game.trainingPoints<=0){showToast("이번 주 활동 포인트를 모두 사용했다");return;}
-  var f=game.fighter;
-  var recovery=slot.program==="recovery",mental=slot.program==="mental";
+  if(game.trainingPoints<=0){showToast("이번 주 행동은 이미 완료했다");return;}
+  var f=game.fighter,recovery=slot.program==="recovery",mental=slot.program==="mental";
   if(f.injuryWeeks>0&&!recovery&&!mental){showToast("회복 중에는 회복·멘탈 프로그램만 진행할 수 있다");return;}
   var intensity=slot.intensity||"normal";
   var cost=recovery?15000:mental?30000:({light:25000,normal:50000,intense:80000}[intensity]||50000);
   if(game.cash<cost){showToast("훈련 비용이 부족하다");return;}
-  var gain=recovery||mental?0:({light:1,normal:rand(1,2),intense:rand(2,3)}[intensity]||1);
-  var ceiling=Math.min(99,f.potential+5);
-  if(recovery){
-    f.condition=clamp(f.condition+18,0,100);
-    f.fatigue=clamp(f.fatigue-20,0,100);
-    f.morale=clamp(f.morale+4,0,100);
-  }else if(mental){
-    f.morale=clamp(f.morale+({light:5,normal:8,intense:10}[intensity]||8),0,100);
-    f.stats.iq=clamp(f.stats.iq+1,0,ceiling);
-    f.fatigue=clamp(f.fatigue+2,0,100);
-  }else{
-    if(f.fatigue>=70)gain=Math.max(1,gain-1);
-    f.stats[slot.program]=clamp((f.stats[slot.program]||0)+gain,0,ceiling);
-    f.fatigue=clamp(f.fatigue+({light:4,normal:9,intense:16}[intensity]||9),0,100);
-    f.condition=clamp(f.condition-({light:1,normal:4,intense:8}[intensity]||4),15,100);
-    f.morale=clamp(f.morale-({light:0,normal:1,intense:3}[intensity]||1),0,100);
-  }
-  game.cash-=cost;
-  game.careerStats.expenses+=cost;
-  game.trainingPoints--;
-  game.careerStats.training++;
-  slot.done=true;
-  var title=recovery?"회복 세션 완료":mental?"멘탈 관리 완료":statName(slot.program)+" 훈련 완료";
+  var gain=recovery||mental?0:({light:1,normal:rand(1,2),intense:rand(2,3)}[intensity]||1),ceiling=Math.min(99,f.potential+5);
+  if(recovery){f.condition=clamp(f.condition+18,0,100);f.fatigue=clamp(f.fatigue-20,0,100);f.morale=clamp(f.morale+4,0,100);}
+  else if(mental){f.morale=clamp(f.morale+({light:5,normal:8,intense:10}[intensity]||8),0,100);f.stats.iq=clamp(f.stats.iq+1,0,ceiling);f.fatigue=clamp(f.fatigue+2,0,100);}
+  else{if(f.fatigue>=70)gain=Math.max(1,gain-1);f.stats[slot.program]=clamp((f.stats[slot.program]||0)+gain,0,ceiling);f.fatigue=clamp(f.fatigue+({light:4,normal:9,intense:16}[intensity]||9),0,100);f.condition=clamp(f.condition-({light:1,normal:4,intense:8}[intensity]||4),15,100);f.morale=clamp(f.morale-({light:0,normal:1,intense:3}[intensity]||1),0,100);}
+  game.cash-=cost;game.careerStats.expenses+=cost;game.trainingPoints--;game.careerStats.training++;slot.done=true;
+  var title=recovery?"회복":mental?"멘탈 관리":statName(slot.program)+" 훈련";
   var detail=recovery?"컨디션과 피로를 회복했다.":mental?"멘탈이 회복되고 경기 지능이 상승했다.":statName(slot.program)+" 능력치가 "+gain+" 상승했다.";
-  pushNews(title,detail);
-  saveGame();render();showToast(detail);
+  pushNews(title+" 완료",detail);finishWeeklyActivity(detail);
 }
+
 function train(stat){
-  if(game.trainingPoints<=0){showToast("이번 주 훈련 포인트를 모두 사용했다");return;}
+  if(game.trainingPoints<=0){showToast("이번 주 행동은 이미 완료했다");return;}
   if(game.fighter.injuryWeeks>0){showToast("회복 중에는 훈련할 수 없다");return;}
   if(game.cash<60000){showToast("훈련 비용이 부족하다");return;}
-  var f=game.fighter;var gain=rand(1,2);
-  var ceiling=Math.min(99,f.potential+5);
-  f.stats[stat]=clamp(f.stats[stat]+gain,0,ceiling);
-  f.fatigue=clamp(f.fatigue+rand(7,11),0,100);
-  f.condition=clamp(f.condition-rand(2,5),20,100);
+  var f=game.fighter,gain=rand(1,2),ceiling=Math.min(99,f.potential+5);
+  f.stats[stat]=clamp(f.stats[stat]+gain,0,ceiling);f.fatigue=clamp(f.fatigue+rand(7,11),0,100);f.condition=clamp(f.condition-rand(2,5),20,100);
   game.cash-=60000;game.careerStats.expenses+=60000;game.trainingPoints--;game.careerStats.training++;
-  pushNews("훈련 완료",statName(stat)+" 능력치가 "+gain+" 상승했다.");
-  saveGame();render();showToast(statName(stat)+" 훈련 완료 · +"+gain);
+  pushNews("훈련 완료",statName(stat)+" 능력치가 "+gain+" 상승했다.");finishWeeklyActivity(statName(stat)+" 훈련 완료 · +"+gain);
 }
+
 function statName(stat){return {striking:"타격",wrestling:"레슬링",grappling:"주짓수",defense:"방어",cardio:"체력",speed:"스피드",power:"파워",iq:"경기 지능"}[stat]||stat;}
 function rest(){
-  if(game.trainingPoints<=0){showToast("이번 주 훈련 포인트가 없다");return;}
+  if(game.trainingPoints<=0){showToast("이번 주 행동은 이미 완료했다");return;}
   var f=game.fighter;f.condition=clamp(f.condition+17,0,100);f.fatigue=clamp(f.fatigue-19,0,100);f.morale=clamp(f.morale+3,0,100);game.trainingPoints--;
-  pushNews("회복 루틴","휴식으로 컨디션을 회복하고 피로를 줄였다.");saveGame();render();showToast("휴식 완료");
+  pushNews("회복 루틴","휴식으로 컨디션을 회복하고 피로를 줄였다.");finishWeeklyActivity("휴식 완료");
 }
+
 function spar(){
-  if(game.trainingPoints<=0||game.fighter.injuryWeeks>0){showToast("스파링을 진행할 수 없다");return;}
-  var f=game.fighter;
-  if(game.cash<40000){showToast("스파링 비용이 부족하다");return;}
+  if(game.trainingPoints<=0||game.fighter.injuryWeeks>0){showToast("이번 주에는 스파링을 진행할 수 없다");return;}
+  var f=game.fighter;if(game.cash<40000){showToast("스파링 비용이 부족하다");return;}
   var gain=rand(1,2);f.stats.iq=clamp(f.stats.iq+gain,0,Math.min(99,f.potential+5));f.stats.defense=clamp(f.stats.defense+1,0,Math.min(99,f.potential+5));
-  f.fatigue=clamp(f.fatigue+15,0,100);f.condition=clamp(f.condition-10,15,100);
-  game.cash-=40000;game.careerStats.expenses+=40000;game.trainingPoints--;game.careerStats.training++;
-  pushNews("스파링 진행","실전 스파링으로 경기 지능과 방어를 훈련했다.");saveGame();render();showToast("스파링 완료");
+  f.fatigue=clamp(f.fatigue+15,0,100);f.condition=clamp(f.condition-10,15,100);game.cash-=40000;game.careerStats.expenses+=40000;game.trainingPoints--;game.careerStats.training++;
+  pushNews("스파링 진행","실전 스파링으로 경기 지능과 방어를 훈련했다.");finishWeeklyActivity("스파링 완료");
 }
+
 function media(){
-  if(game.trainingPoints<=0){showToast("이번 주 포인트를 모두 사용했다");return;}
+  if(game.trainingPoints<=0){showToast("이번 주 행동은 이미 완료했다");return;}
   game.trainingPoints--;game.fans+=rand(45,100);game.cash+=rand(40000,90000);game.careerStats.media++;
-  pushNews("미디어 활동","인터뷰와 홍보 활동으로 인지도와 후원 수입이 증가했다.");
-  saveGame();render();showToast("미디어 활동 완료");
+  pushNews("미디어 활동","인터뷰와 홍보 활동으로 인지도와 후원 수입이 증가했다.");finishWeeklyActivity("미디어 활동 완료");
 }
+
 function advanceWeek(){
-  game.week++;
-  var f=game.fighter;
+  game.week++;var f=game.fighter;
   if(f.injuryWeeks>0)f.injuryWeeks--;
-  f.condition=clamp(f.condition+rand(7,12),15,100);
-  f.fatigue=clamp(f.fatigue-rand(11,17),0,100);
-  var moodChange=rand(-2,2);
-  if(f.fatigue>=70)moodChange-=3;
-  if(f.condition>=85&&f.fatigue<=40)moodChange+=2;
-  f.morale=clamp(f.morale+moodChange,15,100);
-  game.trainingPoints=3;
-  game.trainingPlan=trainingPlanDefaults();
+  f.condition=clamp(f.condition+rand(7,12),15,100);f.fatigue=clamp(f.fatigue-rand(11,17),0,100);
+  var moodChange=rand(-2,2);if(f.fatigue>=70)moodChange-=3;if(f.condition>=85&&f.fatigue<=40)moodChange+=2;f.morale=clamp(f.morale+moodChange,15,100);
+  game.trainingPoints=1;game.trainingPlan=trainingPlanDefaults();game.weeklyPlan=weeklyPlanDefaults();
   game.cash-=80000;game.careerStats.expenses+=80000;
-  if(game.pendingOffer&&game.pendingOffer.type!=="offer"&&!game.pendingOffer.ready){
-    game.pendingOffer.campWeeks=Math.max(0,game.pendingOffer.campWeeks-1);
-    if(game.pendingOffer.campWeeks===0){game.pendingOffer.ready=true;pushNews("경기 준비 완료",game.pendingOffer.opponent.name+"와의 경기가 확정됐다. 옥타곤에 입장할 수 있다.");}
-  }
+  if(game.pendingOffer&&game.pendingOffer.type!=="offer"&&!game.pendingOffer.ready){game.pendingOffer.campWeeks=Math.max(0,game.pendingOffer.campWeeks-1);if(game.pendingOffer.campWeeks===0){game.pendingOffer.ready=true;pushNews("경기 준비 완료",game.pendingOffer.opponent.name+"와의 경기가 확정됐다. 옥타곤에 입장할 수 있다.");}}
   if(game.week%52===0){f.age++;if(f.age>=35){f.stats.speed=Math.max(30,f.stats.speed-1);f.stats.cardio=Math.max(30,f.stats.cardio-1);}}
   if(game.cash<0){game.cash=0;pushNews("재정 경고","보유 자금이 부족하다. 경기 출전료와 후원 수입을 확보하자.");}
   if(Math.random()<0.35)pushNews(["훈련장 소식","팬들의 응원","프로모션 발표","랭킹 업데이트"][rand(0,3)],["훈련 캠프에서 좋은 평가를 받았다.","최근 경기력이 팬들 사이에서 화제가 되고 있다.","다음 대회 메인 카드가 발표됐다.","체급 랭킹이 새롭게 업데이트됐다."][rand(0,3)]);
   saveGame();render();showToast("WEEK "+game.week+" 시작");
 }
+
 function generateOffer(){
   if(game.pendingOffer){showToast("이미 경기 제안 또는 캠프가 진행 중이다");return;}
   var op=makeOpponent();
@@ -1115,6 +1081,7 @@ function resetCareer(){
 function handleAction(btn){
   var action=btn.getAttribute("data-action");
   if(action==="advance-week")advanceWeek();
+  else if(action==="run-weekly-activity")runWeeklyActivity();
   else if(action==="run-session")runTrainingSession(Number(btn.getAttribute("data-slot")));
   else if(action==="recommended-plan")recommendTrainingPlan();
   else if(action==="train")train(btn.getAttribute("data-stat"));
@@ -1153,7 +1120,9 @@ root.addEventListener("submit",function(e){
 });
 root.addEventListener("change",function(e){
   var target=e.target;
-  if(!target||!target.hasAttribute("data-plan-slot"))return;
+  if(!target)return;
+  if(target.hasAttribute("data-weekly-field")){ensureWeeklyPlan();var field=target.getAttribute("data-weekly-field");if(field==="program"||field==="intensity"){game.weeklyPlan[field]=target.value;saveGame();render();}return;}
+  if(!target.hasAttribute("data-plan-slot"))return;
   ensureTrainingPlan();
   var index=Number(target.getAttribute("data-plan-slot"));
   var field=target.getAttribute("data-field");
