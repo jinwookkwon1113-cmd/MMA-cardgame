@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#f5f7fb">
 <title>OCTAGON — MMA Career</title>
 <style>
 :root{--bg:#0b0f14;--panel:#111821;--panel2:#17212c;--line:#2b3947;--muted:#8e9cab;--text:#edf2f5;--orange:#f18a52;--orange2:#ffb178;--teal:#74d3c4;--red:#e66d72;--gold:#e9c879;--shadow:0 18px 55px #0006}
@@ -11,6 +11,152 @@
 @media(max-width:1050px){.app-layout{grid-template-columns:185px minmax(0,1fr);gap:17px}.stat-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.training-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.shell{padding:12px 13px 88px}.topbar{height:55px}.brandmark{width:36px;height:36px}.brandname{font-size:12px}.topright .pill:first-child{display:none}.welcome{grid-template-columns:1fr;gap:18px;padding:26px 0}.welcome-copy h1{font-size:58px}.welcome-visual{min-height:210px}.visual-octagon{width:190px;height:190px}.setup-card{padding:20px}.app-layout{display:block;padding-top:15px}.sidebar{display:none}.content{padding:0}.page-head{align-items:start;flex-direction:column;margin-bottom:15px}.page-head h1{font-size:25px}.head-actions{width:100%}.head-actions button{flex:1}.stat-grid{gap:8px}.stat-card{min-height:90px;padding:13px}.stat-card strong{font-size:21px}.dashboard-grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-action{padding:10px 8px}.quick-action small{font-size:9px}.training-grid{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.offer-stats{grid-template-columns:repeat(2,1fr)}.finance-grid{grid-template-columns:1fr 1fr}.octagon-stage{aspect-ratio:1.25}.fighter-token{width:50px;height:50px}.mobile-nav{position:fixed;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);left:0;right:0;bottom:0;background:#0e151d;border-top:1px solid #35434e;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -9px 28px #0006}.mobile-nav button{border:0;background:transparent;color:#81909d;font-size:9px;padding:5px 2px}.mobile-nav button span{display:block;font-size:16px;margin-bottom:4px}.mobile-nav button.active{color:var(--orange2)}.history-item{grid-template-columns:53px minmax(0,1fr)}.history-item .purse{grid-column:2;text-align:left}.fight-controls{align-items:start}.fight-controls .primary{flex:1}.live-bars{gap:8px}.stat-line{grid-template-columns:70px minmax(0,1fr) 27px}}
 @media(max-width:400px){.form-grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr}.quick-action{display:flex;align-items:center;gap:9px}.quick-action strong{margin:0}.training-grid{grid-template-columns:1fr}.finance-grid{grid-template-columns:1fr 1fr}}
+
+/* LIGHT, ROUNDED UI REFRESH */
+:root{--bg:#f5f7fb;--panel:#ffffff;--panel2:#f8f9fc;--line:#e7ebf1;--muted:#778295;--text:#202a3a;--orange:#ed8755;--orange2:#d96d3c;--teal:#168f7b;--red:#d95d68;--gold:#ad812f;--shadow:0 14px 36px rgba(34,48,69,.08)}
+body{background:radial-gradient(ellipse at 82% -12%,#fff0e7 0,transparent 34%),radial-gradient(ellipse at -15% 60%,#edf4ff 0,transparent 32%),var(--bg);color:var(--text)}
+.topbar{border-bottom-color:#e5e9f0}
+.brandmark{border-radius:13px;clip-path:none;box-shadow:0 5px 14px #e98a5b35}
+.brandname small{color:#8993a2}
+.pill{color:#687486;border-color:#e4e8ef;background:#fff;border-radius:999px}
+.pill.good{color:#12836f;border-color:#bce5dc;background:#effaf7}
+.pill.money{color:#987020;border-color:#f0e3c8;background:#fffaf0}
+.eyebrow{color:#dd7648}
+.welcome-copy p{color:#687486}
+.welcome-visual{border:1px solid #e6e9ef;border-radius:26px;background:linear-gradient(145deg,#fdfefe,#edf2f8 58%,#f8eee9);box-shadow:var(--shadow)}
+.visual-grid{background-image:linear-gradient(#63748b0c 1px,transparent 1px),linear-gradient(90deg,#63748b0c 1px,transparent 1px)}
+.visual-octagon{border-color:#b6c1d13c;outline-color:#ed875555;background:radial-gradient(circle at 50% 50%,#ed87551b,transparent 65%);box-shadow:0 0 0 18px #ed87550b,0 0 0 42px #ed875506}
+.visual-octagon:before{border-color:#aeb9c933}
+.visual-caption strong{color:#253145}
+.visual-caption small{color:#748095}
+.setup-card,.panel,.stat-card,.train-card,.offer-card,.camp-box,.finance-box,.ring-panel,.result-card,.career-banner,.history-item,.empty-state,.danger-zone{background:#fff;border:1px solid #e7ebf1;border-radius:20px;box-shadow:0 6px 22px rgba(38,53,75,.045)}
+.setup-card{padding:27px}
+.setup-card>p,.panel-sub,.fineprint,.footer-note{color:#7a8596}
+.field-label{color:#657185}
+.text-input,.select-input{background:#fff;border:1px solid #dce3ec;color:#253044;border-radius:12px;padding:12px 14px}
+.text-input:focus,.select-input:focus{border-color:#ed9a71;box-shadow:0 0 0 3px #ed87551a}
+.primary,.secondary,.danger,.quiet{border-radius:12px}
+.primary{background:#ed8755;color:#fff;box-shadow:0 5px 12px #ed875528}
+.primary:hover{background:#e87c49}
+.secondary{background:#f4f6fa;color:#354155;border:1px solid #e2e7ef}
+.secondary:hover{border-color:#edb08f;background:#fff8f4}
+.danger{background:#fff0f1;color:#b94451;border:1px solid #f0cbd0}
+.quiet{background:#fff;border-color:#e2e7ef;color:#647084}
+.metric-mini{background:#f8f9fc;border:1px solid #e8ecf2;border-radius:14px}
+.metric-mini span,.stat-card span,.stat-card small{color:#7b8697}
+.app-layout{gap:22px}
+.sidebar{border-right-color:#e6eaf0}
+.fighter-identity{padding:16px;background:#fff;border:1px solid #e7ebf1;border-radius:18px;box-shadow:0 5px 18px #26354b0a}
+.fighter-symbol{border-radius:11px;background:#fff0e7;color:#d86f41}
+.nav-label{color:#909aaa}
+.nav-btn{color:#687587;border-radius:12px}
+.nav-btn .nav-icon{color:#8a96a6}
+.nav-btn:hover{background:#f6f8fb;color:#243047}
+.nav-btn.active{background:#fff2ea;border-color:#f6d5c4;color:#d96d3c}
+.nav-btn.active .nav-icon{color:#df7849}
+.sidebar-bottom{border-top-color:#e8ebf1;color:#8b95a4}
+.page-head p{color:#7b8696}
+.stat-card{background:#fff;border-color:#e7ebf1}
+.stat-card:after{border-color:#ed875522}
+.stat-card strong{color:#202a3a}
+.panel{box-shadow:0 6px 22px rgba(38,53,75,.045)}
+.panel h3,.section-title h3{color:#283449}
+.career-banner{background:linear-gradient(115deg,#fff7f1,#f5f8fc 70%);border-color:#f0e1d8}
+.career-banner h2{color:#283449}
+.career-banner p{color:#737f90}
+.tag{background:#f7f9fc;border:1px solid #e4e9f0;color:#677486;border-radius:999px}
+.tag.orange{border-color:#f4d5c4;color:#d96f42;background:#fff3ec}
+.tag.teal{border-color:#c8e8df;color:#13816f;background:#effaf7}
+.tag.red{border-color:#f0cdd1;color:#bd4d59;background:#fff2f3}
+.progress{background:#edf0f5;border-radius:999px;overflow:hidden}
+.progress i{background:linear-gradient(90deg,#ed8755,#f5b17e)}
+.quick-action{background:#fff;border:1px solid #e7ebf1;border-radius:16px;color:#2a3549}
+.quick-action:hover{border-color:#efb99b;background:#fffaf7}
+.quick-action small{color:#7c8797}
+.qa-icon{color:#e27c4d}
+.activity{border-bottom-color:#edf0f4}
+.activity strong{color:#2d384b}
+.activity small,.activity .time{color:#818b9b}
+.section-title small{color:#8a94a3}
+.stat-track{background:#edf0f5;border-radius:999px;overflow:hidden}
+.stat-track i{background:linear-gradient(90deg,#ed8755,#f4b081)}
+.stat-num{color:#465267}
+.train-card{background:#fff;border-color:#e7ebf1}
+.train-card p{color:#778295}
+.train-card .train-stat{color:#138b77}
+.offer-card{background:linear-gradient(135deg,#fffaf6,#fff);border-color:#f0e0d7}
+.offer-card h2{color:#293449}
+.opponent-avatar{background:#fff1e8;border:1px solid #f0d4c5;color:#d67348;border-radius:18px}
+.offer-stats div{background:#f7f9fc;border:1px solid #edf0f4;border-radius:12px}
+.camp-box{background:linear-gradient(130deg,#f2fbf8,#fff);border-color:#d9eee8}
+.camp-week i{background:#e5eeec;border-radius:99px}
+.camp-week i.done{background:#4ab49d}
+.table-wrap{border:1px solid #e6eaf0;border-radius:16px}
+table{background:#fff}
+th,td{border-bottom:1px solid #edf0f4;color:#4a566a}
+th{color:#7d8797;background:#f7f9fc}
+.rank-num{color:#d9784a}
+.record-chip{background:#effaf7;border-color:#cce9e0;color:#16806e;border-radius:8px}
+.record-chip.loss{background:#fff2f3;border-color:#f0d0d4;color:#c0525c}
+.history-item{border-color:#e7ebf1;background:#fff}
+.history-outcome{border-radius:10px}
+.history-outcome.win{background:#effaf7;color:#15816e;border-color:#cbe9df}
+.history-outcome.loss{background:#fff2f3;color:#c0525c;border-color:#f0d0d4}
+.history-item small{color:#7b8697}
+.history-item .purse{color:#9a762e}
+.finance-box{background:#fff;border-color:#e7ebf1}
+.finance-box span{color:#7b8697}
+.news-item{background:#f8fafc;border-left:3px solid #ed8755;border-radius:0 12px 12px 0}
+.news-item strong{color:#344055}
+.news-item p{color:#7c8797}
+.ring-panel{background:#fff;border-color:#e7ebf1}
+.octagon-stage{border:1px solid #56616f;border-radius:22px}
+.fight-log{background:#f8fafc;border:1px solid #e6eaf0;border-radius:14px}
+.fight-log p{color:#556176;border-bottom-color:#e9edf2}
+.live-bars{color:#39465b}
+.health-track{background:#edf0f5;border-radius:999px;overflow:hidden}
+.health-track i{border-radius:999px}
+.result-card{background:#fff;border-color:#e7ebf1}
+.result-card h2{color:#253044}
+.toast{background:#253044;color:#fff;border-radius:999px}
+.mobile-nav{background:#fff;border-top:1px solid #e7ebf1;box-shadow:0 -8px 28px #25304412}
+.mobile-nav button{color:#7d8797}
+.mobile-nav button.active{color:#df7849}
+.subtle-separator{background:#e9edf2}
+.empty-state{border:1px dashed #d8dfe9;background:#fff}
+.danger-zone{background:#fff7f7;border-color:#f0d5d8}
+.footer-note{color:#9aa3b0}
+/* WEEKLY TRAINING PLANNER */
+.training-intro{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:14px}
+.training-intro>div:first-child{max-width:690px}
+.training-intro h2{font-size:20px;margin:7px 0 6px;color:#283449}
+.week-progress{min-width:180px}
+.training-schedule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.schedule-card{padding:16px;background:#fff;border:1px solid #e5eaf1;border-radius:20px;box-shadow:0 6px 22px rgba(38,53,75,.045);min-width:0}
+.schedule-card.completed{background:#f5fbf9;border-color:#cde9e1}
+.schedule-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.schedule-head h3{font-size:17px;margin:4px 0 0;color:#263348}
+.schedule-index{font-size:9px;font-weight:900;letter-spacing:1.4px;color:#9aa3b1}
+.schedule-status{font-size:10px;font-weight:800;color:#9a6b31;background:#fff8e9;border:1px solid #f0e3c9;border-radius:999px;padding:6px 10px}
+.schedule-status.done{color:#16816e;background:#effaf7;border-color:#cce9e0}
+.schedule-label{display:block;margin:12px 0 7px;font-size:10px;font-weight:800;color:#687587}
+.schedule-label .select-input{display:block;margin-top:6px;width:100%;font-size:12px}
+.schedule-preview{min-height:80px;margin:14px 0;padding:12px;background:#f7f9fc;border:1px solid #edf0f4;border-radius:13px}
+.schedule-preview span{display:block;font-size:9px;letter-spacing:.8px;color:#8b95a4;margin-bottom:5px}
+.schedule-preview strong{display:block;font-size:11px;color:#354156;line-height:1.5}
+.schedule-preview small{display:block;margin-top:5px;color:#8a94a3;font-size:9px;line-height:1.5}
+.training-lower{margin-top:14px}
+.training-lower .panel{min-width:0}
+.camp-guide-list{display:grid;gap:10px;margin-top:14px}
+.camp-guide-list div{display:grid;grid-template-columns:65px 1fr;gap:10px;align-items:start;padding-bottom:9px;border-bottom:1px solid #edf0f4}
+.camp-guide-list div:last-child{border:0;padding-bottom:0}
+.camp-guide-list strong{font-size:11px;color:#d87548}
+.camp-guide-list span{font-size:10px;line-height:1.5;color:#778295}
+.injury-notice{margin-bottom:13px;border-color:#f0d5d8}
+.injury-notice h3{margin:8px 0}
+@media(max-width:1050px){.training-schedule{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.training-intro{display:block}.week-progress{margin-top:14px}.training-schedule{grid-template-columns:1fr}.schedule-preview{min-height:unset}.training-lower{grid-template-columns:1fr}.welcome-visual{border-radius:22px}}
+
 </style>
 </head>
 <body>
@@ -68,7 +214,7 @@ function createCareer(data){
   game={
     version:1,week:1,cash:1800000,fans:160,rank:240,promotion:"Korea Fight League",
     fighter:{name:data.name,nickname:data.nickname,nation:data.nation,age:Number(data.age),division:data.division,style:style,stats:base,condition:96,fatigue:8,morale:72,record:{w:0,l:0,d:0},potential:rand(73,94),winsByKO:0,winsBySub:0,streak:0,retired:false,injuryWeeks:0},
-    trainingPoints:3,pendingOffer:null,camp:null,liveFight:null,lastFight:null,history:[],news:[],
+    trainingPoints:3,trainingPlan:trainingPlanDefaults(),pendingOffer:null,camp:null,liveFight:null,lastFight:null,history:[],news:[],
     contract:{fights:3,promotion:"Korea Fight League",showMoney:350000,winBonus:260000},
     careerStats:{training:0,media:0,earnings:0,expenses:0},belt:false,defenses:0
   };
@@ -128,22 +274,61 @@ function meter(label,value,suffix,tone){
   return '<div class="progress-wrap"><div class="progress-head"><span>'+label+'</span><strong>'+Math.round(value)+suffix+'</strong></div><div class="progress"><i style="width:'+clamp(value,0,100)+'%;background:'+(tone==="teal"?"linear-gradient(90deg,#3b988b,#8ae2d0)":"linear-gradient(90deg,#c15a43,#f1a16c)")+'"></i></div></div>';
 }
 function renderTraining(){
-  var f=game.fighter;var blocked=game.trainingPoints<=0||f.injuryWeeks>0;
-  var cards=[
-    ["striking","타격 훈련","복싱, 킥, 거리 조절과 공격 조합을 연습한다.","타격 +1~2","✦"],
-    ["wrestling","레슬링 훈련","테이크다운과 클린치, 상위 포지션을 연습한다.","레슬링 +1~2","⬡"],
-    ["grappling","주짓수 훈련","가드 패스, 포지션 전환과 서브미션을 연습한다.","주짓수 +1~2","◈"],
-    ["defense","방어 훈련","가드, 회피, 테이크다운 방어를 다듬는다.","방어 +1~2","◉"],
-    ["cardio","체력 훈련","라운드 후반에도 집중력을 유지하도록 훈련한다.","체력 +1~2","⌁"],
-    ["speed","스피드 훈련","반응 속도와 풋워크를 향상한다.","스피드 +1~2","➤"],
-    ["power","파워 훈련","순간적인 힘과 공격의 위력을 높인다.","파워 +1~2","✹"],
-    ["iq","전략 분석","경기 영상을 분석해 상황 판단을 개선한다.","경기 지능 +1~2","⌘"]
+  var f=game.fighter;
+  ensureTrainingPlan();
+  var slots=game.trainingPlan;
+  var completed=slots.filter(function(s){return s.done;}).length;
+  var names=["월요일","수요일","금요일"];
+  var programs=[
+    ["","훈련 종목 선택"],
+    ["striking","타격 능력"],
+    ["wrestling","레슬링 능력"],
+    ["grappling","그래플링 능력"],
+    ["defense","방어 능력"],
+    ["cardio","체력"],
+    ["speed","스피드"],
+    ["power","파워"],
+    ["iq","경기 지능"],
+    ["recovery","회복 프로그램"]
   ];
-  return header("훈련 캠프","한 주에 3회의 훈련 포인트를 사용한다. 훈련 후에는 피로가 누적된다.",'<button class="secondary" data-action="advance-week">다음 주 진행 →</button>')+
-  '<div class="stat-grid">'+statCard("훈련 포인트",game.trainingPoints+"/3","이번 주 남은 세션")+statCard("컨디션",f.condition+"%","낮을수록 경기력 저하")+statCard("피로도",f.fatigue+"%","높을수록 훈련 효율 감소")+statCard("성장 잠재력",f.potential,"/ 100 · 성장 상한")+'</div>'+
-  (f.injuryWeeks>0?'<div class="panel" style="border-color:#7a464a;margin-bottom:13px"><span class="tag red">회복 중</span><h3 style="margin-top:9px">훈련 제한</h3><p class="panel-sub">부상 회복까지 '+f.injuryWeeks+'주 남았다. 다음 주 진행으로 회복할 수 있다.</p></div>':'')+
-  '<div class="training-grid">'+cards.map(function(c){var cost=60000;return '<article class="train-card"><div class="qa-icon">'+c[4]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><div class="train-stat">'+c[3]+'</div><button class="secondary" data-action="train" data-stat="'+c[0]+'" '+(blocked?'disabled':'')+'>훈련 · '+money(cost)+'</button></article>';}).join("")+'</div>'+
-  '<div class="two-col" style="margin-top:13px"><section class="panel"><h3>회복 루틴</h3><p class="panel-sub">훈련 포인트 1회를 사용해 휴식한다. 컨디션을 회복하고 피로를 줄인다.</p><button class="secondary" data-action="rest" '+(game.trainingPoints<=0?'disabled':'')+'>휴식하기</button></section><section class="panel"><h3>스파링</h3><p class="panel-sub">실전 감각과 경기 지능을 얻지만 피로가 크게 쌓인다. 회복 상태를 확인하자.</p><button class="secondary" data-action="spar" '+(blocked?'disabled':'')+'>스파링 진행</button></section></div>';
+  var descriptions={
+    "":"종목을 선택하면 세션의 예상 효과가 표시된다.",
+    striking:"타격 능력치 성장에 집중하는 프로그램이다.",
+    wrestling:"레슬링 능력치 성장에 집중하는 프로그램이다.",
+    grappling:"그래플링 능력치 성장에 집중하는 프로그램이다.",
+    defense:"방어 능력치와 경기 안정성 향상을 목표로 한다.",
+    cardio:"체력과 장기전 대응 능력 향상을 목표로 한다.",
+    speed:"스피드 관련 능력치 향상을 목표로 한다.",
+    power:"파워 관련 능력치 향상을 목표로 한다.",
+    iq:"경기 분석과 상황 판단 능력 향상을 목표로 한다.",
+    recovery:"컨디션을 회복하고 누적 피로를 낮춘다."
+  };
+  var intensityNames={light:"가볍게",normal:"보통",intense:"집중"};
+  var intensityOptions=[["light","가볍게"],["normal","보통"],["intense","집중"]];
+  var schedule=slots.map(function(slot,i){
+    var done=!!slot.done;
+    var selected=slot.program||"";
+    var recovery=selected==="recovery";
+    var preview=recovery?"컨디션 회복 · 피로 감소":selected?("능력치 성장 예상 +"+(slot.intensity==="light"?"1":slot.intensity==="intense"?"2~3":"1~2")+" · 피로도 증가"):"종목을 선택해 훈련 계획을 세우자.";
+    var options=programs.map(function(p){return '<option value="'+p[0]+'" '+(selected===p[0]?'selected':'')+'>'+p[1]+'</option>';}).join("");
+    var intensity=intensityOptions.map(function(p){return '<option value="'+p[0]+'" '+(slot.intensity===p[0]?'selected':'')+'>'+p[1]+'</option>';}).join("");
+    var locked=done?'disabled':'';
+    var cannotRun=done||game.trainingPoints<=0||!selected||(f.injuryWeeks>0&&!recovery);
+    return '<article class="schedule-card '+(done?'completed':'')+'">'+
+      '<div class="schedule-head"><div><span class="schedule-index">SESSION 0'+(i+1)+'</span><h3>'+names[i]+'</h3></div><span class="schedule-status '+(done?'done':'')+'">'+(done?'완료':'대기')+'</span></div>'+
+      '<label class="schedule-label">훈련 프로그램<select class="select-input" data-plan-slot="'+i+'" data-field="program" '+locked+'>'+options+'</select></label>'+
+      '<label class="schedule-label">훈련 강도<select class="select-input" data-plan-slot="'+i+'" data-field="intensity" '+(locked||recovery?'disabled':'')+'>'+intensity+'</select></label>'+
+      '<div class="schedule-preview"><span>세션 효과</span><strong>'+preview+'</strong><small>'+descriptions[selected]+'</small></div>'+
+      '<button class="'+(done?'secondary':'primary')+' wide" data-action="run-session" data-slot="'+i+'" '+(cannotRun?'disabled':'')+'>'+(done?'훈련 완료':'세션 진행')+'</button>'+
+    '</article>';
+  }).join("");
+  var injuryNotice=f.injuryWeeks>0?'<div class="panel injury-notice"><span class="tag red">회복 중</span><h3>훈련 제한</h3><p class="panel-sub">회복까지 '+f.injuryWeeks+'주 남았다. 이 기간에는 회복 프로그램만 진행할 수 있다.</p></div>':'';
+  return header("주간 훈련 계획","세션별 프로그램과 강도를 직접 배정하고, 계획한 훈련을 하나씩 진행한다.",'<button class="secondary" data-action="recommended-plan">추천 일정</button><button class="primary" data-action="advance-week">다음 주 진행 →</button>')+
+  '<div class="stat-grid">'+statCard("남은 활동 포인트",game.trainingPoints+"/3","훈련 및 주간 활동")+statCard("완료 세션",completed+"/3","이번 주 훈련 일정")+statCard("컨디션",f.condition+"%","현재 회복 상태")+statCard("피로도",f.fatigue+"%","높을수록 성장 효율 저하")+'</div>'+
+  injuryNotice+
+  '<section class="panel training-intro"><div><div class="eyebrow">WEEKLY CAMP</div><h2>이번 주 훈련 스케줄</h2><p class="panel-sub">먼저 각 날짜에 프로그램을 배정한 뒤, 세션 진행을 눌러 결과를 적용한다. 훈련 강도가 높을수록 성장 기대치와 피로 부담이 함께 커진다.</p></div><div class="week-progress"><div class="progress-head"><span>이번 주 진행률</span><strong>'+completed+' / 3</strong></div><div class="progress"><i style="width:'+(completed/3*100)+'%"></i></div></div></section>'+
+  '<div class="training-schedule">'+schedule+'</div>'+
+  '<div class="two-col training-lower"><section class="panel"><div class="section-title" style="margin-top:0"><h3>선수 능력치</h3><small>현재 성장 수준</small></div><div class="stat-list">'+Object.keys(f.stats).map(function(k){return meter(statName(k),f.stats[k],"/100","teal");}).join("")+'</div></section><section class="panel"><div class="eyebrow">CAMP GUIDE</div><h3 style="margin-top:8px">훈련 운영</h3><div class="camp-guide-list"><div><strong>가볍게</strong><span>성장량은 적지만 피로 누적이 낮다.</span></div><div><strong>보통</strong><span>성장과 컨디션의 균형을 맞춘다.</span></div><div><strong>집중</strong><span>성장 기대치가 높지만 비용과 피로 부담도 크다.</span></div><div><strong>회복</strong><span>능력치 대신 컨디션과 피로를 관리한다.</span></div></div><p class="panel-sub" style="margin-top:14px">잠재력에 도달한 능력치는 더 이상 크게 성장하지 않는다. 피로가 높다면 회복 세션을 일정에 포함하자.</p></section></div>';
 }
 function makeOpponent(){
   var f=game.fighter;var target=overall()+rand(-7,8);
@@ -334,6 +519,65 @@ function renderRetired(){
   var f=game.fighter;
   root.innerHTML='<div class="shell"><header class="topbar"><div class="brand"><div class="brandmark">OCT</div><div class="brandname">OCTAGON <small>CAREER COMPLETE</small></div></div><div class="pill">RETIRED</div></header><section class="welcome" style="grid-template-columns:1fr"><div class="result-card"><div class="eyebrow">THE END OF A JOURNEY</div><h1 style="font-size:52px;margin:15px 0">'+esc(f.name)+'</h1><h2 style="color:var(--gold)">커리어 종료</h2><p class="panel-sub">'+(game.belt?"세계 챔피언으로 은퇴했다.":"옥타곤에서의 여정을 마무리했다.")+'</p><div class="stat-grid" style="margin-top:22px">'+statCard("최종 전적",f.record.w+"-"+f.record.l+"-"+f.record.d,"승-패-무")+statCard("최종 랭킹","#"+game.rank,"은퇴 당시 랭킹")+statCard("KO 승리",f.winsByKO,"KO / TKO")+statCard("타이틀 방어",game.defenses,"챔피언 기록")+'</div><button class="primary" data-action="reset-career">새 선수로 시작하기</button></div></section></div>';
 }
+function trainingPlanDefaults(){
+  return [
+    {program:"",intensity:"normal",done:false},
+    {program:"",intensity:"normal",done:false},
+    {program:"",intensity:"normal",done:false}
+  ];
+}
+function ensureTrainingPlan(){
+  if(!Array.isArray(game.trainingPlan)||game.trainingPlan.length!==3)game.trainingPlan=trainingPlanDefaults();
+  game.trainingPlan=game.trainingPlan.map(function(slot){
+    slot=slot||{};
+    return {program:slot.program||"",intensity:["light","normal","intense"].indexOf(slot.intensity)>=0?slot.intensity:"normal",done:!!slot.done};
+  });
+}
+function recommendTrainingPlan(){
+  ensureTrainingPlan();
+  var f=game.fighter;
+  var weak=Object.keys(f.stats).sort(function(a,b){return f.stats[a]-f.stats[b];});
+  var suggested=[
+    {program:weak[0]||"cardio",intensity:"normal",done:false},
+    {program:weak[1]||"iq",intensity:"light",done:false},
+    {program:f.fatigue>55?"recovery":"iq",intensity:"light",done:false}
+  ];
+  game.trainingPlan=game.trainingPlan.map(function(slot,i){return slot.done?slot:suggested[i];});
+  saveGame();render();showToast("선수 상태에 맞춰 추천 일정을 배정했다");
+}
+function runTrainingSession(index){
+  ensureTrainingPlan();
+  var slot=game.trainingPlan[index];
+  if(!slot||slot.done||!slot.program)return;
+  if(game.trainingPoints<=0){showToast("이번 주 활동 포인트를 모두 사용했다");return;}
+  var f=game.fighter;
+  var recovery=slot.program==="recovery";
+  if(f.injuryWeeks>0&&!recovery){showToast("회복 중에는 회복 프로그램만 진행할 수 있다");return;}
+  var intensity=slot.intensity||"normal";
+  var cost=recovery?15000:({light:25000,normal:50000,intense:80000}[intensity]||50000);
+  if(game.cash<cost){showToast("훈련 비용이 부족하다");return;}
+  var gain=recovery?0:({light:1,normal:rand(1,2),intense:rand(2,3)}[intensity]||1);
+  var ceiling=Math.min(99,f.potential+5);
+  if(recovery){
+    f.condition=clamp(f.condition+18,0,100);
+    f.fatigue=clamp(f.fatigue-20,0,100);
+    f.morale=clamp(f.morale+2,0,100);
+  }else{
+    if(f.fatigue>=70)gain=Math.max(1,gain-1);
+    f.stats[slot.program]=clamp((f.stats[slot.program]||0)+gain,0,ceiling);
+    f.fatigue=clamp(f.fatigue+({light:4,normal:9,intense:16}[intensity]||9),0,100);
+    f.condition=clamp(f.condition-({light:1,normal:4,intense:8}[intensity]||4),15,100);
+  }
+  game.cash-=cost;
+  game.careerStats.expenses+=cost;
+  game.trainingPoints--;
+  game.careerStats.training++;
+  slot.done=true;
+  var title=recovery?"회복 세션 완료":statName(slot.program)+" 훈련 완료";
+  var detail=recovery?"컨디션과 피로를 회복했다.":statName(slot.program)+" 능력치가 "+gain+" 상승했다.";
+  pushNews(title,detail);
+  saveGame();render();showToast(detail);
+}
 function train(stat){
   if(game.trainingPoints<=0){showToast("이번 주 훈련 포인트를 모두 사용했다");return;}
   if(game.fighter.injuryWeeks>0){showToast("회복 중에는 훈련할 수 없다");return;}
@@ -376,6 +620,7 @@ function advanceWeek(){
   f.fatigue=clamp(f.fatigue-rand(11,17),0,100);
   f.morale=clamp(f.morale+rand(-2,3),30,100);
   game.trainingPoints=3;
+  game.trainingPlan=trainingPlanDefaults();
   game.cash-=80000;game.careerStats.expenses+=80000;
   if(game.pendingOffer&&game.pendingOffer.type!=="offer"&&!game.pendingOffer.ready){
     game.pendingOffer.campWeeks=Math.max(0,game.pendingOffer.campWeeks-1);
@@ -411,6 +656,8 @@ function resetCareer(){
 function handleAction(btn){
   var action=btn.getAttribute("data-action");
   if(action==="advance-week")advanceWeek();
+  else if(action==="run-session")runTrainingSession(Number(btn.getAttribute("data-slot")));
+  else if(action==="recommended-plan")recommendTrainingPlan();
   else if(action==="train")train(btn.getAttribute("data-stat"));
   else if(action==="rest")rest();
   else if(action==="spar")spar();
@@ -444,6 +691,17 @@ root.addEventListener("submit",function(e){
     if(!data.name){showToast("선수 이름을 입력해 주세요");return;}
     createCareer(data);
   }
+});
+root.addEventListener("change",function(e){
+  var target=e.target;
+  if(!target||!target.hasAttribute("data-plan-slot"))return;
+  ensureTrainingPlan();
+  var index=Number(target.getAttribute("data-plan-slot"));
+  var field=target.getAttribute("data-field");
+  var slot=game.trainingPlan[index];
+  if(!slot||slot.done||(field!=="program"&&field!=="intensity"))return;
+  slot[field]=target.value;
+  saveGame();render();
 });
 window.addEventListener("beforeunload",function(){saveGame();clearInterval(playbackTimer);});
 render();
