@@ -159,6 +159,9 @@ function renderOffer(offer){
   return '<section class="offer-card"><div class="offer-head"><div><span class="tag orange">'+esc(offer.promotion)+' · '+esc(game.fighter.division)+'</span><h2>'+esc(o.name)+' <small style="font-size:12px;color:var(--orange2)">“'+esc(o.nickname)+'”</small></h2><div class="panel-sub">'+esc(o.nation)+' · '+esc(o.style)+' · '+o.age+'세</div></div><div class="opponent-avatar">'+esc(o.name.slice(0,1))+'</div></div><div class="offer-meta"><span class="tag">상대 전적 '+o.record.w+'승 '+o.record.l+'패 '+o.record.d+'무</span><span class="tag">상대 랭킹 #'+o.rank+'</span><span class="tag">종합 '+o.overall+'</span></div><div class="offer-stats"><div><small>제안 계약금</small><strong>'+money(offer.purse)+'</strong></div><div><small>승리 보너스</small><strong>'+money(offer.bonus)+'</strong></div><div><small>준비 기간</small><strong>3주</strong></div><div><small>이벤트</small><strong>'+esc(offer.event)+'</strong></div></div><div class="panel-sub">상대 전력과 스타일을 확인한 뒤 계약할 수 있다. 계약하면 3주간 훈련 캠프가 시작된다.</div><div class="offer-actions" style="margin-top:15px"><button class="primary" data-action="accept-offer">경기 계약하기</button><button class="quiet" data-action="reject-offer">제안 거절</button></div></section>';
 }
 function renderMatchmaking(){
+  if(game.pendingOffer&&game.pendingOffer.type==="offer"){
+    return header("경기 매칭","제안된 경기 조건을 확인한다.")+renderOffer(game.pendingOffer);
+  }
   if(game.pendingOffer){
     var p=game.pendingOffer;
     var steps=[0,1,2].map(function(i){return '<i class="'+(i>=p.campWeeks?'done':'')+'"></i>';}).join("");
@@ -169,7 +172,6 @@ function renderMatchmaking(){
     return header("경기 매칭","상대 선수를 찾고 경기 계약을 결정한다.")+
     '<div class="empty-state"><div class="eyebrow">MATCHMAKING OFFICE</div><strong>현재 계약된 경기가 없다</strong><p>새 경기 제안을 받아 상대의 전력과 계약 조건을 살펴보자. 선수의 컨디션이 좋을 때 계약하는 것이 유리하다.</p><button class="primary" data-action="generate-offer">새 경기 제안 찾기</button></div><div class="two-col" style="margin-top:13px"><section class="panel"><h3>매칭 기준</h3><p class="panel-sub">같은 체급의 선수 중 현재 랭킹과 비슷한 상대를 우선적으로 매칭한다. 연승을 쌓으면 더 높은 랭커가 도전장을 보낸다.</p></section><section class="panel"><h3>경기 전 체크</h3>'+meter("컨디션",game.fighter.condition,"%","teal")+meter("피로도",game.fighter.fatigue,"%","orange")+'</section></div>';
   }
-  if(game.pendingOffer&&game.pendingOffer.type==="offer")return header("경기 매칭","제안된 경기 조건을 확인한다.")+renderOffer(game.pendingOffer);
   return header("경기 매칭","새 상대를 찾는다.")+'<div class="empty-state"><strong>현재 확인할 제안이 없다</strong><button class="primary" data-action="generate-offer">경기 제안 받기</button></div>';
 }
 function renderFight(){
@@ -256,7 +258,7 @@ function startPlayback(){
     if(game.liveFight.step>=game.liveFight.events.length){
       game.liveFight.step=game.liveFight.events.length;clearInterval(playbackTimer);finalizeFight();
     }else{saveGame();renderLiveOnly();}
-  },Math.max(80,900/playbackSpeed));
+  },Math.max(7,900/playbackSpeed));
 }
 function renderLiveOnly(){
   var holder=document.querySelector(".content");if(holder)holder.innerHTML=renderLiveFight();
@@ -270,7 +272,6 @@ function finalizeFight(){
   game.cash+=earned;game.careerStats.earnings+=earned;
   if(win){f.record.w++;f.streak=Math.max(0,f.streak)+1;if(lf.result.method==="TKO"||lf.result.method==="KO")f.winsByKO++;if(lf.result.method==="서브미션")f.winsBySub++;game.fans+=rand(90,260);game.rank=Math.max(1,game.rank-rand(8,22));f.morale=clamp(f.morale+8,0,100);}
   else{f.record.l++;f.streak=Math.min(0,f.streak)-1;game.fans=Math.max(0,game.fans-rand(10,50));game.rank=Math.min(300,game.rank+rand(5,14));f.morale=clamp(f.morale-7,0,100);}
-  if(lf.result.method==="판정"&&Math.random()<0.08){f.record.d++;if(win)f.record.w--;else f.record.l--;}
   var outcome=win?"승리":"패배";
   var history={week:game.week,opponent:lf.opponent.name,result:outcome,method:lf.result.method,round:lf.result.round,purse:earned,division:f.division};
   game.history.unshift(history);
@@ -446,6 +447,7 @@ root.addEventListener("submit",function(e){
 });
 window.addEventListener("beforeunload",function(){saveGame();clearInterval(playbackTimer);});
 render();
+if(game&&game.liveFight&&!game.liveFight.finished){startPlayback();}
 })();
 </script>
 </body>
