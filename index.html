@@ -463,6 +463,22 @@ th{background:#f8f9fc}
  .matchmaking-intro{align-items:flex-start;flex-direction:column}
 }
 
+
+.review-card{margin-top:12px}
+.review-score{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}
+.review-score>div:not(.review-vs){padding:13px;background:#f8f9fc;border:1px solid #edf0f4;border-radius:12px}
+.review-score span{display:block;color:#8994a4;font-size:9px}
+.review-score strong{display:block;margin-top:5px;color:#354258;font-size:23px}
+.review-vs{font-size:9px;color:#a2aab6;font-weight:900}
+.review-note{padding:13px;background:#fff8f3;border:1px solid #f3e2d8;border-radius:12px}
+.review-note strong{font-size:10px;color:#ba6945}
+.review-note p{font-size:10px;line-height:1.6;color:#7d8796;margin:5px 0 0}
+.review-next{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.review-next span{display:block;color:#8993a2;font-size:9px}
+.review-next strong{display:block;color:#3f4c62;font-size:11px;margin-top:3px}
+.review-next small{display:block;color:#9aa3b0;font-size:9px;margin-top:3px}
+@media(max-width:500px){.review-next{align-items:flex-start;flex-direction:column}.review-score strong{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -868,7 +884,7 @@ function finalizeFight(){
   }else if(game.belt&&win){game.defenses++;pushNews("타이틀 방어 성공","챔피언 벨트를 지켜냈다. 누적 방어 "+game.defenses+"회.");}
   f.condition=clamp(f.condition-24,18,100);f.fatigue=clamp(f.fatigue+28,0,100);
   pushNews(outcome+" — "+lf.opponent.name,lf.result.method+" · "+lf.result.round+"라운드 · 경기 수입 "+money(earned));
-  game.lastFight={result:outcome,method:lf.result.method,round:lf.result.round,opponent:lf.opponent.name,purse:earned,week:game.week,playerDamage:lf.playerDamage,opponentDamage:lf.opponentDamage};
+  game.lastFight={result:outcome,method:lf.result.method,round:lf.result.round,opponent:lf.opponent.name,purse:earned,week:game.week,playerDamage:lf.playerDamage,opponentDamage:lf.opponentDamage,strategy:lf.strategy};
   game.pendingOffer=null;saveGame();render();
 }
 function renderLiveFight(){
@@ -879,15 +895,26 @@ function renderLiveFight(){
   return header("LIVE FIGHT","경기 진행 중 · R"+ev.round+" · "+lf.step+"/"+lf.events.length+" 장면",'<button class="quiet" data-action="pause-fight">'+(isPaused?"계속":"일시정지")+'</button>')+
   '<section class="ring-panel"><div class="ring-header"><h3>'+esc(game.fighter.division)+' · OCTAGON MAIN CARD</h3><span class="tag orange">ROUND '+ev.round+'/3</span></div><div class="octagon-stage"><span class="ring-corner" style="left:15%;top:17%"></span><span class="ring-corner c2"></span><div class="ring-center-label">ROUND '+ev.round+'</div><div class="fighter-token" style="left:'+pX+'%;top:29%"><b>'+esc(pName.slice(0,1))+'</b><small>YOU</small></div><div class="fighter-token opponent" style="left:'+oX+'%;top:61%"><b>'+esc(opName.slice(0,1))+'</b><small>OPP</small></div></div><div class="live-bars"><div><div class="fighter-bar-head"><strong>'+esc(pName)+'</strong><span>'+Math.round(ev.pHp)+'% HP</span></div><div class="health-track teal"><i style="width:'+ev.pHp+'%"></i></div><div class="fighter-bar-head" style="margin-top:8px"><span>체력</span><span>'+Math.round(ev.pSt)+'%</span></div><div class="health-track"><i style="width:'+ev.pSt+'%;background:linear-gradient(90deg,#c47d43,#e7b875)"></i></div></div><div><div class="fighter-bar-head"><strong>'+esc(opName)+'</strong><span>'+Math.round(ev.oHp)+'% HP</span></div><div class="health-track"><i style="width:'+ev.oHp+'%"></i></div><div class="fighter-bar-head" style="margin-top:8px"><span>체력</span><span>'+Math.round(ev.oSt)+'%</span></div><div class="health-track"><i style="width:'+ev.oSt+'%;background:linear-gradient(90deg,#c47d43,#e7b875)"></i></div></div></div><div class="fight-log">'+(log||'<p>경기가 시작되기를 기다리는 중...</p>')+'</div><div class="fight-controls"><div class="speed-group">'+[1,2,4,8,16,32,64,128].map(function(s){return '<button class="speed-btn '+(playbackSpeed===s?'active':'')+'" data-action="speed" data-speed="'+s+'">'+s+'x</button>';}).join("")+'</div><div class="panel-sub">경기 배속</div></div><div class="progress-wrap"><div class="progress-head"><span>경기 진행률</span><strong>'+Math.round(lf.step/lf.events.length*100)+'%</strong></div><div class="progress"><i style="width:'+Math.round(lf.step/lf.events.length*100)+'%"></i></div></div></section>';
 }
+function resultReview(result,opponent,playerDamage,opponentDamage,strategy){
+  var win=result==="승리";
+  var tactic={balanced:"균형형",pressure:"압박형",counter:"카운터형",wrestle:"레슬링형",grapple:"그라운드형"}[strategy]||"균형형";
+  var difference=playerDamage-opponentDamage;
+  var review=difference>=15?"공격 교환에서 우위를 만들었다. 이 강점을 유지하면서 부족한 능력치를 보완하자.":difference<=-15?"상대에게 주도권을 내줬다. 방어와 체력 훈련을 점검하자.":"경기 흐름이 팽팽했다. 경기 지능과 컨디션 관리가 다음 승부를 가를 수 있다.";
+  var weak=Object.keys(game.fighter.stats).sort(function(a,b){return game.fighter.stats[a]-game.fighter.stats[b];})[0];
+  return '<section class="workspace-card review-card"><div class="workspace-heading"><div><div class="eyebrow">FIGHT REVIEW</div><h3>경기 복기</h3><p>결과를 확인하고 다음 훈련 목표를 정하자.</p></div><span class="event-label">'+tactic+'</span></div><div class="review-score"><div><span>내 누적 피해</span><strong>'+playerDamage+'</strong></div><div class="review-vs">VS</div><div><span>상대 누적 피해</span><strong>'+opponentDamage+'</strong></div></div><div class="review-note"><strong>'+ (win?"잘한 점":"보완할 점") +'</strong><p>'+review+'</p></div><div class="review-next"><div><span>다음 훈련 추천</span><strong>'+programLabel(weak)+'</strong><small>현재 '+game.fighter.stats[weak]+' · 가장 낮은 능력치</small></div><button class="secondary" data-tab="training">훈련 계획 열기</button></div></section>';
+}
 function renderFightResult(){
-  var lf=game.liveFight;var win=lf.result.winner==="player";
-  return header("경기 종료","경기 결과가 선수의 전적과 랭킹에 반영되었다.")+
-  '<section class="result-card"><div class="eyebrow">OFFICIAL RESULT</div><div class="result-mark">'+(win?"✦":"×")+'</div><h2 style="color:'+(win?"var(--teal)":"var(--red)")+'">'+(win?"VICTORY":"DEFEAT")+'</h2><p class="panel-sub">'+esc(game.fighter.name)+' vs '+esc(lf.opponent.name)+'</p><div class="offer-meta" style="justify-content:center"><span class="tag">'+lf.result.method+'</span><span class="tag">'+lf.result.round+'라운드</span><span class="tag">'+(win?"승리":"패배")+'</span></div><h3 style="font-size:22px;color:var(--gold);margin:17px 0">수입 '+money(game.lastFight?game.lastFight.purse:0)+'</h3><div class="panel-sub">현재 전적 '+game.fighter.record.w+'승 '+game.fighter.record.l+'패 '+game.fighter.record.d+'무 · 랭킹 #'+game.rank+'</div><button class="primary" data-action="clear-last-fight" style="margin-top:20px">결과 확인</button></section>';
+  var lf=game.liveFight,win=lf.result.winner==="player";
+  return header("경기 결과","경기가 종료되었다. 결과와 경기 내용을 복기하자.")+
+  '<section class="result-card"><div class="eyebrow">OFFICIAL RESULT</div><div class="result-mark">'+(win?"✦":"×")+'</div><h2 style="color:'+(win?"var(--teal)":"var(--red)")+'">'+(win?"VICTORY":"DEFEAT")+'</h2><p class="panel-sub">'+esc(game.fighter.name)+' vs '+esc(lf.opponent.name)+'</p><div class="offer-meta" style="justify-content:center"><span class="tag">'+lf.result.method+'</span><span class="tag">'+lf.result.round+'라운드</span><span class="tag">'+(win?"승리":"패배")+'</span></div><h3 style="font-size:22px;color:var(--gold);margin:17px 0">경기 수입 '+money(game.lastFight?game.lastFight.purse:0)+'</h3><div class="panel-sub">현재 전적 '+game.fighter.record.w+'승 '+game.fighter.record.l+'패 '+game.fighter.record.d+'무 · 랭킹 #'+game.rank+'</div><button class="primary" data-action="clear-last-fight" style="margin-top:20px">결과 확인 · 계속</button></section>'+
+  resultReview(win?"승리":"패배",lf.opponent.name,lf.playerDamage,lf.opponentDamage,lf.strategy);
 }
 function renderLastFight(){
   var l=game.lastFight;if(!l)return "";
-  return '<section class="panel"><div class="eyebrow">LAST BOUT · WEEK '+l.week+'</div><h2 style="font-size:24px;margin:9px 0">'+l.result+' — '+esc(l.opponent)+'</h2><div class="offer-meta"><span class="tag">'+l.method+'</span><span class="tag">'+l.round+'라운드</span><span class="tag">수입 '+money(l.purse)+'</span></div><p class="panel-sub">선수 공격 누적 피해 '+l.playerDamage+' · 상대 공격 누적 피해 '+l.opponentDamage+'</p><button class="secondary" data-action="clear-last-fight">확인</button></section>';
+  return '<section class="workspace-card"><div class="eyebrow">LAST BOUT · WEEK '+l.week+'</div><h2 style="font-size:22px;margin:9px 0;color:#344157">'+l.result+' — '+esc(l.opponent)+'</h2><div class="offer-meta"><span class="tag">'+l.method+'</span><span class="tag">'+l.round+'라운드</span><span class="tag">수입 '+money(l.purse)+'</span></div></section>'+
+  resultReview(l.result,l.opponent,l.playerDamage||0,l.opponentDamage||0,l.strategy);
 }
+
 function renderCareer(){
   var f=game.fighter,all=f.record.w+f.record.l+f.record.d,winRate=all?Math.round(f.record.w/all*100):0;
   var weak=Object.keys(f.stats).sort(function(a,b){return f.stats[a]-f.stats[b];}).slice(0,3);
@@ -907,13 +934,21 @@ function renderCareer(){
 
 function rankingNames(){
   var rows=[];
+  var names=["알렉산더 로페즈","김태훈","마이클 존스","브루노 실바","이반 코즐로프","카일 해리스","정민석","하비에르 루이스","사토 켄지","다니엘 리","라파엘 소우자","에단 밀러","박현우","마크 페레이라","토마스 리드","윤성호","조셉 킴","레오 산토스","최민호","니콜라이 이바노프"];
   for(var i=1;i<=20;i++){
     var isPlayer=i===game.rank;
-    rows.push({rank:i,name:isPlayer?game.fighter.name:["알렉산더 로페즈","김태훈","마이클 존스","브루노 실바","이반 코즐로프","카일 해리스","정민석","하비에르 루이스","사토 켄지","다니엘 리","라파엘 소우자","에단 밀러","박현우","마크 페레이라","토마스 리드","윤성호","조셉 킴","레오 산토스","최민호","니콜라이 이바노프"][i-1],record:isPlayer?game.fighter.record:{w:rand(8,22),l:rand(1,7),d:0},isPlayer:isPlayer,ovr:isPlayer?overall():rand(70,91)});
+    rows.push({
+      rank:i,
+      name:isPlayer?game.fighter.name:names[i-1],
+      record:isPlayer?game.fighter.record:{w:12+((i*7)%13),l:1+((i*5)%6),d:i%4===0?1:0},
+      isPlayer:isPlayer,
+      ovr:isPlayer?overall():Math.max(67,91-Math.floor(i*0.8)+((i*3)%3))
+    });
   }
   if(game.rank>20)rows.push({rank:game.rank,name:game.fighter.name,record:game.fighter.record,isPlayer:true,ovr:overall()});
   return rows;
 }
+
 function renderRankings(){
   var rows=rankingNames();
   return header("세계 랭킹","같은 체급의 가상 선수들과 세계 랭킹 경쟁을 펼친다.")+
